@@ -1,15 +1,15 @@
 services:
-  raw:
-    image: ghcr.io/rawtrace/raw:0.1
+  trace:
+    image: ghcr.io/joansgarcia/trace:0.1
     restart: unless-stopped
     stop_grace_period: 30s
     ports:
       - '127.0.0.1:8090:8090'
     environment:
-      RAW_LOG_FORMAT: json
+      TRACE_LOG_FORMAT: json
     volumes:
-      - raw_data:/data
+      - trc_data:/data
 
 volumes:
-  raw_data:
-    name: raw_data
+  trc_data:
+    name: trc_data

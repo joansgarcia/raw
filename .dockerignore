@@ -2,7 +2,7 @@
 **/node_modules/
 /bin/trc
 /dist/
-/raw_data/
+/trc_data/
 /core/assets/build/
 /web/.svelte-kit/
 /web/test-results/

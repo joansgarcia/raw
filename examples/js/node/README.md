@@ -23,7 +23,7 @@ In another terminal:
 
 ```sh
 cp examples/js/node/.env.example examples/js/node/.env
-# paste the Ingest Key into RAW_INGEST_KEY
+# paste the Ingest Key into TRACE_INGEST_KEY
 
 pnpm --filter @rwhq/example-node start
 ```

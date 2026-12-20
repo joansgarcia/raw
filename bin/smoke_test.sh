@@ -4,10 +4,10 @@ set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 compose="$root/compose.yaml"
 
-export COMPOSE_PROJECT_NAME=raw-smoke
+export COMPOSE_PROJECT_NAME=trace-smoke
 
-if docker volume inspect raw_data >/dev/null 2>&1; then
-	echo "a volume raw_data exists; remove it or run this elsewhere" >&2
+if docker volume inspect trc_data >/dev/null 2>&1; then
+	echo "a volume trc_data exists; remove it or run this elsewhere" >&2
 	exit 1
 fi
 
@@ -34,6 +34,6 @@ docker compose -f "$compose" down
 
 step "create an Admin from the command line"
 printf '%s\n' smoke-test-password |
-	docker compose -f "$compose" run --rm -T raw admin create smoke@example.com --password-stdin --dir=/data
+	docker compose -f "$compose" run --rm -T trace admin create smoke@example.com --password-stdin --dir=/data
 
 step "ok"

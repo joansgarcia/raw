@@ -27,8 +27,8 @@ describe('a process that returns without flushing', () => {
 
     const exit = await runScript(CAPTURE_AND_RETURN, {
       env: {
-        RAW_ENDPOINT: server.endpoint,
-        RAW_EVENTS: String(events),
+        TRACE_ENDPOINT: server.endpoint,
+        TRACE_EVENTS: String(events),
       },
     })
 

@@ -1,7 +1,7 @@
 import { raw } from '@rwhq/browser'
 
-const ENDPOINT = import.meta.env.VITE_RAW_ENDPOINT ?? 'http://127.0.0.1:8090'
-const INGEST_KEY = import.meta.env.VITE_RAW_INGEST_KEY
+const ENDPOINT = import.meta.env.VITE_TRACE_ENDPOINT ?? 'http://127.0.0.1:8090'
+const INGEST_KEY = import.meta.env.VITE_TRACE_INGEST_KEY
 
 interface Failure {
   id: string
@@ -75,7 +75,7 @@ const failures: Failure[] = [
 
 if (!INGEST_KEY) {
   log(
-    'VITE_RAW_INGEST_KEY is not set: copy .env.example to .env, paste the Ingest Key of a Project and restart Vite.',
+    'VITE_TRACE_INGEST_KEY is not set: copy .env.example to .env, paste the Ingest Key of a Project and restart Vite.',
   )
 } else {
   raw.init({

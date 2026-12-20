@@ -19,14 +19,14 @@ import (
 
 const binary = "trc"
 
-const defaultDir = "./raw_data"
+const defaultDir = "./trc_data"
 
 const (
 	exitError  = 1
 	exitLocked = 3
 )
 
-var EnvPrefix = "RAW_"
+var EnvPrefix = "TRACE_"
 
 func NewRoot(version string) *cobra.Command {
 	// Run the env hook below even when a subcommand adds its own

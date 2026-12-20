@@ -21,7 +21,7 @@ In the UI, create a Project and copy the Ingest Key it shows. In another termina
 
 ```sh
 cp examples/js/browser/.env.example examples/js/browser/.env
-# paste the Ingest Key into VITE_RAW_INGEST_KEY
+# paste the Ingest Key into VITE_TRACE_INGEST_KEY
 
 pnpm --filter @rwhq/example-browser start
 ```

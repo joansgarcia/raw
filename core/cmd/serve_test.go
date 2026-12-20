@@ -28,7 +28,7 @@ func TestServeKeepsEventsForeverByDefault(t *testing.T) {
 func TestServeDeletesEventsOlderThanTheRetentionDays(t *testing.T) {
 	dir := t.TempDir()
 	recordOldEvent(t, dir, 31)
-	t.Setenv("RAW_RETENTION_DAYS", "30")
+	t.Setenv("TRACE_RETENTION_DAYS", "30")
 
 	serveUntil(t, dir, "expired Events deleted", 0)
 }

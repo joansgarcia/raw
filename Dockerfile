@@ -28,7 +28,7 @@ COPY --from=gcr.io/distroless/static-debian12:nonroot --chown=65532:65532 /home/
 VOLUME /data
 EXPOSE 8090
 
-ENV RAW_HTTP=0.0.0.0:8090
+ENV TRACE_HTTP=0.0.0.0:8090
 
 HEALTHCHECK --start-period=60s CMD ["/trc", "healthcheck"]
 

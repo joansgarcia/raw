@@ -1,6 +1,6 @@
 # Deployment
 
-This guide takes an Operator from nothing to an raw instance in production with Docker Compose, the one supported way to deploy raw. raw needs no database server and no configuration file: every setting is a flag of `raw serve` with a `RAW_*` environment variable, and the flag wins over the variable.
+This guide takes an Operator from nothing to an raw instance in production with Docker Compose, the one supported way to deploy raw. raw needs no database server and no configuration file: every setting is a flag of `raw serve` with a `TRACE_*` environment variable, and the flag wins over the variable.
 
 ## Requirements
 
@@ -30,7 +30,7 @@ docker compose logs -f raw
 
 Then [create the first Admin](#create-the-first-admin). `--wait` returns once the healthcheck of the image passes, which takes up to 30 s.
 
-The image already sets `RAW_HTTP=0.0.0.0:8090` and passes `serve --dir=/data`. To change a setting, set its `RAW_*` variable under `environment` in `compose.yaml`.
+The image already sets `TRACE_HTTP=0.0.0.0:8090` and passes `serve --dir=/data`. To change a setting, set its `TRACE_*` variable under `environment` in `compose.yaml`.
 
 A new named volume takes the right owner from the image. To use a host directory instead, give it to uid 65532 first: `sudo chown 65532:65532 /srv/raw`.
 
@@ -41,7 +41,7 @@ The port binds to `127.0.0.1`, so only the host reaches raw. raw has no built-in
 nginx, Traefik, a load balancer or a platform that terminates TLS all work with `compose.yaml`, if the proxy:
 
 - **Terminates HTTPS.** raw has no TLS of its own.
-- **Sets `X-Forwarded-For` and `X-Forwarded-Proto`**, and raw lists the proxy's address in `RAW_TRUSTED_PROXIES`. Without both, raw sees every request coming from the proxy, rate limits sign-ins of all clients together, and sends the session cookie without `Secure`. List only the proxy: raw believes those headers from any address in the list.
+- **Sets `X-Forwarded-For` and `X-Forwarded-Proto`**, and raw lists the proxy's address in `TRACE_TRUSTED_PROXIES`. Without both, raw sees every request coming from the proxy, rate limits sign-ins of all clients together, and sends the session cookie without `Secure`. List only the proxy: raw believes those headers from any address in the list.
 - **Keeps the `Host` header** of the request. raw rejects a sign-in or any other change with `403 csrf_rejected` unless the browser sends `Sec-Fetch-Site: same-origin` or an `Origin` equal to that host; older browsers send only the `Origin`.
 - **Does not buffer `text/event-stream` responses**, or the Realtime streams of the UI (`GET /api/realtime`) arrive late or never. raw sends `X-Accel-Buffering: no`, which nginx honors unless `proxy_ignore_headers` drops it. raw writes a comment to an idle stream every 25 s, so a read timeout above 30 s keeps it open.
 - **Keeps `ingest_key` out of its access log.** An SDK that cannot set headers sends the Ingest Key as the query parameter `?ingest_key=`. An Ingest Key is not a secret, but it should not pile up in logs.
@@ -93,20 +93,20 @@ The commands apply the same rules as the web UI: a valid email that no other Adm
 
 | Flag                    | Environment variable      | Default in the image | Meaning                                                                                                                     |
 | ----------------------- | ------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `--http`                | `RAW_HTTP`                | `0.0.0.0:8090`       | TCP address to listen on for HTTP                                                                                           |
-| `--dir`                 | `RAW_DIR`                 | `/data`              | data directory, created if it does not exist                                                                                |
-| `--log-format`          | `RAW_LOG_FORMAT`          | `text`               | log format: `json` or `text`                                                                                                |
-| `--log-level`           | `RAW_LOG_LEVEL`           | `info`               | minimum log level: `debug`, `info`, `warn` or `error`                                                                       |
-| `--shutdown-timeout`    | `RAW_SHUTDOWN_TIMEOUT`    | `10s`                | maximum time to wait for a graceful shutdown                                                                                |
-| `--trusted-proxies`     | `RAW_TRUSTED_PROXIES`     | none                 | comma-separated CIDRs of the reverse proxies whose `X-Forwarded-For` and `X-Forwarded-Proto` headers are trusted            |
-| `--ingest-rate-limit`   | `RAW_INGEST_RATE_LIMIT`   | `200`                | default rate limit of each Project, in Events/s, with a burst of 5 s of it (at least 100 Events); a Project may override it |
-| `--ingest-max-pending`  | `RAW_INGEST_MAX_PENDING`  | `100000`             | largest backlog of accepted Events not yet processed; beyond it, ingestion answers `503 ingest_overloaded`                  |
-| `--sse-max-connections` | `RAW_SSE_MAX_CONNECTIONS` | `100`                | largest number of open Realtime streams (`GET /api/realtime`); beyond it, a new one answers `503 realtime_overloaded`       |
-| `--retention-days`      | `RAW_RETENTION_DAYS`      | `0`                  | [retention period](#retention-period) in days, up to `36500`; `0` keeps Events forever                                      |
+| `--http`                | `TRACE_HTTP`                | `0.0.0.0:8090`       | TCP address to listen on for HTTP                                                                                           |
+| `--dir`                 | `TRACE_DIR`                 | `/data`              | data directory, created if it does not exist                                                                                |
+| `--log-format`          | `TRACE_LOG_FORMAT`          | `text`               | log format: `json` or `text`                                                                                                |
+| `--log-level`           | `TRACE_LOG_LEVEL`           | `info`               | minimum log level: `debug`, `info`, `warn` or `error`                                                                       |
+| `--shutdown-timeout`    | `TRACE_SHUTDOWN_TIMEOUT`    | `10s`                | maximum time to wait for a graceful shutdown                                                                                |
+| `--trusted-proxies`     | `TRACE_TRUSTED_PROXIES`     | none                 | comma-separated CIDRs of the reverse proxies whose `X-Forwarded-For` and `X-Forwarded-Proto` headers are trusted            |
+| `--ingest-rate-limit`   | `TRACE_INGEST_RATE_LIMIT`   | `200`                | default rate limit of each Project, in Events/s, with a burst of 5 s of it (at least 100 Events); a Project may override it |
+| `--ingest-max-pending`  | `TRACE_INGEST_MAX_PENDING`  | `100000`             | largest backlog of accepted Events not yet processed; beyond it, ingestion answers `503 ingest_overloaded`                  |
+| `--sse-max-connections` | `TRACE_SSE_MAX_CONNECTIONS` | `100`                | largest number of open Realtime streams (`GET /api/realtime`); beyond it, a new one answers `503 realtime_overloaded`       |
+| `--retention-days`      | `TRACE_RETENTION_DAYS`      | `0`                  | [retention period](#retention-period) in days, up to `36500`; `0` keeps Events forever                                      |
 
 `docker compose run --rm raw serve --help` lists the same flags. Logs go to stdout.
 
-`GET /api/health` answers `200 {"status":"ok"}` when both databases respond and the writer is alive, and `503` otherwise. The image declares a `HEALTHCHECK` that runs `raw healthcheck`, since the distroless base has no shell or `curl`. It calls `GET /api/health` on `RAW_HTTP` and exits 0 on `200` and 1 otherwise. `docker ps` then shows the container as `healthy` or `unhealthy`. To move the port, change `RAW_HTTP` rather than passing `--http` to `serve`, so the healthcheck follows it.
+`GET /api/health` answers `200 {"status":"ok"}` when both databases respond and the writer is alive, and `503` otherwise. The image declares a `HEALTHCHECK` that runs `raw healthcheck`, since the distroless base has no shell or `curl`. It calls `GET /api/health` on `TRACE_HTTP` and exits 0 on `200` and 1 otherwise. `docker ps` then shows the container as `healthy` or `unhealthy`. To move the port, change `TRACE_HTTP` rather than passing `--http` to `serve`, so the healthcheck follows it.
 
 ## The data directory
 
@@ -128,7 +128,7 @@ By default raw keeps every Event forever, so `data.db` grows without limit. To d
 
 ```yaml
 environment:
-  RAW_RETENTION_DAYS: 90
+  TRACE_RETENTION_DAYS: 90
 ```
 
 raw then deletes, on start and every hour, in the background:
@@ -183,7 +183,7 @@ file=$(docker compose exec -T raw /raw backup --dir=/data | sed -n 's/^backup wr
 [ -n "$file" ] || { echo "raw backup reported no file" >&2; exit 1; }
 mkdir -p backups
 docker compose cp "raw:$file" backups/
-docker run --rm --quiet -v raw_data:/data alpine rm "$file"
+docker run --rm --quiet -v trc_data:/data alpine rm "$file"
 rsync -a --remove-source-files backups/ backup@backup.example.com:raw/
 ```
 
@@ -224,7 +224,7 @@ Stop raw, copy the volume, and start it again:
 
 ```sh
 docker compose stop raw
-docker run --rm -v raw_data:/data:ro -v "$PWD":/backup alpine \
+docker run --rm -v trc_data:/data:ro -v "$PWD":/backup alpine \
   tar -czf /backup/raw-$(date +%F).tar.gz -C /data --exclude=.lock .
 docker compose start raw
 ```
@@ -235,7 +235,7 @@ To restore it, replace the contents of the volume with the copy:
 
 ```sh
 docker compose stop raw
-docker run --rm -v raw_data:/data -v "$PWD":/backup alpine sh -c '
+docker run --rm -v trc_data:/data -v "$PWD":/backup alpine sh -c '
   find /data -mindepth 1 -delete &&
   tar -xzf /backup/raw-2026-11-27.tar.gz -C /data &&
   chown -R 65532:65532 /data'
@@ -271,7 +271,7 @@ raw refuses to start if a file's schema is newer than the image (`... schema ver
 
 ```sh
 docker compose stop raw
-docker run --rm -v raw_data:/data alpine sh -c '
+docker run --rm -v trc_data:/data alpine sh -c '
   mkdir -p /data/rollback &&
   mv /data/data.db* /data/rollback/ &&
   cp /data/backups/pre-migrate-<from>-<to>.db /data/data.db &&

@@ -29,7 +29,7 @@ _Avoid_: Build, deploy, version (alone)
 **Environment**:
 The deployment stage of the host application where an Event occurred, such as production or staging.
 _Avoid_: Stage, env, tier
-_Not this concept_: an env variable (an operating-system environment variable, such as `RAW_HTTP`); "env" is fine in code and docs with that technical meaning.
+_Not this concept_: an env variable (an operating-system environment variable, such as `TRACE_HTTP`); "env" is fine in code and docs with that technical meaning.
 
 **User**:
 A person using the host application, identified by an opaque id that the application assigns.

@@ -10,7 +10,7 @@
     "core/assets/build/**",
     "web/.svelte-kit/**",
     "core/assets/index.html",
-    "raw_data/**",
+    "trc_data/**",
     ".claude/**",
     "**/node_modules/**"
   ]

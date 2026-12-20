@@ -5,8 +5,8 @@ import { raw } from '@rwhq/node'
 
 const PORT = Number(process.env.PORT ?? 3000)
 const ORIGIN = `http://127.0.0.1:${PORT}`
-const ENDPOINT = process.env.RAW_ENDPOINT ?? 'http://127.0.0.1:8090'
-const INGEST_KEY = process.env.RAW_INGEST_KEY
+const ENDPOINT = process.env.TRACE_ENDPOINT ?? 'http://127.0.0.1:8090'
+const INGEST_KEY = process.env.TRACE_INGEST_KEY
 
 interface Route {
   description: string
@@ -75,7 +75,7 @@ const routes: Record<string, Route> = {
 
 if (!INGEST_KEY) {
   console.error(
-    'RAW_INGEST_KEY is not set: copy .env.example to .env and paste the Ingest Key of a Project.',
+    'TRACE_INGEST_KEY is not set: copy .env.example to .env and paste the Ingest Key of a Project.',
   )
   process.exit(1)
 }

@@ -3,7 +3,7 @@ import { setImmediate as nextTurn } from 'node:timers/promises'
 import { raw } from '../../src/index.ts'
 
 raw.init({
-  endpoint: process.env.RAW_ENDPOINT!,
+  endpoint: process.env.TRACE_ENDPOINT!,
   ingestKey: 'k',
   onFatalError: () => {},
 })

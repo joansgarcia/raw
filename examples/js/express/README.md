@@ -18,7 +18,7 @@ In the UI, create a Project and copy its Ingest Key. Then, in another terminal:
 
 ```sh
 cp examples/js/express/.env.example examples/js/express/.env
-# paste the Ingest Key into RAW_INGEST_KEY
+# paste the Ingest Key into TRACE_INGEST_KEY
 
 pnpm --filter @rwhq/example-express start                # builds the SDK it imports, then starts
 ```

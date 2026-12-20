@@ -17,7 +17,7 @@ func TestHealthcheckPassesAgainstHealthyServer(t *testing.T) {
 }
 
 func TestHealthcheckReadsAddrFromEnv(t *testing.T) {
-	t.Setenv("RAW_HTTP", startServer(t, t.TempDir()).Addr())
+	t.Setenv("TRACE_HTTP", startServer(t, t.TempDir()).Addr())
 
 	res := execute(t, "healthcheck")
 
