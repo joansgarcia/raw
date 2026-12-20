@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/raw-wordmark-on-dark.svg">
-    <img src="docs/brand/raw-wordmark-on-light.svg" alt="raw" height="42">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/trace-wordmark-on-dark.svg">
+    <img src="docs/brand/trace-wordmark-on-light.svg" alt="Trace" height="42">
   </picture>
 </h1>
 

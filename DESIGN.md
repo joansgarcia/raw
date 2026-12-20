@@ -220,6 +220,6 @@ Rules:
   Map: docs/brand/
   Map: docs/brand/README.md
   Map: web/src/lib/components/Logo.svelte
-  Map: docs/brand/raw-wordmark.svg
-  Map: docs/brand/raw-mark.svg
+  Map: docs/brand/trace-wordmark.svg
+  Map: docs/brand/trace-mark.svg
   Map: web/static/assets/favicon.svg

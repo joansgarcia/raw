@@ -70,7 +70,7 @@
     <div
       class="mx-auto flex max-w-page flex-wrap items-center gap-x-6 gap-y-1 px-6 py-2 sm:h-bar sm:flex-nowrap sm:py-0"
     >
-      <Logo mark />
+      <Logo />
       <Nav class="order-last -mx-3 w-full sm:order-0 sm:mx-0 sm:w-auto">
         {#each links as link (link.href)}
           <NavLink href={link.href} current={isCurrent(link.href)}>
