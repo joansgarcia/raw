@@ -19,7 +19,7 @@ go.work.sum
 
 /bin/o11y
 
-/o11y_data/
+core/o11y_data/
 
 node_modules/
 
