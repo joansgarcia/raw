@@ -33,7 +33,7 @@ export function createHttpTransport(options: HttpTransportOptions): Transport {
             headers: {
               'Content-Type': 'application/json',
               'Content-Length': Buffer.byteLength(body),
-              'X-Raw-Ingest-Key': options.ingestKey,
+              'X-Trace-Ingest-Key': options.ingestKey,
             },
           },
           (res) => {

@@ -20,7 +20,7 @@ export class RawClient extends BaseClient {
       options,
       {
         platform: 'browser',
-        sdk: { name: 'raw.javascript.browser', version: pkg.version },
+        sdk: { name: 'trace.javascript.browser', version: pkg.version },
         origin: location.origin,
       },
       createBrowserTransport(options),

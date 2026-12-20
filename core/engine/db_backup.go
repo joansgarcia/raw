@@ -30,7 +30,7 @@ const (
 )
 
 var backupPrefixes = map[BackupKind]string{
-	BackupKindBackup:     "raw-",
+	BackupKindBackup:     "trc-",
 	BackupKindPreRestore: "pre-restore-",
 	BackupKindPreMigrate: "pre-migrate-",
 }

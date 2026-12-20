@@ -17,7 +17,7 @@ export interface Server {
 }
 
 export async function startServer(): Promise<Server> {
-  const dir = await mkdtemp(join(tmpdir(), 'raw-e2e-'))
+  const dir = await mkdtemp(join(tmpdir(), 'trc-e2e-'))
   const server = spawn(binary, ['serve', `--http=${address}`, `--dir=${dir}`])
   const installationURL = await readInstallationURL(server)
   return {

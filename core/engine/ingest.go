@@ -23,7 +23,7 @@ const (
 	DefaultRateLimit      = 200
 	DefaultMaxPending     = 100_000
 	Path                  = "/api/ingest/events"
-	keyHeader             = "X-Raw-Ingest-Key"
+	keyHeader             = "X-Trace-Ingest-Key"
 	keyParam              = "ingest_key"
 	maxSent               = 256 << 10
 	maxBody               = 1 << 20

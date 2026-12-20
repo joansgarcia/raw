@@ -25,7 +25,7 @@ export class RawClient extends BaseClient {
       options,
       {
         platform: 'node',
-        sdk: { name: 'raw.javascript.node', version: pkg.version },
+        sdk: { name: 'trace.javascript.node', version: pkg.version },
         contexts: {
           runtime: { name: 'node', version: process.versions.node },
           os: { name: process.platform },

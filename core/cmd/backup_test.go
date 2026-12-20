@@ -85,7 +85,7 @@ func TestBackupListShowsNewestFirstWithWhatEachHolds(t *testing.T) {
 	shop := createProject(t, s, "shop")
 	recordIssue(t, s, shop, 1)
 	backups := createBackupDir(t, dir)
-	older := filepath.Join(backups, "raw-20261201T090000Z.db")
+	older := filepath.Join(backups, "trc-20261201T090000Z.db")
 	assertSuccess(t, execute(t, "backup", "--out="+older, "--dir="+dir))
 	createProject(t, s, "blog")
 	recordIssue(t, s, shop, 2)
@@ -115,7 +115,7 @@ func TestBackupListShowsNewestFirstWithWhatEachHolds(t *testing.T) {
 func TestBackupListShowsDamagedCopyWithoutContents(t *testing.T) {
 	dir := t.TempDir()
 	createProjects(t, dir, "shop")
-	damaged := filepath.Join(createBackupDir(t, dir), "raw-20261201T090000Z.db")
+	damaged := filepath.Join(createBackupDir(t, dir), "trc-20261201T090000Z.db")
 	writeFile(t, damaged, []byte(strings.Repeat("garbage", 1000)))
 
 	got := listBackups(t, dir)
@@ -149,7 +149,7 @@ func TestBackupPruneKeepsNewestPreRestoresAndOtherCopies(t *testing.T) {
 	dir := t.TempDir()
 	createProjects(t, dir, "shop")
 	backups := createBackupDir(t, dir)
-	backup := filepath.Join(backups, "raw-20261201T090000Z.db")
+	backup := filepath.Join(backups, "trc-20261201T090000Z.db")
 	assertSuccess(t, execute(t, "backup", "--out="+backup, "--dir="+dir))
 	for range 3 {
 		assertSuccess(t, execute(t, "restore", backup, "--dir="+dir))
@@ -199,7 +199,7 @@ func TestBackupPruneDoesNotCountCopiesRestoreRefuses(t *testing.T) {
 func TestBackupPruneKeepZeroRemovesEveryPreRestore(t *testing.T) {
 	dir := t.TempDir()
 	createProjects(t, dir, "shop")
-	backup := filepath.Join(createBackupDir(t, dir), "raw-20261201T090000Z.db")
+	backup := filepath.Join(createBackupDir(t, dir), "trc-20261201T090000Z.db")
 	assertSuccess(t, execute(t, "backup", "--out="+backup, "--dir="+dir))
 	assertSuccess(t, execute(t, "restore", backup, "--dir="+dir))
 
@@ -470,7 +470,7 @@ func recordIssue(t *testing.T, s *engine.Database, projectID string, n int) {
 		"event_id": "0190b7a4-7c1e-7000-8000-%012[1]d",
 		"timestamp": "2026-11-27T10:00:00.000Z",
 		"platform": "javascript",
-		"sdk": {"name": "raw-js", "version": "0.1.0"},
+		"sdk": {"name": "trace-js", "version": "0.1.0"},
 		"exceptions": [{"type": "Error%[1]d", "message": "x is undefined"}]
 	}]}`, n)))
 	if err != nil {

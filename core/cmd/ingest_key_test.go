@@ -18,7 +18,7 @@ func TestIngestKeyListShowsOnlyLastDigits(t *testing.T) {
 	if strings.Contains(res.Stdout, created) {
 		t.Errorf("list shows the full key:\n%s", res.Stdout)
 	}
-	if !strings.Contains(res.Stdout, "raw_****"+created[len(created)-4:]) {
+	if !strings.Contains(res.Stdout, "trc_****"+created[len(created)-4:]) {
 		t.Errorf("list does not show the last digits:\n%s", res.Stdout)
 	}
 }

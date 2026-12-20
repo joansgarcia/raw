@@ -7,7 +7,7 @@ import (
 	"github.com/rawtrace/raw/core/engine"
 )
 
-const sessionCookie = "raw_session"
+const sessionCookie = "trc_session"
 
 type adminItem struct {
 	ID                string    `json:"id"`

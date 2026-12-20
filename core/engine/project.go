@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	KeyPrefix       = "raw_"
+	KeyPrefix       = "trc_"
 	keySize         = 24
 	keyDigits       = 33
 	lastDigits      = 4

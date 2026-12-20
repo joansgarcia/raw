@@ -26,7 +26,7 @@ import (
 
 const (
 	ingestPath      = "/api/ingest/events"
-	keyHeader       = "X-Raw-Ingest-Key"
+	keyHeader       = "X-Trace-Ingest-Key"
 	idPlaceholder   = "00000000-0000-0000-0000-000000000000"
 	rateHeadroom    = 2
 	healthPath      = "/api/health"
@@ -117,7 +117,7 @@ func main() {
 }
 
 func benchmark(o options) (bool, error) {
-	dir, err := os.MkdirTemp("", "raw-bench-")
+	dir, err := os.MkdirTemp("", "trc-bench-")
 	if err != nil {
 		return false, err
 	}
@@ -272,7 +272,7 @@ func buildBodies(size int) func() []byte {
 		"event_id":    idPlaceholder,
 		"timestamp":   "2026-01-01T00:00:00.000Z",
 		"platform":    "javascript",
-		"sdk":         map[string]any{"name": "raw-js", "version": "0.1.0"},
+		"sdk":         map[string]any{"name": "trace-js", "version": "0.1.0"},
 		"level":       "error",
 		"mechanism":   "onerror",
 		"release":     "checkout@1.0.0",

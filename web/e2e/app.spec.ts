@@ -99,14 +99,14 @@ async function signIn(page: Page) {
 async function sendEvent(key: string) {
   const response = await fetch(`${server.url}/api/ingest/events`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Raw-Ingest-Key': key },
+    headers: { 'Content-Type': 'application/json', 'X-Trace-Ingest-Key': key },
     body: JSON.stringify({
       events: [
         {
           event_id: '0190b7a4-7c1e-7000-8000-0000000000aa',
           timestamp: new Date().toISOString(),
           platform: 'javascript',
-          sdk: { name: 'raw-js', version: '0.1.0' },
+          sdk: { name: 'trace-js', version: '0.1.0' },
           exceptions: [{ type: 'CheckoutError', message: 'payment failed' }],
         },
       ],

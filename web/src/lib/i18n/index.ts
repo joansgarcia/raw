@@ -1,7 +1,7 @@
 import en from './en.json'
 import es from './es.json'
 
-const storageKey = 'raw.locale'
+const storageKey = 'trc.locale'
 
 export type Locale = 'en' | 'es'
 

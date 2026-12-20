@@ -89,7 +89,7 @@ describe('when the page is hidden', () => {
     expect(request.method).toBe('POST')
     expect(request.path).toBe('/api/ingest/events?ingest_key=key%201')
     expect(request.headers['content-type']).toMatch(/^text\/plain\b/)
-    expect(request.headers['x-raw-ingest-key']).toBeUndefined()
+    expect(request.headers['x-trace-ingest-key']).toBeUndefined()
     expect(
       server.received.map((r) => r.events.map((event) => event.event_id)),
     ).toEqual([ids])
@@ -130,7 +130,7 @@ describe('when the page is hidden', () => {
 
     expect(
       server.received.map((request) => [
-        request.headers['x-raw-ingest-key'],
+        request.headers['x-trace-ingest-key'],
         request.events.map((event) => event.event_id),
       ]),
     ).toEqual([['k', ids]])
@@ -179,7 +179,7 @@ describe('when the page is shown again', () => {
 
     expect(
       server.received.map((request) => [
-        request.headers['x-raw-ingest-key'],
+        request.headers['x-trace-ingest-key'],
         request.events.map((event) => event.event_id),
       ]),
     ).toEqual([['k', ids]])

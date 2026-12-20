@@ -153,8 +153,8 @@ There are two ways to back up raw:
 
 ```sh
 docker compose exec raw /raw backup --dir=/data
-# backup written to /data/backups/raw-20261204T093000Z.db
-docker compose cp raw:/data/backups/raw-20261204T093000Z.db .
+# backup written to /data/backups/trc-20261204T093000Z.db
+docker compose cp raw:/data/backups/trc-20261204T093000Z.db .
 ```
 
 Without Compose, it is `docker exec <container> /raw backup --dir=/data`. The command only reads `data.db`, and checks the integrity of the copy before it reports it. `--out` writes the copy to another path inside the container; it never overwrites a file. Keep a copy outside the volume. raw never deletes the files in `backups/` on its own, so remove the old ones.
@@ -165,7 +165,7 @@ Without Compose, it is `docker exec <container> /raw backup --dir=/data`. The co
 docker compose exec raw /raw backup list --dir=/data
 # CREATED (UTC)        KIND         PROJECTS  ISSUES  SIZE      FILE
 # 2026-12-05 08:12:40  pre-restore  3         412     12.4 MiB  pre-restore-20261205T081240.512Z.db
-# 2026-12-04 09:30:00  backup       3         398     12.1 MiB  raw-20261204T093000Z.db
+# 2026-12-04 09:30:00  backup       3         398     12.1 MiB  trc-20261204T093000Z.db
 ```
 
 It counts the Projects an Admin has not deleted and their Issues, and shows `?` for a copy it cannot read. A `pre-migrate-*` name carries no time, so its date is the file's modification time.
@@ -176,7 +176,7 @@ A server keeps its volume on one disk, so a backup that stays on it goes down wi
 
 ```sh
 #!/bin/sh
-# /srv/raw/backup.sh
+# /srv/trace/backup.sh
 set -eu
 cd "$(dirname "$0")"
 file=$(docker compose exec -T raw /raw backup --dir=/data | sed -n 's/^backup written to //p')
@@ -190,7 +190,7 @@ rsync -a --remove-source-files backups/ backup@backup.example.com:raw/
 Replace the `rsync` line with whatever stores your copies, such as `rclone move backups/ remote:raw/` for object storage. Make it executable (`chmod +x backup.sh`) and run it once by hand. Then schedule it with `crontab -e`, as a user that can run `docker`, every day at 03:15:
 
 ```
-15 3 * * * /srv/raw/backup.sh >>/var/log/raw-backup.log 2>&1
+15 3 * * * /srv/trace/backup.sh >>/var/log/trc-backup.log 2>&1
 ```
 
 Delete old copies on the other machine as you see fit, and restore one now and then to check that it works.
@@ -202,7 +202,7 @@ Delete old copies on the other machine as you see fit, and restore one now and t
 ```sh
 docker compose stop raw
 docker compose run --rm -v "$PWD":/restore:ro raw \
-  restore /restore/raw-20261204T093000Z.db --dir=/data
+  restore /restore/trc-20261204T093000Z.db --dir=/data
 docker compose start raw
 ```
 
@@ -237,7 +237,7 @@ To restore it, replace the contents of the volume with the copy:
 docker compose stop raw
 docker run --rm -v trc_data:/data -v "$PWD":/backup alpine sh -c '
   find /data -mindepth 1 -delete &&
-  tar -xzf /backup/raw-2026-11-27.tar.gz -C /data &&
+  tar -xzf /backup/trc-2026-11-27.tar.gz -C /data &&
   chown -R 65532:65532 /data'
 docker compose start raw
 ```

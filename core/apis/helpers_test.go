@@ -348,11 +348,11 @@ func sessionCookie(t *testing.T, res *http.Response) *http.Cookie {
 	t.Helper()
 
 	for _, cookie := range res.Cookies() {
-		if cookie.Name == "raw_session" && cookie.Value != "" {
+		if cookie.Name == "trc_session" && cookie.Value != "" {
 			return cookie
 		}
 	}
-	t.Fatalf("no raw_session cookie in %v", res.Header.Values("Set-Cookie"))
+	t.Fatalf("no trc_session cookie in %v", res.Header.Values("Set-Cookie"))
 	return nil
 }
 

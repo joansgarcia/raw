@@ -1,6 +1,6 @@
 export type Theme = 'light' | 'dark'
 
-const storageKey = 'raw.theme'
+const storageKey = 'trc.theme'
 
 let current = $state<Theme>('light')
 

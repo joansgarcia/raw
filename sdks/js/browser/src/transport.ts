@@ -34,7 +34,7 @@ export function createBrowserTransport(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Raw-Ingest-Key': options.ingestKey,
+          'X-Trace-Ingest-Key': options.ingestKey,
         },
         body,
         credentials: 'omit',

@@ -164,7 +164,7 @@ func TestRequestWithAnInvalidKeyIsRejectedWithoutReadingTheBody(t *testing.T) {
 	if err != nil {
 		t.Fatalf("build request: %v", err)
 	}
-	req.Header.Set("X-Raw-Ingest-Key", "not-a-key")
+	req.Header.Set("X-Trace-Ingest-Key", "not-a-key")
 
 	res, err := e.Client.Do(req)
 	if err != nil {
@@ -242,13 +242,13 @@ func TestValidBodiesAreAccepted(t *testing.T) {
 			protocolEvent(2, set("event_id", strings.ToUpper(eventID(2)))),
 		)},
 		{"unknown fields at every level", batch(protocolEvent(1,
-			set("sdk", object{"name": "raw-js", "version": "0.1.0", "integrations": []any{"browser"}}),
+			set("sdk", object{"name": "trace-js", "version": "0.1.0", "integrations": []any{"browser"}}),
 			set("exceptions", []any{object{"type": "TypeError", "frames": []any{object{"filename": "app.js", "module": "app"}}, "kind": "x"}}),
 			set("breadcrumbs", []any{object{"timestamp": "2026-11-27T09:59:00.000Z", "type": "console", "level": "info"}}),
 			set("transaction", "checkout"),
 		))},
 		{"case variants of known fields", batch(protocolEvent(1,
-			set("sdk", object{"name": "raw-js", "version": "0.1.0", "Name": 1}),
+			set("sdk", object{"name": "trace-js", "version": "0.1.0", "Name": 1}),
 			set("exceptions", []any{object{"type": "TypeError", "Type": 7, "FRAMES": "x"}}),
 			set("Level", "bogus"),
 			set("PLATFORM", 1),
@@ -309,7 +309,7 @@ func TestInvalidBodiesAreRejected(t *testing.T) {
 		{"platform not a string", batch(protocolEvent(1, set("platform", []any{"javascript"}))), &first},
 		{"a required field that is null", batch(protocolEvent(1, set("platform", nil))), &first},
 		{"sdk missing", batch(protocolEvent(1, unset("sdk"))), &first},
-		{"sdk.version missing", batch(protocolEvent(1, set("sdk", object{"name": "raw-js"}))), &first},
+		{"sdk.version missing", batch(protocolEvent(1, set("sdk", object{"name": "trace-js"}))), &first},
 		{"level empty", batch(protocolEvent(1, set("level", ""))), &first},
 		{"level unknown", batch(protocolEvent(1, set("level", "info"))), &first},
 		{"mechanism empty", batch(protocolEvent(1, set("mechanism", ""))), &first},
@@ -405,7 +405,7 @@ func TestDifferentKeysInHeaderAndQueryConflict(t *testing.T) {
 
 	res, body := send(t, e, request{
 		Query:   "ingest_key=" + other,
-		Headers: map[string]string{"X-Raw-Ingest-Key": key},
+		Headers: map[string]string{"X-Trace-Ingest-Key": key},
 		Body:    batchOf(1),
 	})
 
@@ -418,7 +418,7 @@ func TestSameKeyInHeaderAndQueryIsAccepted(t *testing.T) {
 
 	res, body := send(t, e, request{
 		Query:   "ingest_key=" + key,
-		Headers: map[string]string{"X-Raw-Ingest-Key": key},
+		Headers: map[string]string{"X-Trace-Ingest-Key": key},
 		Body:    batchOf(1),
 	})
 
@@ -446,7 +446,7 @@ func TestContentTypes(t *testing.T) {
 			_, key := createProject(t, e)
 
 			res, body := send(t, e, request{
-				Headers: map[string]string{"X-Raw-Ingest-Key": key, "Content-Type": c.contentType},
+				Headers: map[string]string{"X-Trace-Ingest-Key": key, "Content-Type": c.contentType},
 				Body:    batchOf(1),
 			})
 
@@ -467,7 +467,7 @@ func TestGzipBodyIsAccepted(t *testing.T) {
 	raw, _ := io.ReadAll(batchOf(2))
 
 	res, body := send(t, e, request{
-		Headers: map[string]string{"X-Raw-Ingest-Key": key, "Content-Encoding": "gzip"},
+		Headers: map[string]string{"X-Trace-Ingest-Key": key, "Content-Encoding": "gzip"},
 		Body:    bytes.NewReader(compress(t, raw)),
 	})
 
@@ -481,7 +481,7 @@ func TestUnsupportedContentEncodingIsRejected(t *testing.T) {
 	_, key := createProject(t, e)
 
 	res, body := send(t, e, request{
-		Headers: map[string]string{"X-Raw-Ingest-Key": key, "Content-Encoding": "br"},
+		Headers: map[string]string{"X-Trace-Ingest-Key": key, "Content-Encoding": "br"},
 		Body:    batchOf(1),
 	})
 
@@ -496,7 +496,7 @@ func TestPreflightAllowsAnyOriginWithoutCredentials(t *testing.T) {
 		Headers: map[string]string{
 			"Origin":                         "https://shop.example.com",
 			"Access-Control-Request-Method":  "POST",
-			"Access-Control-Request-Headers": "content-type, x-raw-ingest-key",
+			"Access-Control-Request-Headers": "content-type, x-trace-ingest-key",
 		},
 	})
 
@@ -510,7 +510,7 @@ func TestPreflightAllowsAnyOriginWithoutCredentials(t *testing.T) {
 		t.Errorf("Access-Control-Allow-Credentials = %q, want none", got)
 	}
 	allowed := strings.ToLower(res.Header.Get("Access-Control-Allow-Headers"))
-	for _, header := range []string{"content-type", "content-encoding", "x-raw-ingest-key"} {
+	for _, header := range []string{"content-type", "content-encoding", "x-trace-ingest-key"} {
 		if !strings.Contains(allowed, header) {
 			t.Errorf("Access-Control-Allow-Headers = %q, want it to hold %s", allowed, header)
 		}
@@ -521,7 +521,7 @@ func TestEveryResponseAllowsAnyOrigin(t *testing.T) {
 	e := newEndpoint(t)
 	_, key := createProject(t, e)
 
-	accepted, _ := send(t, e, request{Headers: map[string]string{"X-Raw-Ingest-Key": key}, Body: batchOf(1)})
+	accepted, _ := send(t, e, request{Headers: map[string]string{"X-Trace-Ingest-Key": key}, Body: batchOf(1)})
 	rejected, _ := send(t, e, request{Body: batchOf(1)})
 
 	for _, res := range []*http.Response{accepted, rejected} {
@@ -537,7 +537,7 @@ func TestGzipBombIsRejected(t *testing.T) {
 	bomb := compress(t, bytes.Repeat([]byte(" "), 64<<20))
 
 	res, body := send(t, e, request{
-		Headers: map[string]string{"X-Raw-Ingest-Key": key, "Content-Encoding": "gzip"},
+		Headers: map[string]string{"X-Trace-Ingest-Key": key, "Content-Encoding": "gzip"},
 		Body:    bytes.NewReader(bomb),
 	})
 
@@ -560,7 +560,7 @@ func TestBodyOverTheSentLimitIsRejected(t *testing.T) {
 			_, key := createProject(t, e)
 
 			res, body := send(t, e, request{
-				Headers: map[string]string{"X-Raw-Ingest-Key": key, "Content-Encoding": c.encoding},
+				Headers: map[string]string{"X-Trace-Ingest-Key": key, "Content-Encoding": c.encoding},
 				Body:    bytes.NewReader(c.body),
 			})
 
@@ -576,13 +576,13 @@ func TestEventOverTheSerializedLimitIsRejected(t *testing.T) {
 		"event_id": "0190b7a4-7c1e-7000-8000-000000000002",
 		"timestamp": "2026-11-27T10:00:00.000Z",
 		"platform": "javascript",
-		"sdk": {"name": "raw-js", "version": "0.1.0"},
+		"sdk": {"name": "trace-js", "version": "0.1.0"},
 		"exceptions": [{"type": "TypeError", "raw_stack": "` + strings.Repeat("a", 130<<10) + `"}]
 	}`
 	raw := `{"events":[` + minimalEvent("0190b7a4-7c1e-7000-8000-000000000001") + `,` + large + `]}`
 
 	res, body := send(t, e, request{
-		Headers: map[string]string{"X-Raw-Ingest-Key": key, "Content-Encoding": "gzip"},
+		Headers: map[string]string{"X-Trace-Ingest-Key": key, "Content-Encoding": "gzip"},
 		Body:    bytes.NewReader(compress(t, []byte(raw))),
 	})
 
@@ -600,7 +600,7 @@ func TestProjectOverItsRateLimitIsRateLimited(t *testing.T) {
 	_, key := createProject(t, e)
 	post(t, e, key, 100, http.StatusAccepted)
 
-	res, body := send(t, e, request{Headers: map[string]string{"X-Raw-Ingest-Key": key}, Body: batchOf(1)})
+	res, body := send(t, e, request{Headers: map[string]string{"X-Trace-Ingest-Key": key}, Body: batchOf(1)})
 
 	assertError(t, res, body, http.StatusTooManyRequests, "rate_limited")
 	if got := res.Header.Get("Retry-After"); got != "1" {
@@ -613,7 +613,7 @@ func TestRateLimitedBatchConsumesNoTokens(t *testing.T) {
 	_, key := createProject(t, e)
 	post(t, e, key, 60, http.StatusAccepted)
 
-	res, body := send(t, e, request{Headers: map[string]string{"X-Raw-Ingest-Key": key}, Body: batchOf(50)})
+	res, body := send(t, e, request{Headers: map[string]string{"X-Trace-Ingest-Key": key}, Body: batchOf(50)})
 
 	assertError(t, res, body, http.StatusTooManyRequests, "rate_limited")
 	if got := res.Header.Get("Retry-After"); got != "10" {
@@ -653,7 +653,7 @@ func TestBacklogOverTheMaximumIsOverloaded(t *testing.T) {
 	_, key := createProject(t, e)
 	post(t, e, key, 2, http.StatusAccepted)
 
-	res, body := send(t, e, request{Headers: map[string]string{"X-Raw-Ingest-Key": key}, Body: batchOf(1)})
+	res, body := send(t, e, request{Headers: map[string]string{"X-Trace-Ingest-Key": key}, Body: batchOf(1)})
 
 	assertOverloaded(t, res, body)
 	if got := e.Queue.Pending(); got != 2 {
@@ -679,7 +679,7 @@ func TestStalledWriterIsOverloadedAndAcceptedEventsAreProcessed(t *testing.T) {
 	var wg sync.WaitGroup
 	for i := range batches {
 		wg.Go(func() {
-			res, body := send(t, e, request{Headers: map[string]string{"X-Raw-Ingest-Key": key}, Body: numberedBatch(i*10, 10)})
+			res, body := send(t, e, request{Headers: map[string]string{"X-Trace-Ingest-Key": key}, Body: numberedBatch(i*10, 10)})
 			results[i] = result{res, body}
 			answered <- struct{}{}
 		})
@@ -720,7 +720,7 @@ func TestFullDiskIsOverloaded(t *testing.T) {
 		t.Fatalf("limit ingest.db: %v", err)
 	}
 
-	res, body := send(t, e, request{Headers: map[string]string{"X-Raw-Ingest-Key": key}, Body: numberedBatch(0, 100)})
+	res, body := send(t, e, request{Headers: map[string]string{"X-Trace-Ingest-Key": key}, Body: numberedBatch(0, 100)})
 
 	assertOverloaded(t, res, body)
 }
@@ -732,7 +732,7 @@ func TestRejectionsAreLoggedByProjectAndCode(t *testing.T) {
 	post(t, e, key, 100, http.StatusAccepted)
 	post(t, e, key, 50, http.StatusTooManyRequests)
 	post(t, e, key, 50, http.StatusTooManyRequests)
-	send(t, e, request{Headers: map[string]string{"X-Raw-Ingest-Key": key, "Content-Type": "application/xml"}, Body: batchOf(1)})
+	send(t, e, request{Headers: map[string]string{"X-Trace-Ingest-Key": key, "Content-Type": "application/xml"}, Body: batchOf(1)})
 
 	e.Handler.Close()
 	record := waitRecord(t, logs, "ingest rejections")
@@ -856,7 +856,7 @@ func postBody(t *testing.T, e *endpoint, key, body string) (int, string) {
 
 	headers := map[string]string{}
 	if key != "" {
-		headers["X-Raw-Ingest-Key"] = key
+		headers["X-Trace-Ingest-Key"] = key
 	}
 	res, got := send(t, e, request{Headers: headers, Body: strings.NewReader(body)})
 	return res.StatusCode, got
@@ -903,7 +903,7 @@ func minimalEvent(id string) string {
 		"event_id": %q,
 		"timestamp": "2026-11-27T10:00:00.000Z",
 		"platform": "javascript",
-		"sdk": {"name": "raw-js", "version": "0.1.0"},
+		"sdk": {"name": "trace-js", "version": "0.1.0"},
 		"exceptions": [{"type": "TypeError", "message": "x is undefined"}]
 	}`, id)
 }
@@ -915,7 +915,7 @@ func protocolEvent(n int, change ...func(object)) object {
 		"event_id":   eventID(n),
 		"timestamp":  "2026-11-27T10:00:00.000Z",
 		"platform":   "javascript",
-		"sdk":        object{"name": "raw-js", "version": "0.1.0"},
+		"sdk":        object{"name": "trace-js", "version": "0.1.0"},
 		"exceptions": []any{object{"type": "TypeError", "message": "x is undefined"}},
 	}
 	for _, c := range change {
@@ -1015,7 +1015,7 @@ func randomHex(t *testing.T, n int) string {
 func post(t *testing.T, e *endpoint, key string, n, status int) {
 	t.Helper()
 
-	res, body := send(t, e, request{Headers: map[string]string{"X-Raw-Ingest-Key": key}, Body: batchOf(n)})
+	res, body := send(t, e, request{Headers: map[string]string{"X-Trace-Ingest-Key": key}, Body: batchOf(n)})
 	if res.StatusCode != status {
 		t.Fatalf("batch of %d: response = %d %s, want %d", n, res.StatusCode, body, status)
 	}

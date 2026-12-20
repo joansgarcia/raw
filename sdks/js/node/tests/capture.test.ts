@@ -41,12 +41,12 @@ describe('captureException', () => {
     expect(request.schemaErrors).toEqual([])
     expect(request.method).toBe('POST')
     expect(request.path).toBe('/api/ingest/events')
-    expect(request.headers['x-raw-ingest-key']).toBe('key-1')
+    expect(request.headers['x-trace-ingest-key']).toBe('key-1')
     expect(request.events).toHaveLength(1)
     expect(request.events[0]).toMatchObject({
       event_id: id,
       platform: 'node',
-      sdk: { name: 'raw.javascript.node', version: pkg.version },
+      sdk: { name: 'trace.javascript.node', version: pkg.version },
       level: 'warning',
       environment: 'staging',
       release: 'shop@1.2.3',

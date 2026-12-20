@@ -26,12 +26,12 @@ describe('captureException', () => {
     expect(request.schemaErrors).toEqual([])
     expect(request.method).toBe('POST')
     expect(request.path).toBe('/api/ingest/events')
-    expect(request.headers['x-raw-ingest-key']).toBe('key-1')
+    expect(request.headers['x-trace-ingest-key']).toBe('key-1')
     expect(request.events).toEqual([
       expect.objectContaining({
         event_id: id,
         platform: 'browser',
-        sdk: { name: 'raw.javascript.browser', version: pkg.version },
+        sdk: { name: 'trace.javascript.browser', version: pkg.version },
         handled: true,
         mechanism: 'manual',
         exceptions: [
