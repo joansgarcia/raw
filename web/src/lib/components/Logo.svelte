@@ -1,34 +1,51 @@
 <script lang="ts">
   interface Props {
     size?: 'bar' | 'hero'
+    mark?: boolean
     class?: string
   }
 
-  const { size = 'bar', class: className }: Props = $props()
+  const { size = 'bar', mark = false, class: className }: Props = $props()
 </script>
 
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 39 21"
+  viewBox={mark ? '0 0 32 32' : '0 0 162 32'}
   fill="none"
   role="img"
-  aria-label="o11y"
+  aria-label="raw"
   class={[
-    'inline-block aspect-39/21 text-ink',
-    size === 'bar' ? 'h-5.25' : 'h-10.5',
+    'inline-block text-ink',
+    mark ? 'aspect-square' : 'aspect-162/32',
+    mark
+      ? size === 'bar'
+        ? 'h-10'
+        : 'h-16'
+      : size === 'bar'
+        ? 'h-5.25'
+        : 'h-10.5',
     className,
   ]}
 >
-  <path
-    fill="currentColor"
-    d="M8,0A8,8 0 1,0 8,16A8,8 0 1,0 8,0ZM8,2A6,6 0 1,1 8,14A6,6 0 1,1 8,2ZM18.5,6L19.5,6Q20,6 20,6.5L20,15.5Q20,16 19.5,16L18.5,16Q18,16 18,15.5L18,6.5Q18,6 18.5,6ZM22.5,0L23.5,0Q24,0 24,0.5L24,15.5Q24,16 23.5,16L22.5,16Q22,16 22,15.5L22,0.5Q22,0 22.5,0Z"
-  />
-  <path
-    fill="none"
+  <g
     stroke="currentColor"
     stroke-width="2"
-    stroke-linecap="round"
+    stroke-linecap="square"
     stroke-linejoin="round"
-    d="M28,5L32.5,14.5M37,5L31.5,18Q30.5,20 28.5,20"
-  />
+  >
+    <path d="M7 25V7h13v9H7M15 16l9 9M25 7v4" />
+  </g>
+  {#if !mark}
+    <text
+      x="42"
+      y="24.5"
+      fill="currentColor"
+      font-family="'Helvetica Neue', 'Inter', Arial, sans-serif"
+      font-size="23.5"
+      font-weight="500"
+      letter-spacing="0.02em"
+    >
+      raw
+    </text>
+  {/if}
 </svg>
