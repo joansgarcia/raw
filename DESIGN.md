@@ -1,5 +1,5 @@
 ---
-name: o11y
+name: raw
 description: Self-hosted error tracking UI; a calm instrument for triage with a pinch of structural brutalism.
 colors:
   canvas: 'light-dark(oklch(0.982 0.002 248), oklch(0.179 0.004 286))'
@@ -178,9 +178,9 @@ components:
     border: '1px solid {colors.error}'
 ---
 
-# Design System: o11y
+# Design System: raw
 
-Name: o11y
+Name: raw
 Colors: primary: ink light-dark(oklch(0.273 0.011 271), oklch(0.949 0.003 265)); neutral: canvas light-dark(oklch(0.982 0.002 248), oklch(0.179 0.004 286)) (+17 more in the sidecar)
 Fonts: Google Sans (display, headline, title, subtitle, body, label, button); Google Sans Code (data, data-strong)
 Type sizes: display 2rem, headline 1.375rem, title 1.125rem, subtitle 1rem, body 0.875rem, label 0.875rem, button 0.875rem, data 0.875rem, data-strong 0.875rem
@@ -220,6 +220,6 @@ Rules:
   Map: docs/brand/
   Map: docs/brand/README.md
   Map: web/src/lib/components/Logo.svelte
-  Map: docs/brand/o11y-wordmark.svg
-  Map: docs/brand/o11y-mark.svg
+  Map: docs/brand/raw-wordmark.svg
+  Map: docs/brand/raw-mark.svg
   Map: web/static/assets/favicon.svg

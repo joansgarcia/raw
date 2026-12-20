@@ -4,7 +4,7 @@ import (
 	"context"
 	"os"
 
-	"github.com/joansgarcia/o11y/core/cmd"
+	"github.com/rawtrace/raw/core/cmd"
 )
 
 var version = "dev"

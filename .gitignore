@@ -17,9 +17,9 @@ go.work.sum
 
 .env
 
-/bin/o11y
+/bin/rw
 
-core/o11y_data/
+core/raw_data/
 
 node_modules/
 

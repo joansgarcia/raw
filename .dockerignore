@@ -1,8 +1,8 @@
 .git/
 **/node_modules/
-/bin/o11y
+/bin/rw
 /dist/
-/o11y_data/
+/raw_data/
 /core/assets/build/
 /web/.svelte-kit/
 /web/test-results/

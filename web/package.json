@@ -1,5 +1,5 @@
 {
-  "name": "@geto11y/web",
+  "name": "@rwhq/web",
   "private": true,
   "type": "module",
   "imports": {

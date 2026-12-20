@@ -1,4 +1,4 @@
-import type { Transport, TransportResponse } from '@geto11y/core'
+import type { Transport, TransportResponse } from '@rwhq/core'
 import { Buffer } from 'node:buffer'
 import { request as httpRequest } from 'node:http'
 import { request as httpsRequest } from 'node:https'
@@ -33,7 +33,7 @@ export function createHttpTransport(options: HttpTransportOptions): Transport {
             headers: {
               'Content-Type': 'application/json',
               'Content-Length': Buffer.byteLength(body),
-              'X-O11y-Ingest-Key': options.ingestKey,
+              'X-Raw-Ingest-Key': options.ingestKey,
             },
           },
           (res) => {

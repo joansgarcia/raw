@@ -7,8 +7,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const binary =
-  process.env.O11Y_BIN ??
-  fileURLToPath(new URL('../../bin/o11y', import.meta.url))
+  process.env.RAW_BIN ?? fileURLToPath(new URL('../../bin/rw', import.meta.url))
 const address = '127.0.0.1:8098'
 
 export interface Server {
@@ -18,7 +17,7 @@ export interface Server {
 }
 
 export async function startServer(): Promise<Server> {
-  const dir = await mkdtemp(join(tmpdir(), 'o11y-e2e-'))
+  const dir = await mkdtemp(join(tmpdir(), 'raw-e2e-'))
   const server = spawn(binary, ['serve', `--http=${address}`, `--dir=${dir}`])
   const installationURL = await readInstallationURL(server)
   return {
@@ -44,7 +43,7 @@ function readInstallationURL(server: ChildProcess): Promise<string> {
     server.stderr?.on('data', read)
     server.once('error', reject)
     server.once('exit', (code) =>
-      reject(new Error(`o11y serve exited with code ${code}: ${log}`)),
+      reject(new Error(`raw serve exited with code ${code}: ${log}`)),
     )
   })
 }

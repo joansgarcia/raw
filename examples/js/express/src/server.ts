@@ -1,22 +1,22 @@
 import process from 'node:process'
-import { o11yErrorHandler, setup } from '@geto11y/express'
-import { o11y } from '@geto11y/node'
+import { rawErrorHandler, setup } from '@rwhq/express'
+import { raw } from '@rwhq/node'
 import express from 'express'
 import { describeRoutes, mountRoutes } from './routes/index.ts'
 
 const PORT = Number(process.env.PORT ?? 3000)
 const ORIGIN = `http://127.0.0.1:${PORT}`
-const ENDPOINT = process.env.O11Y_ENDPOINT ?? 'http://127.0.0.1:8090'
-const INGEST_KEY = process.env.O11Y_INGEST_KEY
+const ENDPOINT = process.env.RAW_ENDPOINT ?? 'http://127.0.0.1:8090'
+const INGEST_KEY = process.env.RAW_INGEST_KEY
 
 if (!INGEST_KEY) {
   console.error(
-    'O11Y_INGEST_KEY is not set: copy .env.example to .env and paste the Ingest Key of a Project.',
+    'RAW_INGEST_KEY is not set: copy .env.example to .env and paste the Ingest Key of a Project.',
   )
   process.exit(1)
 }
 
-o11y.init({
+raw.init({
   endpoint: ENDPOINT,
   ingestKey: INGEST_KEY,
   environment: 'development',
@@ -32,7 +32,7 @@ setup(app)
 
 mountRoutes(app, ORIGIN)
 
-app.use(o11yErrorHandler())
+app.use(rawErrorHandler())
 
 const server = app.listen(PORT, () => {
   process.stdout.write(
@@ -50,7 +50,7 @@ async function shutDown(): Promise<void> {
     const closed = new Promise((resolve) => server.close(resolve))
     server.closeAllConnections()
     await closed
-    await o11y.close()
+    await raw.close()
   } finally {
     process.exit(0)
   }

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/joansgarcia/o11y/core/engine"
+	"github.com/rawtrace/raw/core/engine"
 )
 
 func TestIssueIgnoredWithinItsWindowSignalsNothing(t *testing.T) {

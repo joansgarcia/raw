@@ -10,4 +10,4 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/joansgarcia/o11y
+        - github.com/rawtrace/raw

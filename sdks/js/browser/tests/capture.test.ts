@@ -2,7 +2,7 @@ import type { IngestServer } from '../../node/tests/support/ingest-server.ts'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { startIngestServer } from '../../node/tests/support/ingest-server.ts'
 import pkg from '../package.json' with { type: 'json' }
-import { o11y } from '../src/index.ts'
+import { raw } from '../src/index.ts'
 
 let server: IngestServer
 
@@ -11,27 +11,27 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
-  await o11y.close()
+  await raw.close()
   await server.close()
 })
 
 describe('captureException', () => {
   it('sends a protocol-valid Event from the browser SDK with the Ingest Key in the header', async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'key-1' })
+    raw.init({ endpoint: server.endpoint, ingestKey: 'key-1' })
 
-    const id = o11y.captureException(new TypeError('x is undefined'))
-    await o11y.flush()
+    const id = raw.captureException(new TypeError('x is undefined'))
+    await raw.flush()
     const request = await server.next()
 
     expect(request.schemaErrors).toEqual([])
     expect(request.method).toBe('POST')
     expect(request.path).toBe('/api/ingest/events')
-    expect(request.headers['x-o11y-ingest-key']).toBe('key-1')
+    expect(request.headers['x-raw-ingest-key']).toBe('key-1')
     expect(request.events).toEqual([
       expect.objectContaining({
         event_id: id,
         platform: 'browser',
-        sdk: { name: 'o11y.javascript.browser', version: pkg.version },
+        sdk: { name: 'raw.javascript.browser', version: pkg.version },
         handled: true,
         mechanism: 'manual',
         exceptions: [
@@ -45,7 +45,7 @@ describe('captureException', () => {
   })
 
   it("marks as in_app only the frames of the page's own origin", async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    raw.init({ endpoint: server.endpoint, ingestKey: 'k' })
     const error = new Error('boom')
     error.stack = [
       'Error: boom',
@@ -54,8 +54,8 @@ describe('captureException', () => {
       '    at dev (webpack-internal:///./src/checkout.ts:4:2)',
     ].join('\n')
 
-    o11y.captureException(error)
-    await o11y.flush()
+    raw.captureException(error)
+    await raw.flush()
     const request = await server.next()
 
     expect(

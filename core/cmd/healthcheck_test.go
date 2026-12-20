@@ -5,7 +5,7 @@ import (
 	"net"
 	"testing"
 
-	"github.com/joansgarcia/o11y/core/apis"
+	"github.com/rawtrace/raw/core/apis"
 )
 
 func TestHealthcheckPassesAgainstHealthyServer(t *testing.T) {
@@ -17,7 +17,7 @@ func TestHealthcheckPassesAgainstHealthyServer(t *testing.T) {
 }
 
 func TestHealthcheckReadsAddrFromEnv(t *testing.T) {
-	t.Setenv("O11Y_HTTP", startServer(t, t.TempDir()).Addr())
+	t.Setenv("RAW_HTTP", startServer(t, t.TempDir()).Addr())
 
 	res := execute(t, "healthcheck")
 

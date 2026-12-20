@@ -1,12 +1,12 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { createServer } from 'node:http'
 import process from 'node:process'
-import { o11y } from '@geto11y/node'
+import { raw } from '@rwhq/node'
 
 const PORT = Number(process.env.PORT ?? 3000)
 const ORIGIN = `http://127.0.0.1:${PORT}`
-const ENDPOINT = process.env.O11Y_ENDPOINT ?? 'http://127.0.0.1:8090'
-const INGEST_KEY = process.env.O11Y_INGEST_KEY
+const ENDPOINT = process.env.RAW_ENDPOINT ?? 'http://127.0.0.1:8090'
+const INGEST_KEY = process.env.RAW_INGEST_KEY
 
 interface Route {
   description: string
@@ -17,9 +17,9 @@ const routes: Record<string, Route> = {
   '/checkout': {
     description: 'throws with a User, a tag and a Breadcrumb; try ?user=42',
     run: (url) => {
-      o11y.setUser({ id: url.searchParams.get('user') ?? 'anonymous' })
-      o11y.setTag('feature', 'checkout')
-      o11y.addBreadcrumb({
+      raw.setUser({ id: url.searchParams.get('user') ?? 'anonymous' })
+      raw.setTag('feature', 'checkout')
+      raw.addBreadcrumb({
         message: 'cart loaded',
         data: { items: 3 },
       })
@@ -42,7 +42,7 @@ const routes: Record<string, Route> = {
       'groups every provider in one Issue with a Custom Group Key; try ?provider=acme',
     run: (url) => {
       const provider = url.searchParams.get('provider') ?? 'acme'
-      o11y.captureException(
+      raw.captureException(
         new Error(`payment provider ${provider} timed out`),
         {
           groupKey: ['payment-timeout'],
@@ -75,12 +75,12 @@ const routes: Record<string, Route> = {
 
 if (!INGEST_KEY) {
   console.error(
-    'O11Y_INGEST_KEY is not set: copy .env.example to .env and paste the Ingest Key of a Project.',
+    'RAW_INGEST_KEY is not set: copy .env.example to .env and paste the Ingest Key of a Project.',
   )
   process.exit(1)
 }
 
-o11y.init({
+raw.init({
   endpoint: ENDPOINT,
   ingestKey: INGEST_KEY,
   environment: 'development',
@@ -88,7 +88,7 @@ o11y.init({
   debug: true,
 })
 
-const server = createServer((req, res) => o11y.withScope(() => serve(req, res)))
+const server = createServer((req, res) => raw.withScope(() => serve(req, res)))
 
 server.listen(PORT, () => {
   process.stdout.write(
@@ -107,19 +107,19 @@ async function serve(req: IncomingMessage, res: ServerResponse): Promise<void> {
     return
   }
 
-  o11y.setRequest(req)
-  o11y.setTag('route', url.pathname)
+  raw.setRequest(req)
+  raw.setTag('route', url.pathname)
   try {
     respond(res, 200, await route.run(url))
   } catch (err) {
-    const eventId = o11y.captureException(err)
+    const eventId = raw.captureException(err)
     respond(res, 500, `reported as Event ${eventId}`)
   }
 }
 
 async function shutDown(): Promise<void> {
   server.close()
-  await o11y.close()
+  await raw.close()
   process.exit(0)
 }
 

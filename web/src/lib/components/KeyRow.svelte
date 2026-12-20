@@ -11,7 +11,7 @@
     onrevoke: () => Promise<void>
   }
 
-  const prefix = 'o11y_'
+  const prefix = 'raw_'
 
   const { key, last, busy, onrevoke }: Props = $props()
 

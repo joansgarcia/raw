@@ -2,14 +2,14 @@ import type { IngestServer } from '../../node/tests/support/ingest-server.ts'
 import { Buffer } from 'node:buffer'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { startIngestServer } from '../../node/tests/support/ingest-server.ts'
-import { O11yClient } from '../src/index.ts'
+import { RawClient } from '../src/index.ts'
 
 const KEEPALIVE_QUOTA = 64 * 1024
 const MAX_BATCH_BYTES = 60 * 1024
 const nodeFetch = globalThis.fetch
 
 let server: IngestServer
-let client: O11yClient
+let client: RawClient
 let keepalives: (boolean | undefined)[]
 let beaconTakes: boolean
 let responses: number
@@ -41,7 +41,7 @@ afterEach(async () => {
 
 describe('sending with fetch', () => {
   it('keeps each request alive past the page and within 60 KiB', async () => {
-    client = new O11yClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
 
     const ids = capture(9, 15_000)
     await client.flush()
@@ -62,7 +62,7 @@ describe('sending with fetch', () => {
   })
 
   it('sends an Event that alone is over 60 KiB without keepalive, which the browser would refuse', async () => {
-    client = new O11yClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
 
     const [small, big] = [...capture(1, 100), ...capture(1, 70_000)]
     await client.flush()
@@ -78,7 +78,7 @@ describe('sending with fetch', () => {
 
 describe('when the page is hidden', () => {
   it('hands what is queued to sendBeacon, as text/plain with the Ingest Key in the URL', async () => {
-    client = new O11yClient({ endpoint: server.endpoint, ingestKey: 'key 1' })
+    client = new RawClient({ endpoint: server.endpoint, ingestKey: 'key 1' })
     const ids = capture(3, 100)
 
     hidePage()
@@ -89,14 +89,14 @@ describe('when the page is hidden', () => {
     expect(request.method).toBe('POST')
     expect(request.path).toBe('/api/ingest/events?ingest_key=key%201')
     expect(request.headers['content-type']).toMatch(/^text\/plain\b/)
-    expect(request.headers['x-o11y-ingest-key']).toBeUndefined()
+    expect(request.headers['x-raw-ingest-key']).toBeUndefined()
     expect(
       server.received.map((r) => r.events.map((event) => event.event_id)),
     ).toEqual([ids])
   })
 
   it('splits what is queued into beacons of at most 60 KiB', async () => {
-    client = new O11yClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
     const ids = capture(9, 15_000)
 
     hidePage()
@@ -121,7 +121,7 @@ describe('when the page is hidden', () => {
   })
 
   it('keeps for fetch what sendBeacon does not take', async () => {
-    client = new O11yClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
     beaconTakes = false
     const ids = capture(3, 100)
 
@@ -130,7 +130,7 @@ describe('when the page is hidden', () => {
 
     expect(
       server.received.map((request) => [
-        request.headers['x-o11y-ingest-key'],
+        request.headers['x-raw-ingest-key'],
         request.events.map((event) => event.event_id),
       ]),
     ).toEqual([['k', ids]])
@@ -139,7 +139,7 @@ describe('when the page is hidden', () => {
 
 describe('when the page is hidden with Events sendBeacon cannot carry', () => {
   it('still hands over the smaller Events queued behind one that is too large', async () => {
-    client = new O11yClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
     const [big, ...small] = [...capture(1, 70_000), ...capture(2, 100)]
 
     hidePage()
@@ -156,7 +156,7 @@ describe('when the page is hidden with Events sendBeacon cannot carry', () => {
 
   it('sends nothing while a 429 has paused the client', async () => {
     server.reply({ status: 429, retryAfter: 30 })
-    client = new O11yClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
     capture(10, 100)
     await server.next()
     await waitFor(() => responses === 1)
@@ -171,7 +171,7 @@ describe('when the page is hidden with Events sendBeacon cannot carry', () => {
 
 describe('when the page is shown again', () => {
   it('leaves what is queued to the next batch', async () => {
-    client = new O11yClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
     const ids = capture(3, 100)
 
     showPage()
@@ -179,7 +179,7 @@ describe('when the page is shown again', () => {
 
     expect(
       server.received.map((request) => [
-        request.headers['x-o11y-ingest-key'],
+        request.headers['x-raw-ingest-key'],
         request.events.map((event) => event.event_id),
       ]),
     ).toEqual([['k', ids]])

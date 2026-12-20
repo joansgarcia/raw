@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/joansgarcia/o11y/core/engine"
-	"github.com/joansgarcia/o11y/core/migrations"
+	"github.com/rawtrace/raw/core/engine"
+	"github.com/rawtrace/raw/core/migrations"
 )
 
 var (

@@ -1,5 +1,5 @@
 {
-  "name": "@geto11y/example-browser",
+  "name": "@rwhq/example-browser",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@geto11y/browser": "workspace:*"
+    "@rwhq/browser": "workspace:*"
   },
   "devDependencies": {
     "typescript": "catalog:cli",

@@ -1,10 +1,10 @@
 # Benchmark
 
-The benchmark verifies the capacity target of o11y, which keeps its data in SQLite inside a single process: ~500 Events/s with a p99 ingest latency under 50 ms on 2 vCPU / 4 GB. It is an acceptance criterion, not a CI test.
+The benchmark verifies the capacity target of raw, which keeps its data in SQLite inside a single process: ~500 Events/s with a p99 ingest latency under 50 ms on 2 vCPU / 4 GB. It is an acceptance criterion, not a CI test.
 
 ## How it runs
 
-`make bench` builds `bin/o11y` as `make build` does, creates a Project in a temporary data directory, starts `o11y serve` on a free port over it, and runs the load generator in [`bench/`](../bench) against it.
+`make bench` builds `bin/rw` as `make build` does, creates a Project in a temporary data directory, starts `rw serve` on a free port over it, and runs the load generator in [`bench/`](../bench) against it.
 
 - The load goes to the real ingest endpoint, `POST /api/ingest/events`, with the Project's Ingest Key: one Event of the ingest protocol per request, about 2 KiB, with a new `event_id` each, frames, Breadcrumbs, and values that Redaction replaces. Each Event goes through the whole path: validation, Redaction, rate limit, backpressure, the group commit to `ingest.db`, and the workers that group it into its Issue in `data.db`. The latency is that of the `202`, which arrives after the group commit.
 - The server runs with `--ingest-rate-limit` at twice the load, so the limiter runs on every Event without refusing any.

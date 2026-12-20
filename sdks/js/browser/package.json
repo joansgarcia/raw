@@ -1,10 +1,10 @@
 {
-  "name": "@geto11y/browser",
-  "version": "0.3.1",
+  "name": "@rwhq/browser",
+  "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joansgarcia/o11y.git",
+    "url": "git+https://github.com/rawtrace/raw.git",
     "directory": "sdks/js/browser"
   },
   "files": [
@@ -34,7 +34,7 @@
     "size": "node scripts/size.ts"
   },
   "dependencies": {
-    "@geto11y/core": "workspace:*"
+    "@rwhq/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:types",

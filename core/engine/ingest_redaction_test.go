@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/joansgarcia/o11y/core/engine"
+	"github.com/rawtrace/raw/core/engine"
 )
 
 func TestRedactionIsStoredAtEveryLevel(t *testing.T) {

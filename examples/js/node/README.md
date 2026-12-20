@@ -1,6 +1,6 @@
 # Node example
 
-A small HTTP server that reports its failures to a local o11y server with `@geto11y/node`. Each route fails in a different way, to see how o11y captures and groups it.
+A small HTTP server that reports its failures to a local raw server with `@rwhq/node`. Each route fails in a different way, to see how raw captures and groups it.
 
 It uses the SDK of this repository, not the one published to npm.
 
@@ -12,20 +12,20 @@ From the root of the repository:
 pnpm install
 pnpm --filter "./sdks/js/*" build   # the example imports the built SDK
 
-make dev                            # the o11y server and its UI
+make dev                            # the raw server and its UI
 ```
 
 Open the UI that `make dev` printed. The first time, the server logs an installation URL to create the first Admin.
 
-In the UI, create a Project and copy the Ingest Key it shows. The `o11y project create` command does the same, but only while the server is stopped: one process owns the data directory.
+In the UI, create a Project and copy the Ingest Key it shows. The `raw project create` command does the same, but only while the server is stopped: one process owns the data directory.
 
 In another terminal:
 
 ```sh
 cp examples/js/node/.env.example examples/js/node/.env
-# paste the Ingest Key into O11Y_INGEST_KEY
+# paste the Ingest Key into RAW_INGEST_KEY
 
-pnpm --filter @geto11y/example-node start
+pnpm --filter @rwhq/example-node start
 ```
 
 Request a route and watch its Issue appear in the UI:

@@ -1,10 +1,10 @@
 {
-  "name": "@geto11y/node",
-  "version": "0.4.0",
+  "name": "@rwhq/node",
+  "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joansgarcia/o11y.git",
+    "url": "git+https://github.com/rawtrace/raw.git",
     "directory": "sdks/js/node"
   },
   "files": [
@@ -32,7 +32,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@geto11y/core": "workspace:*"
+    "@rwhq/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:types",

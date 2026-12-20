@@ -49,6 +49,6 @@ The one exception: behaviour forced by something external you cannot change (lib
 `web/` has two kinds of test and no unit tests. Write few tests, and favour integration.
 
 - **Integration** (`web/tests/integrations/`, Vitest + Testing Library): render a page or component, stub `fetch`, act as the user and assert what they see or the navigation that follows.
-- **E2E** (`web/e2e/`, Playwright): one journey per flow against the real `o11y` binary.
+- **E2E** (`web/e2e/`, Playwright): one journey per flow against the real `rw` binary.
 - Never test a helper, store or component in isolation; reach it through the page that uses it.
 - Query by role or label, never by class or test id.

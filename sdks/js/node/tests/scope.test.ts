@@ -1,6 +1,6 @@
 import type { IngestServer } from './support/ingest-server.ts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { o11y } from '../src/index.ts'
+import { raw } from '../src/index.ts'
 import { startIngestServer } from './support/ingest-server.ts'
 
 type SentEvent = Record<string, any>
@@ -17,12 +17,12 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
-  o11y.init({ endpoint: server.endpoint, ingestKey: 'k', enabled: false })
+  raw.init({ endpoint: server.endpoint, ingestKey: 'k', enabled: false })
   await server.close()
 })
 
 async function eventsByMessage(): Promise<Record<string, SentEvent>> {
-  await o11y.flush()
+  await raw.flush()
   const request = await server.next()
   expect(request.schemaErrors).toEqual([])
   return Object.fromEntries(
@@ -46,17 +46,17 @@ function gate(): Gate {
 
 describe('withScope', () => {
   it('keeps the context of two concurrent requests apart', async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    raw.init({ endpoint: server.endpoint, ingestKey: 'k' })
     const identified = gate()
     const queried = gate()
     const handle = (name: string): Promise<void> =>
-      o11y.withScope(async () => {
-        o11y.setUser({ id: name })
-        o11y.setTag('request', name)
+      raw.withScope(async () => {
+        raw.setUser({ id: name })
+        raw.setTag('request', name)
         await identified.opened
-        o11y.addBreadcrumb({ message: `${name} queried` })
+        raw.addBreadcrumb({ message: `${name} queried` })
         await queried.opened
-        o11y.captureException(new Error(name))
+        raw.captureException(new Error(name))
       })
 
     const handled = Promise.all([handle('a'), handle('b')])
@@ -75,16 +75,16 @@ describe('withScope', () => {
   })
 
   it('inherits the request of the outer scope, and replaces it only inside', async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    raw.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
-    o11y.withScope(() => {
-      o11y.setRequest({ method: 'GET', url: '/outer' })
-      o11y.withScope(() => {
-        o11y.captureException(new Error('inherited'))
-        o11y.setRequest({ method: 'POST', url: '/inner' })
-        o11y.captureException(new Error('replaced'))
+    raw.withScope(() => {
+      raw.setRequest({ method: 'GET', url: '/outer' })
+      raw.withScope(() => {
+        raw.captureException(new Error('inherited'))
+        raw.setRequest({ method: 'POST', url: '/inner' })
+        raw.captureException(new Error('replaced'))
       })
-      o11y.captureException(new Error('after'))
+      raw.captureException(new Error('after'))
     })
     const events = await eventsByMessage()
 
@@ -94,16 +94,16 @@ describe('withScope', () => {
   })
 
   it('starts from the global context and leaves it as it was', async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
-    o11y.setTag('region', 'eu')
-    o11y.addBreadcrumb({ message: 'booted' })
+    raw.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    raw.setTag('region', 'eu')
+    raw.addBreadcrumb({ message: 'booted' })
 
-    o11y.withScope(() => {
-      o11y.setTag('request', 'r1')
-      o11y.addBreadcrumb({ message: 'handled' })
-      o11y.captureException(new Error('inside'))
+    raw.withScope(() => {
+      raw.setTag('request', 'r1')
+      raw.addBreadcrumb({ message: 'handled' })
+      raw.captureException(new Error('inside'))
     })
-    o11y.captureException(new Error('outside'))
+    raw.captureException(new Error('outside'))
     const events = await eventsByMessage()
 
     expect(events.inside!.tags).toEqual({ region: 'eu', request: 'r1' })
@@ -116,6 +116,6 @@ describe('withScope', () => {
     vi.resetModules()
     const fresh = await import('../src/index.ts')
 
-    expect(fresh.o11y.withScope(() => 'ran')).toBe('ran')
+    expect(fresh.raw.withScope(() => 'ran')).toBe('ran')
   })
 })

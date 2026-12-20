@@ -1,15 +1,15 @@
-import type { Enabled } from '@geto11y/core'
+import type { Enabled } from '@rwhq/core'
 import type { BrowserClientOptions } from './client.ts'
-import { defineO11y } from '@geto11y/core'
-import { O11yClient } from './client.ts'
+import { defineRaw } from '@rwhq/core'
+import { RawClient } from './client.ts'
 
 export type InitOptions = BrowserClientOptions & Enabled
 
-export const o11y = /* @__PURE__ */ defineO11y(
-  (options: BrowserClientOptions) => new O11yClient(options),
+export const raw = /* @__PURE__ */ defineRaw(
+  (options: BrowserClientOptions) => new RawClient(options),
 )
 
-export { O11yClient } from './client.ts'
+export { RawClient } from './client.ts'
 export type { BrowserClientOptions } from './client.ts'
 export type {
   BeforeSend,
@@ -19,7 +19,7 @@ export type {
   ContextName,
   EventHint,
   Level,
-  O11yEvent,
+  RawEvent,
   RequestInput,
   User,
-} from '@geto11y/core'
+} from '@rwhq/core'

@@ -1,4 +1,4 @@
-import type { EventRequest, O11YEvent } from '../event/schema.ts'
+import type { EventRequest, RawEvent } from '../event/schema.ts'
 import {
   MAX_BREADCRUMB_MESSAGE,
   PROTOCOL_MAX_BREADCRUMBS,
@@ -13,11 +13,11 @@ const MAX_EVENT_BYTES = 128 * 1024
 const MAX_REQUEST_URL = 2048
 const MAX_REQUEST_METHOD = 32
 
-export function fitFields(event: O11YEvent): O11YEvent {
+export function fitFields(event: RawEvent): RawEvent {
   event.exceptions = event.exceptions.slice(
     0,
     MAX_EXCEPTIONS,
-  ) as O11YEvent['exceptions']
+  ) as RawEvent['exceptions']
   for (const exception of event.exceptions) {
     if (exception.message !== undefined)
       exception.message = truncateCodePoints(exception.message, MAX_MESSAGE)
@@ -49,7 +49,7 @@ export function fitFields(event: O11YEvent): O11YEvent {
   return event
 }
 
-export function fitSize(event: O11YEvent): O11YEvent {
+export function fitSize(event: RawEvent): RawEvent {
   if (fits(event)) return event
   for (const exception of event.exceptions) delete exception.raw_stack
   delete event.extra
@@ -70,14 +70,14 @@ function fitRequest(value: unknown): EventRequest | undefined {
 }
 
 function assign<K extends 'tags' | 'user' | 'request'>(
-  event: O11YEvent,
+  event: RawEvent,
   field: K,
-  value: O11YEvent[K],
+  value: RawEvent[K],
 ): void {
   if (value === undefined) delete event[field]
   else event[field] = value
 }
 
-function fits(event: O11YEvent): boolean {
+function fits(event: RawEvent): boolean {
   return byteLength(JSON.stringify(event)) <= MAX_EVENT_BYTES
 }

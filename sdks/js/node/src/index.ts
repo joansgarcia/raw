@@ -7,19 +7,19 @@ import type {
   Enabled,
   EventHint,
   Level,
-  O11yEvent,
+  RawEvent,
   RequestInput,
   User,
-} from '@geto11y/core'
+} from '@rwhq/core'
 import type { NodeClientOptions } from './client.ts'
-import { defineO11y } from '@geto11y/core'
-import { O11yClient } from './client.ts'
+import { defineRaw } from '@rwhq/core'
+import { RawClient } from './client.ts'
 
 export type InitOptions = NodeClientOptions & Enabled
 
-const base = defineO11y((options: NodeClientOptions) => new O11yClient(options))
+const base = defineRaw((options: NodeClientOptions) => new RawClient(options))
 
-export const o11y = {
+export const raw = {
   ...base,
   withScope<T>(fn: () => T): T {
     const client = base.client()
@@ -27,7 +27,7 @@ export const o11y = {
   },
 }
 
-export { O11yClient }
+export { RawClient }
 export type {
   BeforeSend,
   BreadcrumbInput,
@@ -37,7 +37,7 @@ export type {
   EventHint,
   Level,
   NodeClientOptions,
-  O11yEvent,
+  RawEvent,
   RequestInput,
   User,
 }

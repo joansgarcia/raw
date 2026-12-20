@@ -1,6 +1,6 @@
 import type { BreadcrumbInput } from './event/breadcrumbs.ts'
 import type { ContextName, RequestInput, User } from './event/context.ts'
-import type { Context, O11YEvent } from './event/schema.ts'
+import type { Context, RawEvent } from './event/schema.ts'
 import type { InAppPattern, InAppRules } from './event/stack.ts'
 import type { RedactionTerms } from './processing/redaction.ts'
 import type { Transport } from './transport/transport.ts'
@@ -17,11 +17,11 @@ import { uuidV7 } from './utils/uuid.ts'
 
 const DEFAULT_FLUSH_TIMEOUT_MS = 2000
 const DEFAULT_SAMPLE_RATE = 1
-export const LOG_PREFIX = '[o11y]'
+export const LOG_PREFIX = '[raw]'
 const LEVELS: readonly string[] = ['fatal', 'error', 'warning']
 
-export type Level = NonNullable<O11YEvent['level']>
-export type Mechanism = NonNullable<O11YEvent['mechanism']>
+export type Level = NonNullable<RawEvent['level']>
+export type Mechanism = NonNullable<RawEvent['mechanism']>
 
 export interface CaptureContext {
   tags?: Record<string, string>
@@ -36,7 +36,7 @@ export interface EventHint {
   originalException: unknown
 }
 
-export type BeforeSend = (event: O11YEvent, hint: EventHint) => O11YEvent | null
+export type BeforeSend = (event: RawEvent, hint: EventHint) => RawEvent | null
 
 export interface ClientOptions {
   endpoint: string
@@ -60,7 +60,7 @@ interface Origin {
 export interface Runtime {
   platform: string
   sdk: { name: string; version: string }
-  contexts?: O11YEvent['contexts']
+  contexts?: RawEvent['contexts']
   origin?: string
 }
 
@@ -190,7 +190,7 @@ export abstract class BaseClient {
     }
   }
 
-  private applyBeforeSend(event: O11YEvent, error: unknown): O11YEvent | null {
+  private applyBeforeSend(event: RawEvent, error: unknown): RawEvent | null {
     const beforeSend = this.options.beforeSend
     if (typeof beforeSend !== 'function') return event
     try {
@@ -207,7 +207,7 @@ export abstract class BaseClient {
     }
   }
 
-  private setGroupKey(event: O11YEvent, groupKey: unknown): void {
+  private setGroupKey(event: RawEvent, groupKey: unknown): void {
     delete event.group_key
     if (groupKey === undefined) return
     const valid = toGroupKey(groupKey)
@@ -227,8 +227,8 @@ export abstract class BaseClient {
     error: unknown,
     context: CaptureContext,
     origin: Origin,
-  ): O11YEvent {
-    const event: O11YEvent = {
+  ): RawEvent {
+    const event: RawEvent = {
       event_id: uuidV7(),
       timestamp: new Date().toISOString(),
       platform: this.runtime.platform,
@@ -279,11 +279,11 @@ function toSampleRate(option: unknown): number {
     : DEFAULT_SAMPLE_RATE
 }
 
-function toSendable(event: unknown): O11YEvent {
+function toSendable(event: unknown): RawEvent {
   const sendable = toJsonRecord(event)
   if (!sendable || !Array.isArray(sendable.exceptions))
     throw new TypeError('beforeSend must return an Event or null')
-  return sendable as unknown as O11YEvent
+  return sendable as unknown as RawEvent
 }
 
 function withCallTagsFirst(

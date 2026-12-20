@@ -1,5 +1,5 @@
 {
-  "name": "@geto11y/example-node",
+  "name": "@rwhq/example-node",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@geto11y/node": "workspace:*"
+    "@rwhq/node": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:types",

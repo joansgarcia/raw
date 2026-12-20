@@ -1,4 +1,4 @@
-import type { O11YEvent } from '../event/schema.ts'
+import type { RawEvent } from '../event/schema.ts'
 import type { Transport, TransportResponse } from './transport.ts'
 import { byteLength } from '../utils/json.ts'
 
@@ -24,7 +24,7 @@ export interface QueueOptions {
 }
 
 interface Batch {
-  events: O11YEvent[]
+  events: RawEvent[]
   body: string
 }
 
@@ -33,7 +33,7 @@ export class EventQueue {
   private readonly maxQueueSize: number
   private readonly debug: Debug
   private readonly waiters = new Set<(drained: boolean) => void>()
-  private pending: O11YEvent[] = []
+  private pending: RawEvent[] = []
   private inFlight = 0
   private draining = false
   private due = false
@@ -48,7 +48,7 @@ export class EventQueue {
     this.debug = options.debug
   }
 
-  add(event: O11YEvent): boolean {
+  add(event: RawEvent): boolean {
     if (this.pending.length + this.inFlight >= this.maxQueueSize) {
       this.debug('queue is full, Event dropped')
       return false
@@ -80,7 +80,7 @@ export class EventQueue {
   beacon(): void {
     const send = this.transport.beacon
     if (!send || this.rateLimited) return
-    const refused: O11YEvent[] = []
+    const refused: RawEvent[] = []
     try {
       while (this.pending.length > 0) {
         const batch = this.takeBatch()
@@ -142,7 +142,7 @@ export class EventQueue {
 
   private takeBatch(): Batch {
     const maxBytes = this.transport.maxBodyBytes ?? Infinity
-    const events: O11YEvent[] = []
+    const events: RawEvent[] = []
     const parts: string[] = []
     let bytes = BATCH_START.length + BATCH_END.length
     for (const event of this.pending.slice(0, MAX_BATCH)) {

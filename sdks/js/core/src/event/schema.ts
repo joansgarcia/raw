@@ -150,7 +150,7 @@ export type Frame = v.InferOutput<typeof FrameSchema>
 export type Context = v.InferOutput<typeof ContextSchema>
 export type Breadcrumb = v.InferOutput<typeof BreadcrumbSchema>
 export type EventRequest = v.InferOutput<typeof RequestSchema>
-export type O11YEvent = v.InferOutput<typeof EventSchema>
+export type RawEvent = v.InferOutput<typeof EventSchema>
 
 export function batchIssues(body: unknown): string[] {
   const result = v.safeParse(BatchSchema, body)

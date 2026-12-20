@@ -9,7 +9,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/joansgarcia/o11y/core/engine"
+	"github.com/rawtrace/raw/core/engine"
 )
 
 const day = 24 * time.Hour

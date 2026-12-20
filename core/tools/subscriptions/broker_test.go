@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/joansgarcia/o11y/core/tools/subscriptions"
+	"github.com/rawtrace/raw/core/tools/subscriptions"
 )
 
 const overflow = -1

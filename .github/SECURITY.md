@@ -2,18 +2,18 @@
 
 ## Supported Versions
 
-o11y is pre-1.0. Only the latest release receives security fixes.
+raw is pre-1.0. Only the latest release receives security fixes.
 
-| Component                   | Supported |
-| --------------------------- | --------- |
-| o11y server (latest `v0.x`) | ✅        |
-| `@geto11y/node` (latest)    | ✅        |
-| Older releases              | ❌        |
+| Component                  | Supported |
+| -------------------------- | --------- |
+| raw server (latest `v0.x`) | ✅        |
+| `@rwhq/node` (latest)  | ✅        |
+| Older releases             | ❌        |
 
 ## Reporting a Vulnerability
 
 **Do not open a public issue.** Report it privately through
-[GitHub Security Advisories](https://github.com/joansgarcia/o11y/security/advisories/new).
+[GitHub Security Advisories](https://github.com/rawtrace/raw/security/advisories/new).
 
 Please include:
 
@@ -34,7 +34,7 @@ Please give us a reasonable time to release a fix before disclosing publicly
 
 ## Scope
 
-In scope: the o11y server, its HTTP APIs, the UI, and the official SDKs in `sdks/`.
+In scope: the raw server, its HTTP APIs, the UI, and the official SDKs in `sdks/`.
 
 Out of scope: vulnerabilities in third-party dependencies already reported upstream,
 and issues that require an already compromised host.

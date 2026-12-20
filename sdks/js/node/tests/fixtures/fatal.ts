@@ -1,21 +1,21 @@
 import process from 'node:process'
-import { o11y } from '../../src/index.ts'
+import { raw } from '../../src/index.ts'
 
 const NON_ERROR_REASON = 'boom'
 
 const {
-  O11Y_ENDPOINT,
-  O11Y_FAILURE,
-  O11Y_OWN_LISTENER,
-  O11Y_ON_FATAL_ERROR,
-  O11Y_AUTO_CAPTURE,
+  RAW_ENDPOINT,
+  RAW_FAILURE,
+  RAW_OWN_LISTENER,
+  RAW_ON_FATAL_ERROR,
+  RAW_AUTO_CAPTURE,
 } = process.env
 
-o11y.init({
-  endpoint: O11Y_ENDPOINT!,
+raw.init({
+  endpoint: RAW_ENDPOINT!,
   ingestKey: 'k',
-  autoCapture: O11Y_AUTO_CAPTURE !== 'false',
-  ...(O11Y_ON_FATAL_ERROR && {
+  autoCapture: RAW_AUTO_CAPTURE !== 'false',
+  ...(RAW_ON_FATAL_ERROR && {
     onFatalError: (error) => {
       process.stderr.write(`onFatalError: ${(error as Error).message}\n`)
       process.exit(7)
@@ -23,14 +23,14 @@ o11y.init({
   }),
 })
 
-if (O11Y_OWN_LISTENER) {
-  process.on(O11Y_OWN_LISTENER, (error: Error) => {
+if (RAW_OWN_LISTENER) {
+  process.on(RAW_OWN_LISTENER, (error: Error) => {
     process.stderr.write(`own listener: ${error.message}\n`)
   })
 }
 
 setTimeout(() => {
-  if (O11Y_FAILURE === 'reject') Promise.reject(new Error('boom'))
-  else if (O11Y_FAILURE === 'reject-string') Promise.reject(NON_ERROR_REASON)
+  if (RAW_FAILURE === 'reject') Promise.reject(new Error('boom'))
+  else if (RAW_FAILURE === 'reject-string') Promise.reject(NON_ERROR_REASON)
   else throw new Error('boom')
 }, 1)

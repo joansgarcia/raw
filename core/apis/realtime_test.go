@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/joansgarcia/o11y/core/engine"
+	"github.com/rawtrace/raw/core/engine"
 )
 
 type signal struct {

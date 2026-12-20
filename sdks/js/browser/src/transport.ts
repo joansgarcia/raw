@@ -1,4 +1,4 @@
-import type { Transport } from '@geto11y/core'
+import type { Transport } from '@rwhq/core'
 
 const INGEST_PATH = '/api/ingest/events'
 // Requests that outlive the page share 64 KiB per document; the rest is left
@@ -34,7 +34,7 @@ export function createBrowserTransport(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-O11y-Ingest-Key': options.ingestKey,
+          'X-Raw-Ingest-Key': options.ingestKey,
         },
         body,
         credentials: 'omit',

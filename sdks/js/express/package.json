@@ -1,10 +1,10 @@
 {
-  "name": "@geto11y/express",
-  "version": "0.2.0",
+  "name": "@rwhq/express",
+  "version": "0.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joansgarcia/o11y.git",
+    "url": "git+https://github.com/rawtrace/raw.git",
     "directory": "sdks/js/express"
   },
   "files": [
@@ -32,7 +32,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@geto11y/node": "workspace:*"
+    "@rwhq/node": "workspace:*"
   },
   "devDependencies": {
     "@types/express": "catalog:express",

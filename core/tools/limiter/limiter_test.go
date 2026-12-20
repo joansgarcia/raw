@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/joansgarcia/o11y/core/tools/limiter"
+	"github.com/rawtrace/raw/core/tools/limiter"
 )
 
 var start = time.Date(2026, 11, 28, 10, 0, 0, 0, time.UTC)
