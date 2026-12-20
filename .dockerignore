@@ -1,6 +1,6 @@
 .git/
 **/node_modules/
-/bin/rw
+/bin/trc
 /dist/
 /raw_data/
 /core/assets/build/

@@ -17,7 +17,7 @@ import (
 	"github.com/rawtrace/raw/core/engine"
 )
 
-const binary = "rw"
+const binary = "trc"
 
 const defaultDir = "./raw_data"
 

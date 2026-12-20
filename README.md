@@ -20,6 +20,6 @@ The [deployment guide](docs/deploy.md) covers Docker Compose, backups, upgrades 
 raw is released with [semantic versioning](https://semver.org), and so are its SDK packages. The public contract of raw is only:
 
 - **the ingest protocol**: the HTTP API through which SDKs send Events to an raw server;
-- **the binary**: the `rw` commands, their flags and `RAW_*` environment variables, the data directory it reads, and the image's volume, port and defaults.
+- **the binary**: the `trc` commands, their flags and `RAW_*` environment variables, the data directory it reads, and the image's volume, port and defaults.
 
 The ingest protocol has no version of its own: it has one endpoint and one shape of Event, and it changes with the releases of raw. A breaking change to either is listed in [`CHANGELOG.md`](CHANGELOG.md) and in the notes of the release that makes it. The Go packages in this repository are not part of the contract: they are the implementation of the binary, and they can change in any release. Do not import them.

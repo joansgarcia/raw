@@ -1,16 +1,16 @@
 # yaml-language-server: $schema=https://goreleaser.com/static/schema.json
 version: 2
 
-project_name: raw
+project_name: trace
 
 before:
   hooks:
     - pnpm --filter @rwhq/web build
 
 builds:
-  - id: raw
+  - id: trace
     main: .
-    binary: rw
+    binary: trc
     env:
       - CGO_ENABLED=0
     goos: [linux, darwin, windows]
@@ -22,8 +22,8 @@ builds:
       - -s -w -X main.version={{ .Version }}
 
 archives:
-  - id: raw
-    ids: [raw]
+  - id: trace
+    ids: [trace]
     formats: [tar.gz]
     format_overrides:
       - goos: windows
@@ -35,13 +35,13 @@ checksum:
     - glob: compose.yaml
 
 dockers_v2:
-  - id: raw
-    ids: [raw]
+  - id: trace
+    ids: [trace]
     dockerfile: Dockerfile
     flags:
       - --target=release
     images:
-      - ghcr.io/rawtrace/raw
+      - ghcr.io/joansgarcia/trace
     tags:
       - '{{ .Version }}'
       - '{{ if not .Prerelease }}{{ .Major }}.{{ .Minor }}{{ end }}'

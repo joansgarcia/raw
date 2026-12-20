@@ -7,7 +7,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const binary =
-  process.env.RAW_BIN ?? fileURLToPath(new URL('../../bin/rw', import.meta.url))
+  process.env.RAW_BIN ?? fileURLToPath(new URL('../../bin/trc', import.meta.url))
 const address = '127.0.0.1:8098'
 
 export interface Server {

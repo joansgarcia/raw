@@ -14,7 +14,7 @@ import (
 	"github.com/rawtrace/raw/core/engine"
 )
 
-var ErrPending = errors.New("migrations pending: run 'rw migrate apply'")
+var ErrPending = errors.New("migrations pending: run 'trc migrate apply'")
 
 type Migration struct {
 	Version int

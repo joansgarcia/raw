@@ -98,7 +98,7 @@ func (l *logWatch) Write(p []byte) (int, error) {
 
 func main() {
 	var o options
-	flag.StringVar(&o.server, "server", "bin/rw", "command that runs the server binary; serve and its flags are appended")
+	flag.StringVar(&o.server, "server", "bin/trc", "command that runs the server binary; serve and its flags are appended")
 	flag.Float64Var(&o.rate, "rate", 500, "Events/s to send, and the target to accept")
 	flag.DurationVar(&o.duration, "duration", 30*time.Second, "length of the measured run")
 	flag.DurationVar(&o.warmup, "warmup", 5*time.Second, "length of the unmeasured run before it")

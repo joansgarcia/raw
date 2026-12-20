@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks what bin/rw serves at GET /: the web UI or its placeholder.
+# Checks what bin/trc serves at GET /: the web UI or its placeholder.
 set -eu
 
 case "${1:-}" in
@@ -17,7 +17,7 @@ placeholder)
 	;;
 esac
 
-binary=$(cd "$(dirname "$0")/.." && pwd)/bin/rw
+binary=$(cd "$(dirname "$0")/.." && pwd)/bin/trc
 address=127.0.0.1:8097
 
 "$binary" --version | grep -F "$version"

@@ -17,7 +17,7 @@ COPY --from=web /src/core/assets/build assets/build
 ARG TARGETOS TARGETARCH
 ARG VERSION=dev
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -tags web -trimpath \
-	-ldflags "-s -w -X main.version=$VERSION" -o /out/rw .
+	-ldflags "-s -w -X main.version=$VERSION" -o /out/trc .
 
 FROM gcr.io/distroless/static-debian12:nonroot AS base
 
@@ -30,14 +30,14 @@ EXPOSE 8090
 
 ENV RAW_HTTP=0.0.0.0:8090
 
-HEALTHCHECK --start-period=60s CMD ["/rw", "healthcheck"]
+HEALTHCHECK --start-period=60s CMD ["/trc", "healthcheck"]
 
-ENTRYPOINT ["/rw"]
+ENTRYPOINT ["/trc"]
 CMD ["serve", "--dir=/data"]
 
 FROM base AS release
 ARG TARGETPLATFORM
-COPY $TARGETPLATFORM/rw /rw
+COPY $TARGETPLATFORM/trc /trc
 
 FROM base
-COPY --from=source /out/rw /rw
+COPY --from=source /out/trc /trc

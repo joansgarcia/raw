@@ -22,7 +22,7 @@ step() { printf '\n==> %s\n' "$*"; }
 
 step "build the image"
 arch=$(docker version --format '{{.Server.Arch}}')
-(cd "$root/core" && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath -o "$tmp/linux/$arch/rw" .)
+(cd "$root/core" && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath -o "$tmp/linux/$arch/trc" .)
 image=$(docker compose -f "$compose" config --images)
 docker build --quiet --target release --file "$root/Dockerfile" --tag "$image" "$tmp" >/dev/null
 

@@ -14,7 +14,7 @@ diagnosis. The repository holds:
 
 | Path        | What it is                                                                                                          |
 | ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| `core/`     | The Go server: `cmd/` (the `rw` binary), `apis/`, `engine/` (ingestion, grouping, storage), `migrations/`, `bench/` |
+| `core/`     | The Go server: `cmd/` (the `trc` binary), `apis/`, `engine/` (ingestion, grouping, storage), `migrations/`, `bench/` |
 | `web/`      | The web UI (Svelte 5, Tailwind CSS v4, Bits UI)                                                                     |
 | `sdks/js/`  | The JavaScript SDKs (`core`, `node`, `browser`)                                                                     |
 | `sdks/go/`  | The Go SDK                                                                                                          |
