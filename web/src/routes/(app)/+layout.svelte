@@ -12,6 +12,7 @@
   import { Alert, Button, Nav, NavLink } from '#lib/components/ui/index.ts'
   import { errorMessage, t } from '#lib/i18n/locale.svelte.ts'
   import { failWith, isSignedOut, leave } from '#lib/session.ts'
+  import Dialog from '#lib/components/ui/Dialog.svelte'
 
   const links = [
     {
@@ -32,6 +33,7 @@
 
   let version = $state<string>()
   let error = $state.raw<APIError>()
+  let signingOut = $state(false)
 
   const fail = failWith((err) => (error = err))
 
@@ -44,7 +46,7 @@
     return page.url.pathname.startsWith(href)
   }
 
-  async function signOut() {
+  async function onSignOut() {
     try {
       await request('POST', '/api/logout')
     } catch (err) {
@@ -86,7 +88,7 @@
         <ThemeToggle />
         <Button
           size="icon"
-          onclick={signOut}
+          onclick={() => (signingOut = true)}
           aria-label={t('auth.sign_out')}
           title={t('auth.sign_out')}
         >
@@ -107,3 +109,12 @@
   {/if}
   {@render children()}
 </main>
+
+<Dialog
+  bind:open={signingOut}
+  title={t('auth.sign_out')}
+  description={t('auth.sign_out_warning')}
+  confirmLabel={t('auth.sign_out_confirm')}
+  cancelLabel={t('auth.cancel')}
+  onconfirm={onSignOut}
+/>
