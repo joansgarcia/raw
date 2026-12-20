@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { IssueItem } from '#lib/api.ts'
   import Chip from './Chip.svelte'
 

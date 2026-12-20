@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { HTMLTableAttributes } from 'svelte/elements'
 
   const { class: className, children, ...rest }: HTMLTableAttributes = $props()

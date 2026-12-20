@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import { formatDate, formatISO } from '../format'
 
   interface Props {
@@ -9,4 +9,6 @@
   const { value, format }: Props = $props()
 </script>
 
-<time datetime={value} title={formatISO(value)}>{formatDate(value, format)}</time>
+<time datetime={value} title={formatISO(value)}>
+  {formatDate(value, format)}
+</time>

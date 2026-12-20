@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { SignIn } from '#lib/handover.ts'
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
@@ -13,8 +13,7 @@
   async function signIn(email: string, password: string) {
     try {
       await request('POST', '/api/login', { email, password })
-    }
-    catch (err) {
+    } catch (err) {
       if (!(err instanceof APIError && err.code === 'password_change_required'))
         throw err
       temporary = { email, password }
@@ -31,14 +30,30 @@
 </script>
 
 {#key changing}
-  <div class='swap flex flex-col gap-6'>
+  <div class="swap flex flex-col gap-6">
     {#if changing}
       <ChangePasswordForm {temporary} ondone={backToSignIn} />
-      <p class='text-ink-muted'><button type='button' class='link-text' onclick={backToSignIn}>{t('password.back')}</button></p>
+      <p class="text-ink-muted">
+        <button type="button" class="link-text" onclick={backToSignIn}>
+          {t('password.back')}
+        </button>
+      </p>
     {:else}
-      <h1 class='text-headline font-medium'>{t('auth.sign_in_title')}</h1>
-      <Credentials submit={t('auth.sign_in')} passwordAutocomplete='current-password' onsubmit={signIn} />
-      <p class='text-ink-muted'><button type='button' class='link-text' onclick={() => changing = true}>{t('password.link')}</button></p>
+      <h1 class="text-headline font-medium">{t('auth.sign_in_title')}</h1>
+      <Credentials
+        submit={t('auth.sign_in')}
+        passwordAutocomplete="current-password"
+        onsubmit={signIn}
+      />
+      <p class="text-ink-muted">
+        <button
+          type="button"
+          class="link-text"
+          onclick={() => (changing = true)}
+        >
+          {t('password.link')}
+        </button>
+      </p>
     {/if}
   </div>
 {/key}

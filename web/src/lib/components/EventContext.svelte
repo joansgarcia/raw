@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { Snippet } from 'svelte'
   import type { EventPayload } from '../api'
   import type { Key } from '../i18n'
@@ -24,9 +24,10 @@
       entries: [
         {
           label: 'event.handled',
-          value: payload.handled === undefined
-            ? undefined
-            : t(payload.handled ? 'event.yes' : 'event.no'),
+          value:
+            payload.handled === undefined
+              ? undefined
+              : t(payload.handled ? 'event.yes' : 'event.no'),
           bad: payload.handled === false,
         },
         { label: 'event.mechanism', value: payload.mechanism },
@@ -42,15 +43,11 @@
     },
     {
       title: 'event.group.request',
-      entries: [
-        { label: 'event.request', value: payload.request?.url },
-      ],
+      entries: [{ label: 'event.request', value: payload.request?.url }],
     },
     {
       title: 'event.group.user',
-      entries: [
-        { label: 'event.user', value: payload.user?.id },
-      ],
+      entries: [{ label: 'event.user', value: payload.user?.id }],
     },
     {
       title: 'event.group.platform',
@@ -58,50 +55,80 @@
         { label: 'event.runtime', value: listPairs(payload.contexts?.runtime) },
         { label: 'event.browser', value: listPairs(payload.contexts?.browser) },
         { label: 'event.os', value: listPairs(payload.contexts?.os) },
-        { label: 'event.sdk', value: join([payload.sdk.name, payload.sdk.version], ' ') },
+        {
+          label: 'event.sdk',
+          value: join([payload.sdk.name, payload.sdk.version], ' '),
+        },
       ],
     },
   ])
-  const shown = $derived(groups
-    .map(group => ({ ...group, entries: group.entries.filter(entry => entry.value) }))
-    .filter(group => group.entries.length))
-  const missing = $derived(groups
-    .flatMap(group => group.entries)
-    .filter(entry => !entry.value)
-    .map(entry => t(entry.label)))
+  const shown = $derived(
+    groups
+      .map((group) => ({
+        ...group,
+        entries: group.entries.filter((entry) => entry.value),
+      }))
+      .filter((group) => group.entries.length),
+  )
+  const missing = $derived(
+    groups
+      .flatMap((group) => group.entries)
+      .filter((entry) => !entry.value)
+      .map((entry) => t(entry.label)),
+  )
   const tags = $derived(Object.entries(payload.tags ?? {}))
-  const hasExtra = $derived(!!payload.extra && Object.keys(payload.extra).length > 0)
+  const hasExtra = $derived(
+    !!payload.extra && Object.keys(payload.extra).length > 0,
+  )
   const empty = $derived(!shown.length && !tags.length && !hasExtra)
 
-  function listPairs(values: Record<string, string> | undefined): string | undefined {
-    return join(Object.entries(values ?? {}).map(([name, value]) => `${name}: ${value}`), ', ')
+  function listPairs(
+    values: Record<string, string> | undefined,
+  ): string | undefined {
+    return join(
+      Object.entries(values ?? {}).map(([name, value]) => `${name}: ${value}`),
+      ', ',
+    )
   }
 
-  function join(parts: (string | undefined)[], separator: string): string | undefined {
+  function join(
+    parts: (string | undefined)[],
+    separator: string,
+  ): string | undefined {
     return parts.filter(Boolean).join(separator) || undefined
   }
 </script>
 
 {#snippet group(title: string, body: Snippet)}
-  <div class='grid gap-x-8 gap-y-2 border-t border-line py-4 first:border-t-0 first:pt-0 md:grid-cols-[10rem_1fr]'>
-    <h3 class='text-ink-muted'>{title}</h3>
+  <div
+    class="grid gap-x-8 gap-y-2 border-t border-line py-4 first:border-t-0 first:pt-0 md:grid-cols-[10rem_1fr]"
+  >
+    <h3 class="text-ink-muted">{title}</h3>
     {@render body()}
   </div>
 {/snippet}
 
-<section class='flex w-full flex-col'>
-  <h2 class='mb-4'>{t('event.context')}</h2>
+<section class="flex w-full flex-col">
+  <h2 class="mb-4">{t('event.context')}</h2>
   {#if empty}
-    <EmptyState title={t('event.empty.context_title')} text={t('event.empty.context_text')} />
+    <EmptyState
+      title={t('event.empty.context_title')}
+      text={t('event.empty.context_text')}
+    />
   {:else}
     {#each shown as item (item.title)}
       {#snippet entries()}
-        <dl class='grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1.5'>
+        <dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1.5">
           {#each item.entries as entry (entry.label)}
-            <dt class='font-medium text-ink-muted'>{t(entry.label)}</dt>
-            <dd class={['font-mono break-all', entry.bad && 'font-semibold text-error-text']}>
+            <dt class="font-medium text-ink-muted">{t(entry.label)}</dt>
+            <dd
+              class={[
+                'font-mono break-all',
+                entry.bad && 'font-semibold text-error-text',
+              ]}
+            >
               {#if entry.label === 'event.request' && payload.request?.method}
-                <Chip class='mr-2 font-mono'>{payload.request.method}</Chip>
+                <Chip class="mr-2 font-mono">{payload.request.method}</Chip>
               {/if}{entry.value}
             </dd>
           {/each}
@@ -111,9 +138,13 @@
     {/each}
     {#if tags.length}
       {#snippet tagList()}
-        <ul class='flex flex-wrap gap-2'>
+        <ul class="flex flex-wrap gap-2">
           {#each tags as [name, value] (name)}
-            <li><Chip class='font-mono'><span class='text-ink-muted'>{name}</span>&nbsp;{value}</Chip></li>
+            <li>
+              <Chip class="font-mono">
+                <span class="text-ink-muted">{name}</span>&nbsp;{value}
+              </Chip>
+            </li>
           {/each}
         </ul>
       {/snippet}
@@ -126,7 +157,9 @@
       {@render group(t('event.extra'), extra)}
     {/if}
     {#if missing.length}
-      <p class='border-t border-line pt-4 text-ink-muted'>{t('event.not_reported', { fields: missing.join(', ') })}</p>
+      <p class="border-t border-line pt-4 text-ink-muted">
+        {t('event.not_reported', { fields: missing.join(', ') })}
+      </p>
     {/if}
   {/if}
 </section>

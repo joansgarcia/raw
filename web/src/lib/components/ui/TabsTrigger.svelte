@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { TabsTriggerProps } from 'bits-ui'
   import { Tabs } from 'bits-ui'
 
@@ -6,7 +6,13 @@
     count?: string
   }
 
-  let { ref = $bindable(null), class: className, count, children, ...rest }: Props = $props()
+  let {
+    ref = $bindable(null),
+    class: className,
+    count,
+    children,
+    ...rest
+  }: Props = $props()
 </script>
 
 <Tabs.Trigger
@@ -19,6 +25,6 @@
 >
   {@render children?.()}
   {#if count !== undefined}
-    <span class='font-mono text-sm text-ink-muted tabular-nums'>{count}</span>
+    <span class="font-mono text-sm text-ink-muted tabular-nums">{count}</span>
   {/if}
 </Tabs.Trigger>

@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { AdminItem, APIError } from '#lib/api.ts'
   import { onMount } from 'svelte'
   import { request } from '#lib/api.ts'
@@ -6,7 +6,12 @@
   import AdminRow from '#lib/components/AdminRow.svelte'
   import Band from '#lib/components/Band.svelte'
   import { Alert, Button, notify, Table } from '#lib/components/ui/index.ts'
-  import { errorMessage, fieldErrorMessage, t, tp } from '#lib/i18n/locale.svelte.ts'
+  import {
+    errorMessage,
+    fieldErrorMessage,
+    t,
+    tp,
+  } from '#lib/i18n/locale.svelte.ts'
   import { failWith, leave } from '#lib/session.ts'
 
   let admins = $state.raw<AdminItem[]>()
@@ -18,55 +23,58 @@
 
   const fail = failWith((err) => {
     error = err
-    if (errorSource !== undefined)
-      notify(errorMessage(err.code))
+    if (errorSource !== undefined) notify(errorMessage(err.code))
   })
 
-  function fieldError(target: string | undefined, field: string): string | undefined {
-    if (errorSource !== target)
-      return undefined
-    const found = error?.details.find(detail => detail.field === field)
-    return found
-      ? fieldErrorMessage(found.code)
-      : undefined
+  function fieldError(
+    target: string | undefined,
+    field: string,
+  ): string | undefined {
+    if (errorSource !== target) return undefined
+    const found = error?.details.find((detail) => detail.field === field)
+    return found ? fieldErrorMessage(found.code) : undefined
   }
 
-  async function run(target: string | undefined, action: () => Promise<void>): Promise<boolean> {
+  async function run(
+    target: string | undefined,
+    action: () => Promise<void>,
+  ): Promise<boolean> {
     busy = true
     error = undefined
     errorSource = target
     try {
       await action()
       return true
-    }
-    catch (err) {
+    } catch (err) {
       fail(err)
       return false
-    }
-    finally {
+    } finally {
       busy = false
     }
   }
 
   function replace(admin: AdminItem) {
-    admins = admins?.map(other => other.id === admin.id
-      ? admin
-      : other)
+    admins = admins?.map((other) => (other.id === admin.id ? admin : other))
   }
 
-  function create(admin: { email: string, name: string, password: string }) {
+  function create(admin: { email: string; name: string; password: string }) {
     return run(undefined, async () => {
-      const created = await request<{ admin: AdminItem }>('POST', '/api/admins', admin)
-      admins = [
-        ...(admins ?? []),
-        created.admin,
-      ]
+      const created = await request<{ admin: AdminItem }>(
+        'POST',
+        '/api/admins',
+        admin,
+      )
+      admins = [...(admins ?? []), created.admin]
     })
   }
 
   function update(admin: AdminItem, email: string, name: string) {
     return run(admin.id, async () => {
-      const updated = await request<{ admin: AdminItem }>('PUT', `/api/admins/${admin.id}`, { email, name })
+      const updated = await request<{ admin: AdminItem }>(
+        'PUT',
+        `/api/admins/${admin.id}`,
+        { email, name },
+      )
       replace(updated.admin)
     })
   }
@@ -81,10 +89,9 @@
   async function remove(admin: AdminItem) {
     const deleted = await run(admin.id, async () => {
       await request('DELETE', `/api/admins/${admin.id}`)
-      admins = admins?.filter(other => other.id !== admin.id)
+      admins = admins?.filter((other) => other.id !== admin.id)
     })
-    if (deleted && admin.id === self)
-      await leave()
+    if (deleted && admin.id === self) await leave()
   }
 
   onMount(() => {
@@ -101,30 +108,34 @@
 </script>
 
 <Band>
-  <div class='flex flex-col gap-1'>
-    <div class='flex flex-wrap items-baseline gap-3'>
+  <div class="flex flex-col gap-1">
+    <div class="flex flex-wrap items-baseline gap-3">
       <h1>{t('admins.title')}</h1>
       {#if admins}
-        <span class='font-mono text-sm text-ink-muted'>{tp('admins.count', admins.length)}</span>
+        <span class="font-mono text-sm text-ink-muted">
+          {tp('admins.count', admins.length)}
+        </span>
       {/if}
     </div>
-    <p class='text-ink-muted'>{t('admins.intro')}</p>
+    <p class="text-ink-muted">{t('admins.intro')}</p>
   </div>
-  <Button variant='primary' onclick={() => creating = true}>{t('admins.new')}</Button>
+  <Button variant="primary" onclick={() => (creating = true)}>
+    {t('admins.new')}
+  </Button>
 </Band>
 {#if error && !admins}
-  <Band><Alert class='w-full'>{errorMessage(error.code)}</Alert></Band>
+  <Band><Alert class="w-full">{errorMessage(error.code)}</Alert></Band>
 {/if}
 {#if admins}
-  <div class='mx-auto max-w-page px-6 py-5'>
-    <Table class='admins'>
+  <div class="mx-auto max-w-page px-6 py-5">
+    <Table class="admins">
       <thead>
         <tr>
-          <th scope='col'>{t('auth.email')}</th>
-          <th scope='col'>{t('admins.name')}</th>
-          <th scope='col'>{t('admins.created')}</th>
-          <th scope='col'>{t('admins.status')}</th>
-          <th scope='col'></th>
+          <th scope="col">{t('auth.email')}</th>
+          <th scope="col">{t('admins.name')}</th>
+          <th scope="col">{t('admins.created')}</th>
+          <th scope="col">{t('admins.status')}</th>
+          <th scope="col"></th>
         </tr>
       </thead>
       <tbody>
@@ -133,9 +144,9 @@
             {admin}
             self={admin.id === self}
             {busy}
-            fieldError={field => fieldError(admin.id, field)}
+            fieldError={(field) => fieldError(admin.id, field)}
             onupdate={(email, name) => update(admin, email, name)}
-            onresetpassword={password => resetPassword(admin, password)}
+            onresetpassword={(password) => resetPassword(admin, password)}
             ondelete={() => remove(admin)}
           />
         {/each}
@@ -149,6 +160,6 @@
   message={error && errorSource === undefined
     ? errorMessage(error.code)
     : undefined}
-  fieldError={field => fieldError(undefined, field)}
+  fieldError={(field) => fieldError(undefined, field)}
   oncreate={create}
 />

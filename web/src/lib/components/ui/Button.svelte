@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { HTMLButtonAttributes } from 'svelte/elements'
   import { Button } from 'bits-ui'
 
@@ -18,13 +18,21 @@
   }
 
   const variants: Record<Variant, string> = {
-    'primary': 'border-ink bg-ink text-ink-inverse hover:enabled:opacity-90',
-    'secondary': 'border-line bg-panel text-ink hover:enabled:bg-sunken',
-    'danger': 'border-error bg-error text-on-error hover:enabled:opacity-90',
-    'danger-outline': 'border-error bg-panel text-error-text hover:enabled:bg-error-wash',
+    primary: 'border-ink bg-ink text-ink-inverse hover:enabled:opacity-90',
+    secondary: 'border-line bg-panel text-ink hover:enabled:bg-sunken',
+    danger: 'border-error bg-error text-on-error hover:enabled:opacity-90',
+    'danger-outline':
+      'border-error bg-panel text-error-text hover:enabled:bg-error-wash',
   }
 
-  let { ref = $bindable(null), variant = 'secondary', size = 'default', type = 'button', class: className, ...rest }: Props = $props()
+  let {
+    ref = $bindable(null),
+    variant = 'secondary',
+    size = 'default',
+    type = 'button',
+    class: className,
+    ...rest
+  }: Props = $props()
 </script>
 
 <Button.Root

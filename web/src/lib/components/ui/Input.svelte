@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { InputRootProps } from 'bits-ui'
   import type { Snippet } from 'svelte'
   import { Input } from 'bits-ui'
@@ -32,9 +32,7 @@
     bind:value
     {id}
     {type}
-    step={type === 'number'
-      ? 'any'
-      : undefined}
+    step={type === 'number' ? 'any' : undefined}
     aria-invalid={error ? 'true' : undefined}
     aria-describedby={error ? errorId : undefined}
     class={[
@@ -48,7 +46,7 @@
 
 {#snippet control()}
   {#if trailing}
-    <div class='relative'>
+    <div class="relative">
       {@render field()}
       {@render trailing()}
     </div>
@@ -58,13 +56,13 @@
 {/snippet}
 
 {#if label || error}
-  <div class='flex flex-col gap-2'>
+  <div class="flex flex-col gap-2">
     {#if label}
       <label for={id}>{label}</label>
     {/if}
     {@render control()}
     {#if error}
-      <p id={errorId} class='text-sm text-error-text'>{error}</p>
+      <p id={errorId} class="text-sm text-error-text">{error}</p>
     {/if}
   </div>
 {:else}

@@ -1,11 +1,16 @@
-<script lang='ts'>
+<script lang="ts">
   import type { HTMLAnchorAttributes } from 'svelte/elements'
 
   type Props = HTMLAnchorAttributes & {
     current?: boolean
   }
 
-  const { class: className, current = false, children, ...rest }: Props = $props()
+  const {
+    class: className,
+    current = false,
+    children,
+    ...rest
+  }: Props = $props()
 </script>
 
 <a

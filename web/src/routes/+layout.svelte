@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { Snippet } from 'svelte'
   import { Toaster } from '#lib/components/ui/index.ts'
   import { t, useDetectedLocale } from '#lib/i18n/locale.svelte.ts'

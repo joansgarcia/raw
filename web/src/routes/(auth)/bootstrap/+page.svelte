@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
   import { page } from '$app/state'
@@ -16,8 +16,12 @@
 
 <h1>{t('bootstrap.title')}</h1>
 {#if token}
-  <p class='text-ink-muted'>{t('bootstrap.intro')}</p>
-  <Credentials submit={t('bootstrap.submit')} passwordAutocomplete='new-password' onsubmit={create} />
+  <p class="text-ink-muted">{t('bootstrap.intro')}</p>
+  <Credentials
+    submit={t('bootstrap.submit')}
+    passwordAutocomplete="new-password"
+    onsubmit={create}
+  />
 {:else}
-  <p class='text-ink-muted'>{t('bootstrap.missing_token')}</p>
+  <p class="text-ink-muted">{t('bootstrap.missing_token')}</p>
 {/if}

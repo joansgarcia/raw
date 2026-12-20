@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { CheckboxRootProps } from 'bits-ui'
   import { Checkbox } from 'bits-ui'
 
@@ -34,16 +34,24 @@
   >
     {#snippet children({ checked, indeterminate })}
       {#if indeterminate}
-        <span aria-hidden='true' class='icon size-4' style:--icon='url(/assets/icons/minus.svg)'></span>
+        <span
+          aria-hidden="true"
+          class="icon size-4"
+          style:--icon="url(/assets/icons/minus.svg)"
+        ></span>
       {:else if checked}
-        <span aria-hidden='true' class='icon size-4' style:--icon='url(/assets/icons/check.svg)'></span>
+        <span
+          aria-hidden="true"
+          class="icon size-4"
+          style:--icon="url(/assets/icons/check.svg)"
+        ></span>
       {/if}
     {/snippet}
   </Checkbox.Root>
 {/snippet}
 
 {#if label}
-  <div class='flex items-center gap-3'>
+  <div class="flex items-center gap-3">
     {@render box()}
     <label for={id}>{label}</label>
   </div>

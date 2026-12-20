@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
   import type { SelectRootProps } from 'bits-ui'
   import { Select } from 'bits-ui'
 
@@ -8,7 +8,10 @@
     disabled?: boolean
   }
 
-  type Props = Omit<Extract<SelectRootProps, { type: 'single' }>, 'type' | 'items' | 'children'> & {
+  type Props = Omit<
+    Extract<SelectRootProps, { type: 'single' }>,
+    'type' | 'items' | 'children'
+  > & {
     items: Option[]
     label?: string
     error?: string | undefined
@@ -33,11 +36,11 @@
   const generatedId = $props.id()
   const id = $derived(idProp ?? generatedId)
   const errorId = $derived(`${id}-error`)
-  const selected = $derived(items.find(item => item.value === value))
+  const selected = $derived(items.find((item) => item.value === value))
 </script>
 
 {#snippet control()}
-  <Select.Root type='single' bind:value {items} {...rest}>
+  <Select.Root type="single" bind:value {items} {...rest}>
     <Select.Trigger
       bind:ref
       {id}
@@ -48,12 +51,12 @@
         className,
       ]}
     >
-      <span class='truncate'>{selected?.label ?? placeholder ?? ''}</span>
+      <span class="truncate">{selected?.label ?? placeholder ?? ''}</span>
     </Select.Trigger>
     <Select.Portal>
       <Select.Content
         sideOffset={4}
-        class='z-20 max-h-72 min-w-(--bits-select-anchor-width) overflow-y-auto rounded-control border border-line bg-panel p-1'
+        class="z-20 max-h-72 min-w-(--bits-select-anchor-width) overflow-y-auto rounded-control border border-line bg-panel p-1"
       >
         <Select.Viewport>
           {#each items as item (item.value)}
@@ -61,7 +64,7 @@
               value={item.value}
               label={item.label}
               disabled={item.disabled ?? false}
-              class='flex h-control cursor-pointer items-center rounded-chip px-3 text-sm text-ink select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-highlighted:bg-sunken data-selected:font-semibold'
+              class="flex h-control cursor-pointer items-center rounded-chip px-3 text-sm text-ink select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-highlighted:bg-sunken data-selected:font-semibold"
             >
               {item.label}
             </Select.Item>
@@ -73,13 +76,13 @@
 {/snippet}
 
 {#if label || error}
-  <div class='flex flex-col gap-2'>
+  <div class="flex flex-col gap-2">
     {#if label}
       <label for={id}>{label}</label>
     {/if}
     {@render control()}
     {#if error}
-      <p id={errorId} class='text-sm text-error-text'>{error}</p>
+      <p id={errorId} class="text-sm text-error-text">{error}</p>
     {/if}
   </div>
 {:else}

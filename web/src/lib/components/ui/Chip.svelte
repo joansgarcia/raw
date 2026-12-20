@@ -1,7 +1,15 @@
-<script lang='ts'>
+<script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
 
-  type Variant = 'fatal' | 'error' | 'warning' | 'info' | 'success' | 'regression' | 'new' | 'neutral'
+  type Variant =
+    | 'fatal'
+    | 'error'
+    | 'warning'
+    | 'info'
+    | 'success'
+    | 'regression'
+    | 'new'
+    | 'neutral'
 
   type Props = HTMLAttributes<HTMLSpanElement> & {
     variant?: Variant
@@ -18,9 +26,21 @@
     neutral: 'border-line bg-sunken text-ink-muted',
   }
 
-  const { variant = 'neutral', class: className, children, ...rest }: Props = $props()
+  const {
+    variant = 'neutral',
+    class: className,
+    children,
+    ...rest
+  }: Props = $props()
 </script>
 
-<span class={['inline-flex items-center rounded-chip border px-1.5 text-sm font-medium', variants[variant], className]} {...rest}>
+<span
+  class={[
+    'inline-flex items-center rounded-chip border px-1.5 text-sm font-medium',
+    variants[variant],
+    className,
+  ]}
+  {...rest}
+>
   {@render children?.()}
 </span>
