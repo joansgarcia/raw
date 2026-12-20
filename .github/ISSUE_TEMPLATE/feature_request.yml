@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for suggesting an idea. Search the [existing issues](https://github.com/rawtrace/raw/issues) first to avoid duplicates.
+        Thanks for suggesting an idea. Search the [existing issues](https://github.com/joansgarcia/trace/issues) first to avoid duplicates.
   - type: dropdown
     id: component
     attributes:

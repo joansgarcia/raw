@@ -13,7 +13,7 @@ raw is pre-1.0. Only the latest release receives security fixes.
 ## Reporting a Vulnerability
 
 **Do not open a public issue.** Report it privately through
-[GitHub Security Advisories](https://github.com/rawtrace/raw/security/advisories/new).
+[GitHub Security Advisories](https://github.com/joansgarcia/trace/security/advisories/new).
 
 Please include:
 

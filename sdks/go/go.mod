@@ -1,3 +1,3 @@
-module github.com/rawtrace/raw/sdks/go
+module github.com/joansgarcia/trace/sdks/go
 
 go 1.26.0

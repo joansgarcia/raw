@@ -10,8 +10,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/rawtrace/raw/core/engine"
-	"github.com/rawtrace/raw/core/migrations"
+	"github.com/joansgarcia/trace/core/engine"
+	"github.com/joansgarcia/trace/core/migrations"
 )
 
 type backupOutput struct {

@@ -16,7 +16,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/rawtrace/raw/core/tools/limiter"
+	"github.com/joansgarcia/trace/core/tools/limiter"
 )
 
 const (

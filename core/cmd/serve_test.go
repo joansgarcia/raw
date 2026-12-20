@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rawtrace/raw/core/engine"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
 const purgeTime = 500 * time.Millisecond

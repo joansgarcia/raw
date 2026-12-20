@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rawtrace/raw/core/apis"
+	"github.com/joansgarcia/trace/core/apis"
 )
 
 const timeout = 5 * time.Second

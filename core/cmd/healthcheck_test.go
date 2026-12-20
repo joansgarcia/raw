@@ -5,7 +5,7 @@ import (
 	"net"
 	"testing"
 
-	"github.com/rawtrace/raw/core/apis"
+	"github.com/joansgarcia/trace/core/apis"
 )
 
 func TestHealthcheckPassesAgainstHealthyServer(t *testing.T) {

@@ -4,7 +4,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rawtrace/raw.git",
+    "url": "git+https://github.com/joansgarcia/trace.git",
     "directory": "sdks/js/core"
   },
   "files": [

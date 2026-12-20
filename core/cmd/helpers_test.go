@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rawtrace/raw/core/cmd"
-	"github.com/rawtrace/raw/core/engine"
-	"github.com/rawtrace/raw/core/migrations"
+	"github.com/joansgarcia/trace/core/cmd"
+	"github.com/joansgarcia/trace/core/engine"
+	"github.com/joansgarcia/trace/core/migrations"
 )
 
 const serveTimeout = 15 * time.Second

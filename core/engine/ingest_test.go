@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rawtrace/raw/core/engine"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
 type endpoint struct {

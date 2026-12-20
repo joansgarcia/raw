@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/rawtrace/raw/core/engine"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
 var ErrPending = errors.New("migrations pending: run 'trc migrate apply'")

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/rawtrace/raw/core/engine"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
 const assetsPrefix = "/assets/"

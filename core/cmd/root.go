@@ -13,8 +13,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	"github.com/rawtrace/raw/core/assets"
-	"github.com/rawtrace/raw/core/engine"
+	"github.com/joansgarcia/trace/core/assets"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
 const binary = "trc"

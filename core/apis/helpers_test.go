@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rawtrace/raw/core/apis"
-	"github.com/rawtrace/raw/core/engine"
-	"github.com/rawtrace/raw/core/migrations"
+	"github.com/joansgarcia/trace/core/apis"
+	"github.com/joansgarcia/trace/core/engine"
+	"github.com/joansgarcia/trace/core/migrations"
 )
 
 const (

@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/rawtrace/raw/core/engine"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
 const latestEvent = "latest"

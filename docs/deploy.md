@@ -18,11 +18,11 @@ raw runs from [`compose.yaml`](../compose.yaml), which every release attaches as
 
 Download the file of a release, not of `main`: it names the image of its release. The commands below take the newest stable release; to pin one, replace `latest/download` with `download/vX.Y.Z`.
 
-The image `ghcr.io/rawtrace/raw` runs as the `nonroot` user (uid 65532) on a distroless base, and stores its data in the volume `/data`. Tags: `X.Y.Z` for each release, `X.Y` for the newest stable patch of that minor version, and `latest` for the newest stable release. Pre-releases publish only their `X.Y.Z` tag. `compose.yaml` uses `X.Y`, so `docker compose pull` brings patches but never a new minor version.
+The image `ghcr.io/joansgarcia/trace` runs as the `nonroot` user (uid 65532) on a distroless base, and stores its data in the volume `/data`. Tags: `X.Y.Z` for each release, `X.Y` for the newest stable patch of that minor version, and `latest` for the newest stable release. Pre-releases publish only their `X.Y.Z` tag. `compose.yaml` uses `X.Y`, so `docker compose pull` brings patches but never a new minor version.
 
 ```sh
 mkdir raw && cd raw
-curl -fsSLO https://github.com/rawtrace/raw/releases/latest/download/compose.yaml
+curl -fsSLO https://github.com/joansgarcia/trace/releases/latest/download/compose.yaml
 docker compose up -d --wait
 curl -fsS http://127.0.0.1:8090/api/health
 docker compose logs -f raw

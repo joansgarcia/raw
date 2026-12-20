@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report a bug. Search the [existing issues](https://github.com/rawtrace/raw/issues) first to avoid duplicates.
-        To report a vulnerability, follow [SECURITY.md](https://github.com/rawtrace/raw/blob/main/.github/SECURITY.md) instead.
+        Thanks for taking the time to report a bug. Search the [existing issues](https://github.com/joansgarcia/trace/issues) first to avoid duplicates.
+        To report a vulnerability, follow [SECURITY.md](https://github.com/joansgarcia/trace/blob/main/.github/SECURITY.md) instead.
   - type: dropdown
     id: component
     attributes:

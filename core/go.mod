@@ -1,4 +1,4 @@
-module github.com/rawtrace/raw/core
+module github.com/joansgarcia/trace/core
 
 go 1.26.0
 

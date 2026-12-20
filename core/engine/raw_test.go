@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/rawtrace/raw/core/engine"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
 const valid = `{"event_id":"0190b7a4-7c1e-7000-8000-000000000001","timestamp":"2026-11-27T10:00:00.000Z","platform":"javascript","sdk":{"name":"trace-js","version":"0.1.0"},"exceptions":[{"type":"TypeError"}]}`

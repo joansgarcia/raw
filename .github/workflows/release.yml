@@ -31,8 +31,8 @@ jobs:
       - name: Check that compose.yaml names this release
         run: |
           minor=$(echo "$GITHUB_REF_NAME" | sed -E 's/^v([0-9]+\.[0-9]+)\..*/\1/')
-          grep -qxF "    image: ghcr.io/rawtrace/raw:$minor" compose.yaml ||
-            { echo "compose.yaml does not use ghcr.io/rawtrace/raw:$minor" >&2; exit 1; }
+          grep -qxF "    image: ghcr.io/joansgarcia/trace:$minor" compose.yaml ||
+            { echo "compose.yaml does not use ghcr.io/joansgarcia/trace:$minor" >&2; exit 1; }
       - uses: ./.github/actions/setup-js
         with:
           cache: ''

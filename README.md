@@ -11,7 +11,7 @@ It is an open-source, platform-agnostic engine for real-time error capture, grou
 
 ## Deployment
 
-raw is self-hosted with Docker Compose, from the image `ghcr.io/rawtrace/raw`. It needs no database server and no configuration file.
+raw is self-hosted with Docker Compose, from the image `ghcr.io/joansgarcia/trace`. It needs no database server and no configuration file.
 
 The [deployment guide](docs/deploy.md) covers Docker Compose, backups, upgrades and the reference capacity.
 
