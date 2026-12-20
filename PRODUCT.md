@@ -31,7 +31,7 @@ Self-hosted in a single binary with embedded SQLite: no database server, no conf
 
 ## Brand Commitments
 
-- The name is "raw", always lowercase in text. The logo is the SVG wordmark in `docs/brand/`, with a compact mark for the favicon and icons; its rules are in `docs/brand/README.md`.
+- The name is "raw". The logo is the SVG wordmark in `docs/brand/`, with a compact mark for the favicon and icons; its rules are in `docs/brand/README.md`.
 - Never name or compare against other error-tracking products in the UI or its copy.
 
 ## Evidence on Hand
