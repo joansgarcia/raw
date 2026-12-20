@@ -1,6 +1,6 @@
 # Browser example
 
-A page served by Vite that reports its failures to a local raw server with `@rwhq/browser`. Each button fails in a different way, to see how raw captures and groups it.
+A page served by Vite that reports its failures to a local raw server with `@trc/browser`. Each button fails in a different way, to see how raw captures and groups it.
 
 It uses the SDK of this repository, not the one published to npm.
 
@@ -23,7 +23,7 @@ In the UI, create a Project and copy the Ingest Key it shows. In another termina
 cp examples/js/browser/.env.example examples/js/browser/.env
 # paste the Ingest Key into VITE_TRACE_INGEST_KEY
 
-pnpm --filter @rwhq/example-browser start
+pnpm --filter @trc/example-browser start
 ```
 
 Open http://localhost:5174, click a button and watch its Issue appear in the UI.

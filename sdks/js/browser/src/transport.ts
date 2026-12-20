@@ -1,4 +1,4 @@
-import type { Transport } from '@rwhq/core'
+import type { Transport } from '@trc/core'
 
 const INGEST_PATH = '/api/ingest/events'
 // Requests that outlive the page share 64 KiB per document; the rest is left

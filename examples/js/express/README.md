@@ -1,6 +1,6 @@
 # Express example
 
-A small Express app that reports its failures to a local raw server with `@rwhq/express`.
+A small Express app that reports its failures to a local raw server with `@trc/express`.
 
 It uses the SDK of this repository, not the one published to npm.
 
@@ -20,7 +20,7 @@ In the UI, create a Project and copy its Ingest Key. Then, in another terminal:
 cp examples/js/express/.env.example examples/js/express/.env
 # paste the Ingest Key into TRACE_INGEST_KEY
 
-pnpm --filter @rwhq/example-express start                # builds the SDK it imports, then starts
+pnpm --filter @trc/example-express start                # builds the SDK it imports, then starts
 ```
 
 Request a failing route and watch its Issue appear in the UI:

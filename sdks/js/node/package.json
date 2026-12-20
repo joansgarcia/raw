@@ -1,5 +1,5 @@
 {
-  "name": "@rwhq/node",
+  "name": "@trc/node",
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
@@ -32,7 +32,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@rwhq/core": "workspace:*"
+    "@trc/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:types",

@@ -5,7 +5,7 @@ import type {
   RequestHandler,
   Response,
 } from 'express'
-import { raw } from '@rwhq/node'
+import { trace } from '@trc/node'
 
 export interface ExpressApp {
   use: (handler: RequestHandler) => unknown
@@ -31,13 +31,13 @@ export function asyncHandler(
   }
 }
 
-export function rawErrorHandler(
+export function traceErrorHandler(
   options: ErrorHandlerOptions = {},
 ): ErrorRequestHandler {
   const shouldCapture = criterionOf(options.shouldCapture)
   return (err: unknown, req: Request, _res: Response, next: NextFunction) => {
     if (shouldCapture(err)) {
-      raw.captureException(err, {
+      trace.captureException(err, {
         handled: false,
         tags: {
           route: routeOf(req),
@@ -49,8 +49,8 @@ export function rawErrorHandler(
 }
 
 function scopeRequest(req: Request, _res: Response, next: NextFunction): void {
-  raw.withScope(() => {
-    raw.setRequest({
+  trace.withScope(() => {
+    trace.setRequest({
       method: req.method,
       url: req.originalUrl.split('?', 1)[0] ?? '',
     })

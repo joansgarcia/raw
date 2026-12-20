@@ -16,8 +16,8 @@ body:
       options:
         - Server
         - UI
-        - SDK (@rwhq/node)
-        - SDK (@rwhq/browser)
+        - SDK (@trc/node)
+        - SDK (@trc/browser)
         - Deployment (Docker)
         - Other
     validations:

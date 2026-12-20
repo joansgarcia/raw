@@ -1,7 +1,7 @@
 import type { RawEvent } from '../src/index.ts'
 import type { IngestServer } from './support/ingest-server.ts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { RawClient } from '../src/index.ts'
+import { TraceClient } from '../src/index.ts'
 import { startIngestServer } from './support/ingest-server.ts'
 
 let server: IngestServer
@@ -16,7 +16,7 @@ afterEach(async () => {
 
 describe('serialization', () => {
   it('sends a cycle and a BigInt as text instead of losing the value', async () => {
-    const client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
     const cart: Record<string, unknown> = {
       total: 9007199254740993n,
       items: [],
@@ -44,7 +44,7 @@ describe('serialization', () => {
   })
 
   it('describes a thrown object that holds a BigInt', async () => {
-    const client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
 
     client.captureException({ code: 7n })
     await client.flush()
@@ -56,7 +56,7 @@ describe('serialization', () => {
 
 describe('sampleRate', () => {
   it('sends no Event and returns no id at 0', async () => {
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       sampleRate: 0,
@@ -72,7 +72,7 @@ describe('sampleRate', () => {
   })
 
   it('sends every Event at 1', async () => {
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       sampleRate: 1,
@@ -89,7 +89,7 @@ describe('sampleRate', () => {
 
 describe('beforeSend', () => {
   it('sends the Event as the hook returns it', async () => {
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       beforeSend: (event) => ({
@@ -110,7 +110,7 @@ describe('beforeSend', () => {
 
   it('gets the Event already redacted and the exception as it was thrown', async () => {
     const seen: { event?: RawEvent; original?: unknown } = {}
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       beforeSend: (event, hint) => {
@@ -133,7 +133,7 @@ describe('beforeSend', () => {
   })
 
   it('drops the Event when the hook returns null', async () => {
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       beforeSend: () => null,
@@ -148,7 +148,7 @@ describe('beforeSend', () => {
 
   it('sends the Event as it was before the hook when the hook throws', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       debug: true,
@@ -172,13 +172,13 @@ describe('beforeSend', () => {
       exceptions: [{ message: 'x' }],
     })
     expect(warn.mock.calls.map((call) => call[0])).toContain(
-      '[raw] beforeSend failed, the Event is sent as it was',
+      '[trace] beforeSend failed, the Event is sent as it was',
     )
     warn.mockRestore()
   })
 
   it('sends the Event as it was before the hook when what the hook returns cannot be sent', async () => {
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       beforeSend: () => 'nope' as never,
@@ -195,7 +195,7 @@ describe('beforeSend', () => {
 
 describe('groupKey', () => {
   it('sends the Custom Group Key given to captureException', async () => {
-    const client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
 
     client.captureException(new Error('x'), {
       groupKey: ['checkout', 'payment-declined'],
@@ -208,7 +208,7 @@ describe('groupKey', () => {
   })
 
   it('sends the Custom Group Key set in beforeSend', async () => {
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       beforeSend: (event) => ({
@@ -237,7 +237,7 @@ describe('groupKey', () => {
     'sends the Event without a Custom Group Key that %s',
     async (_case, groupKey) => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-      const client = new RawClient({
+      const client = new TraceClient({
         endpoint: server.endpoint,
         ingestKey: 'k',
         debug: true,
@@ -253,14 +253,14 @@ describe('groupKey', () => {
       expect(events[0]!.event_id).toBe(id)
       expect(events[0]).not.toHaveProperty('group_key')
       expect(warn.mock.calls.map((call) => call[0])).toContain(
-        '[raw] groupKey is not valid, the Event is sent without it',
+        '[trace] groupKey is not valid, the Event is sent without it',
       )
       warn.mockRestore()
     },
   )
 
   it('sends the Event without an invalid Custom Group Key set in beforeSend', async () => {
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       beforeSend: (event) => ({ ...event, group_key: [] as never }),
@@ -276,7 +276,7 @@ describe('groupKey', () => {
   })
 
   it('counts the 200 characters of an entry as code points', async () => {
-    const client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
 
     client.captureException(new Error('x'), {
       groupKey: ['😀'.repeat(200)],
@@ -291,7 +291,7 @@ describe('groupKey', () => {
 
 describe('limits', () => {
   it('cuts a request too long to fit in an Event, and keeps the stack', async () => {
-    const client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
     client.setRequest({
       method: 'M'.repeat(140_000),
       url: `/cart?state=${'s'.repeat(140_000)}`,
@@ -309,7 +309,7 @@ describe('limits', () => {
   })
 
   it('trims what beforeSend makes longer than the protocol allows', async () => {
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       beforeSend: (event) => {
@@ -355,17 +355,17 @@ describe('limits', () => {
 
 describe('debug', () => {
   it.each([
-    ['sampleRate', { sampleRate: 0 }, '[raw] Event dropped by sampleRate'],
+    ['sampleRate', { sampleRate: 0 }, '[trace] Event dropped by sampleRate'],
     [
       'beforeSend',
       {
         beforeSend: () => null,
       },
-      '[raw] Event dropped by beforeSend',
+      '[trace] Event dropped by beforeSend',
     ],
   ])('says that %s dropped the Event', (_option, options, message) => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const client = new RawClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       debug: true,

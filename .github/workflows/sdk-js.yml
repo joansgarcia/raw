@@ -35,8 +35,8 @@ jobs:
       - run: pnpm --filter "./sdks/js/*" build
       - run: pnpm --filter "./sdks/js/*" --filter "./examples/js/*" typecheck
       - run: pnpm --filter "./sdks/js/*" test
-      - name: Check that @rwhq/browser fits its size budget
-        run: pnpm --filter @rwhq/browser size
+      - name: Check that @trc/browser fits its size budget
+        run: pnpm --filter @trc/browser size
 
   release:
     needs: test

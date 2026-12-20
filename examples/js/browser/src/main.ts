@@ -1,4 +1,4 @@
-import { raw } from '@rwhq/browser'
+import { trace } from '@trc/browser'
 
 const ENDPOINT = import.meta.env.VITE_TRACE_ENDPOINT ?? 'http://127.0.0.1:8090'
 const INGEST_KEY = import.meta.env.VITE_TRACE_INGEST_KEY
@@ -60,7 +60,7 @@ const failures: Failure[] = [
       'A handled warning with a Custom Group Key: every provider lands in the same Issue',
     run: () => {
       const provider = Math.random() < 0.5 ? 'acme' : 'zeta'
-      const eventId = raw.captureException(
+      const eventId = trace.captureException(
         new Error(`payment provider ${provider} timed out`),
         {
           groupKey: ['payment-timeout'],
@@ -78,7 +78,7 @@ if (!INGEST_KEY) {
     'VITE_TRACE_INGEST_KEY is not set: copy .env.example to .env, paste the Ingest Key of a Project and restart Vite.',
   )
 } else {
-  raw.init({
+  trace.init({
     endpoint: ENDPOINT,
     ingestKey: INGEST_KEY,
     environment: 'development',
@@ -99,8 +99,8 @@ function render(): void {
     button.id = failure.id
     button.textContent = failure.label
     button.addEventListener('click', () => {
-      raw.setUser(user.value ? { id: user.value } : null)
-      raw.setTag('button', failure.id)
+      trace.setUser(user.value ? { id: user.value } : null)
+      trace.setTag('button', failure.id)
       log(`${failure.label}…`)
       return failure.run()
     })

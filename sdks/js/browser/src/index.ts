@@ -1,15 +1,15 @@
-import type { Enabled } from '@rwhq/core'
+import type { Enabled } from '@trc/core'
 import type { BrowserClientOptions } from './client.ts'
-import { defineRaw } from '@rwhq/core'
-import { RawClient } from './client.ts'
+import { defineTrace } from '@trc/core'
+import { TraceClient } from './client.ts'
 
 export type InitOptions = BrowserClientOptions & Enabled
 
-export const raw = /* @__PURE__ */ defineRaw(
-  (options: BrowserClientOptions) => new RawClient(options),
+export const trace = /* @__PURE__ */ defineTrace(
+  (options: BrowserClientOptions) => new TraceClient(options),
 )
 
-export { RawClient } from './client.ts'
+export { TraceClient } from './client.ts'
 export type { BrowserClientOptions } from './client.ts'
 export type {
   BeforeSend,
@@ -22,4 +22,4 @@ export type {
   RawEvent,
   RequestInput,
   User,
-} from '@rwhq/core'
+} from '@trc/core'

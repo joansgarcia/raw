@@ -6,6 +6,6 @@
   "commit": false,
   "fixed": [],
   "linked": [],
-  "ignore": ["@rwhq/example-node", "@rwhq/example-browser"],
+  "ignore": ["@trc/example-node", "@trc/example-browser"],
   "updateInternalDependencies": "patch"
 }

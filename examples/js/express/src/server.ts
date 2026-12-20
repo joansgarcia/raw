@@ -1,6 +1,6 @@
 import process from 'node:process'
-import { rawErrorHandler, setup } from '@rwhq/express'
-import { raw } from '@rwhq/node'
+import { traceErrorHandler, setup } from '@trc/express'
+import { trace } from '@trc/node'
 import express from 'express'
 import { describeRoutes, mountRoutes } from './routes/index.ts'
 
@@ -16,7 +16,7 @@ if (!INGEST_KEY) {
   process.exit(1)
 }
 
-raw.init({
+trace.init({
   endpoint: ENDPOINT,
   ingestKey: INGEST_KEY,
   environment: 'development',
@@ -32,7 +32,7 @@ setup(app)
 
 mountRoutes(app, ORIGIN)
 
-app.use(rawErrorHandler())
+app.use(traceErrorHandler())
 
 const server = app.listen(PORT, () => {
   process.stdout.write(
@@ -50,7 +50,7 @@ async function shutDown(): Promise<void> {
     const closed = new Promise((resolve) => server.close(resolve))
     server.closeAllConnections()
     await closed
-    await raw.close()
+    await trace.close()
   } finally {
     process.exit(0)
   }

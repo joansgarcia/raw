@@ -1,5 +1,5 @@
 {
-  "name": "@rwhq/example-browser",
+  "name": "@trc/example-browser",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@rwhq/browser": "workspace:*"
+    "@trc/browser": "workspace:*"
   },
   "devDependencies": {
     "typescript": "catalog:cli",

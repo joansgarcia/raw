@@ -10,16 +10,16 @@ import type {
   RawEvent,
   RequestInput,
   User,
-} from '@rwhq/core'
+} from '@trc/core'
 import type { NodeClientOptions } from './client.ts'
-import { defineRaw } from '@rwhq/core'
-import { RawClient } from './client.ts'
+import { defineTrace } from '@trc/core'
+import { TraceClient } from './client.ts'
 
 export type InitOptions = NodeClientOptions & Enabled
 
-const base = defineRaw((options: NodeClientOptions) => new RawClient(options))
+const base = defineTrace((options: NodeClientOptions) => new TraceClient(options))
 
-export const raw = {
+export const trace = {
   ...base,
   withScope<T>(fn: () => T): T {
     const client = base.client()
@@ -27,7 +27,7 @@ export const raw = {
   },
 }
 
-export { RawClient }
+export { TraceClient }
 export type {
   BeforeSend,
   BreadcrumbInput,

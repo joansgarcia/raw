@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { createServer } from 'node:http'
 import process from 'node:process'
-import { raw } from '@rwhq/node'
+import { trace } from '@trc/node'
 
 const PORT = Number(process.env.PORT ?? 3000)
 const ORIGIN = `http://127.0.0.1:${PORT}`
@@ -17,9 +17,9 @@ const routes: Record<string, Route> = {
   '/checkout': {
     description: 'throws with a User, a tag and a Breadcrumb; try ?user=42',
     run: (url) => {
-      raw.setUser({ id: url.searchParams.get('user') ?? 'anonymous' })
-      raw.setTag('feature', 'checkout')
-      raw.addBreadcrumb({
+      trace.setUser({ id: url.searchParams.get('user') ?? 'anonymous' })
+      trace.setTag('feature', 'checkout')
+      trace.addBreadcrumb({
         message: 'cart loaded',
         data: { items: 3 },
       })
@@ -42,7 +42,7 @@ const routes: Record<string, Route> = {
       'groups every provider in one Issue with a Custom Group Key; try ?provider=acme',
     run: (url) => {
       const provider = url.searchParams.get('provider') ?? 'acme'
-      raw.captureException(
+      trace.captureException(
         new Error(`payment provider ${provider} timed out`),
         {
           groupKey: ['payment-timeout'],
@@ -80,7 +80,7 @@ if (!INGEST_KEY) {
   process.exit(1)
 }
 
-raw.init({
+trace.init({
   endpoint: ENDPOINT,
   ingestKey: INGEST_KEY,
   environment: 'development',
@@ -88,7 +88,7 @@ raw.init({
   debug: true,
 })
 
-const server = createServer((req, res) => raw.withScope(() => serve(req, res)))
+const server = createServer((req, res) => trace.withScope(() => serve(req, res)))
 
 server.listen(PORT, () => {
   process.stdout.write(
@@ -107,19 +107,19 @@ async function serve(req: IncomingMessage, res: ServerResponse): Promise<void> {
     return
   }
 
-  raw.setRequest(req)
-  raw.setTag('route', url.pathname)
+  trace.setRequest(req)
+  trace.setTag('route', url.pathname)
   try {
     respond(res, 200, await route.run(url))
   } catch (err) {
-    const eventId = raw.captureException(err)
+    const eventId = trace.captureException(err)
     respond(res, 500, `reported as Event ${eventId}`)
   }
 }
 
 async function shutDown(): Promise<void> {
   server.close()
-  await raw.close()
+  await trace.close()
   process.exit(0)
 }
 

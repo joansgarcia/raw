@@ -29,6 +29,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-js
-      - run: pnpm --filter @rwhq/web typecheck
-      - run: pnpm --filter @rwhq/web test
-      - run: pnpm --filter @rwhq/web build
+      - run: pnpm --filter @trc/web typecheck
+      - run: pnpm --filter @trc/web test
+      - run: pnpm --filter @trc/web build

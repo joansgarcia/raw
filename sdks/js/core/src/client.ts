@@ -17,7 +17,7 @@ import { uuidV7 } from './utils/uuid.ts'
 
 const DEFAULT_FLUSH_TIMEOUT_MS = 2000
 const DEFAULT_SAMPLE_RATE = 1
-export const LOG_PREFIX = '[raw]'
+export const LOG_PREFIX = '[trace]'
 const LEVELS: readonly string[] = ['fatal', 'error', 'warning']
 
 export type Level = NonNullable<RawEvent['level']>

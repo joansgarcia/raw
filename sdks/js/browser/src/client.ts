@@ -1,6 +1,6 @@
-import type { ClientOptions } from '@rwhq/core'
+import type { ClientOptions } from '@trc/core'
 import type { AutoBreadcrumbs } from './breadcrumbs.ts'
-import { BaseClient } from '@rwhq/core'
+import { BaseClient } from '@trc/core'
 import pkg from '../package.json' with { type: 'json' }
 import { installBreadcrumbs } from './breadcrumbs.ts'
 import { installErrorHandlers } from './handlers.ts'
@@ -12,7 +12,7 @@ export interface BrowserClientOptions extends ClientOptions {
   breadcrumbs?: AutoBreadcrumbs
 }
 
-export class RawClient extends BaseClient {
+export class TraceClient extends BaseClient {
   private readonly uninstallers: (() => void)[] = []
 
   constructor(options: BrowserClientOptions) {

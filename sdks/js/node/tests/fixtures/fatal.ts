@@ -1,5 +1,5 @@
 import process from 'node:process'
-import { raw } from '../../src/index.ts'
+import { trace } from '../../src/index.ts'
 
 const NON_ERROR_REASON = 'boom'
 
@@ -11,7 +11,7 @@ const {
   TRACE_AUTO_CAPTURE,
 } = process.env
 
-raw.init({
+trace.init({
   endpoint: TRACE_ENDPOINT!,
   ingestKey: 'k',
   autoCapture: TRACE_AUTO_CAPTURE !== 'false',

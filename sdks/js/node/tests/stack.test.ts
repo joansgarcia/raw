@@ -2,7 +2,7 @@ import type { NodeClientOptions, RawEvent } from '../src/index.ts'
 import type { IngestServer } from './support/ingest-server.ts'
 import { Buffer } from 'node:buffer'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { RawClient } from '../src/index.ts'
+import { TraceClient } from '../src/index.ts'
 import { startIngestServer } from './support/ingest-server.ts'
 
 type Frame = NonNullable<RawEvent['exceptions'][number]['frames']>[number]
@@ -22,7 +22,7 @@ async function capture(
   options: Partial<NodeClientOptions> = {},
   message = 'boom',
 ): Promise<Record<string, any>> {
-  const client = new RawClient({
+  const client = new TraceClient({
     endpoint: server.endpoint,
     ingestKey: 'k',
     ...options,
@@ -378,7 +378,7 @@ describe('frames too large for one Event', () => {
       { length: 100 },
       (_, i) => `    at f${i} (${url}:1:${i + 1})`,
     )
-    const client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
     const error = new TypeError('boom')
     error.stack = ['TypeError: boom', ...lines].join('\n')
 
@@ -423,7 +423,7 @@ describe('a message that looks like a frame', () => {
   }
 
   async function framesOfError(error: Error): Promise<Frame[]> {
-    const client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
 
     client.captureException(error)
     await client.flush()
@@ -450,7 +450,7 @@ describe('a message that looks like a frame', () => {
 
 describe('a chain of causes', () => {
   it('stops at 5 exceptions, each with the frames of its own stack', async () => {
-    const client = new RawClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
     let error: Error | undefined
     for (let depth = 6; depth >= 0; depth--) {
       error = new Error(`level ${depth}`, { cause: error })

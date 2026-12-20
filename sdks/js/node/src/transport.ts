@@ -1,4 +1,4 @@
-import type { Transport, TransportResponse } from '@rwhq/core'
+import type { Transport, TransportResponse } from '@trc/core'
 import { Buffer } from 'node:buffer'
 import { request as httpRequest } from 'node:http'
 import { request as httpsRequest } from 'node:https'

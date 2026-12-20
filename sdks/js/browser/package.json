@@ -1,5 +1,5 @@
 {
-  "name": "@rwhq/browser",
+  "name": "@trc/browser",
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
@@ -34,7 +34,7 @@
     "size": "node scripts/size.ts"
   },
   "dependencies": {
-    "@rwhq/core": "workspace:*"
+    "@trc/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:types",

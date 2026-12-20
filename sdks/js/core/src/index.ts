@@ -7,7 +7,7 @@ import type {
   Mechanism,
   Runtime,
 } from './client.ts'
-import type { Enabled, Raw } from './define-raw.ts'
+import type { Enabled, Trace } from './define-trace.ts'
 import type { BreadcrumbInput } from './event/breadcrumbs.ts'
 import type { ContextName, RequestInput, User } from './event/context.ts'
 import type { Context, RawEvent } from './event/schema.ts'
@@ -15,9 +15,9 @@ import type { Scope } from './event/scope.ts'
 import type { InAppPattern } from './event/stack.ts'
 import type { Transport, TransportResponse } from './transport/transport.ts'
 import { BaseClient, LOG_PREFIX } from './client.ts'
-import { defineRaw } from './define-raw.ts'
+import { defineTrace } from './define-trace.ts'
 
-export { BaseClient, defineRaw, LOG_PREFIX }
+export { BaseClient, defineTrace, LOG_PREFIX }
 export type {
   BeforeSend,
   BreadcrumbInput,
@@ -30,7 +30,7 @@ export type {
   InAppPattern,
   Level,
   Mechanism,
-  Raw,
+  Trace,
   RawEvent,
   RequestInput,
   Runtime,

@@ -5,7 +5,7 @@ project_name: trace
 
 before:
   hooks:
-    - pnpm --filter @rwhq/web build
+    - pnpm --filter @trc/web build
 
 builds:
   - id: trace

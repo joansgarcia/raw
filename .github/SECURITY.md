@@ -7,7 +7,7 @@ raw is pre-1.0. Only the latest release receives security fixes.
 | Component                  | Supported |
 | -------------------------- | --------- |
 | raw server (latest `v0.x`) | ✅        |
-| `@rwhq/node` (latest)  | ✅        |
+| `@trc/node` (latest)  | ✅        |
 | Older releases             | ❌        |
 
 ## Reporting a Vulnerability

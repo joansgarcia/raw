@@ -1,15 +1,15 @@
 # Releasing the SDK packages
 
-The SDK packages under `sdks/js/` (`@rwhq/core`, `@rwhq/node` and `@rwhq/browser`) are published to npm with [Changesets](https://changesets.dev), apart from the binary. Each package has its own version and follows [semantic versioning](https://semver.org): a release bumps only the packages that changed, plus a patch of those that depend on them. `@rwhq/node` and `@rwhq/browser` depend on the exact version of `@rwhq/core` they were released with.
+The SDK packages under `sdks/js/` (`@trc/core`, `@trc/node` and `@trc/browser`) are published to npm with [Changesets](https://changesets.dev), apart from the binary. Each package has its own version and follows [semantic versioning](https://semver.org): a release bumps only the packages that changed, plus a patch of those that depend on them. `@trc/node` and `@trc/browser` depend on the exact version of `@trc/core` they were released with.
 
-A release of a package leaves a git tag `<name>@<version>`, such as `@rwhq/core@0.1.0`, and a GitHub release of the same name with its entry of `CHANGELOG.md`. The tags `vX.Y.Z` and their releases belong to the binary ([`release.yml`](../.github/workflows/release.yml)).
+A release of a package leaves a git tag `<name>@<version>`, such as `@trc/core@0.1.0`, and a GitHub release of the same name with its entry of `CHANGELOG.md`. The tags `vX.Y.Z` and their releases belong to the binary ([`release.yml`](../.github/workflows/release.yml)).
 
 ## One-time setup
 
 These steps are manual, and the workflow fails without them.
 
-1. **Reserve the `@rwhq` organization on npm**, at [npmjs.com/org/create](https://www.npmjs.com/org/create), on the free plan. The free plan only allows public packages, which is what [`.changeset/config.json`](../.changeset/config.json) publishes (`"access": "public"`).
-2. **Create a granular access token** in the npm account, under _Access Tokens_: read and write permission, limited to the `@rwhq` scope, with the option to bypass two-factor authentication, since the workflow cannot answer a one-time password.
+1. **Reserve the `@trc` organization on npm**, at [npmjs.com/org/create](https://www.npmjs.com/org/create), on the free plan. The free plan only allows public packages, which is what [`.changeset/config.json`](../.changeset/config.json) publishes (`"access": "public"`).
+2. **Create a granular access token** in the npm account, under _Access Tokens_: read and write permission, limited to the `@trc` scope, with the option to bypass two-factor authentication, since the workflow cannot answer a one-time password.
 3. **Save it as the `NPM_TOKEN` secret** of the repository: `gh secret set NPM_TOKEN`.
 4. **Let the workflow open pull requests**: in _Settings > Actions > General_, enable "Allow GitHub Actions to create and approve pull requests".
 
