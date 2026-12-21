@@ -1,6 +1,6 @@
 # Browser example
 
-A page served by Vite that reports its failures to a local raw server with `@trc/browser`. Each button fails in a different way, to see how raw captures and groups it.
+A page served by Vite that reports its failures to a local Trace server with `@trc/browser`. Each button fails in a different way, to see how Trace captures and groups it.
 
 It uses the SDK of this repository, not the one published to npm.
 
@@ -12,7 +12,7 @@ From the root of the repository:
 pnpm install
 pnpm --filter "./sdks/js/*" build   # the example imports the built SDK
 
-make dev                            # the raw server and its UI
+make dev                            # the Trace server and its UI
 ```
 
 Open the UI that `make dev` printed. The first time, the server logs an installation URL to create the first Admin.
@@ -44,4 +44,4 @@ Resolve an Issue in the UI and click its button again to see a Regression.
 
 ## Line numbers
 
-raw does not apply source maps yet. The frames point at the JavaScript Vite serves, not at `src/main.ts`, so their line numbers differ from the source. A production build (`vite build`) would make them minified.
+Trace does not apply source maps yet. The frames point at the JavaScript Vite serves, not at `src/main.ts`, so their line numbers differ from the source. A production build (`vite build`) would make them minified.

@@ -86,7 +86,7 @@
 
 <svelte:head>
   {#if issue}
-    <title>{issue.title} · raw</title>
+    <title>{issue.title} · Trace</title>
   {/if}
 </svelte:head>
 

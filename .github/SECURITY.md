@@ -2,11 +2,11 @@
 
 ## Supported Versions
 
-raw is pre-1.0. Only the latest release receives security fixes.
+Trace is pre-1.0. Only the latest release receives security fixes.
 
 | Component                  | Supported |
 | -------------------------- | --------- |
-| raw server (latest `v0.x`) | ✅        |
+| Trace server (latest `v0.x`) | ✅        |
 | `@trc/node` (latest)  | ✅        |
 | Older releases             | ❌        |
 
@@ -34,7 +34,7 @@ Please give us a reasonable time to release a fix before disclosing publicly
 
 ## Scope
 
-In scope: the raw server, its HTTP APIs, the UI, and the official SDKs in `sdks/`.
+In scope: the Trace server, its HTTP APIs, the UI, and the official SDKs in `sdks/`.
 
 Out of scope: vulnerabilities in third-party dependencies already reported upstream,
 and issues that require an already compromised host.

@@ -1,6 +1,6 @@
 # @trc/express
 
-Captura los errores de tus rutas de Express 4 y 5 con raw.
+Captura los errores de tus rutas de Express 4 y 5 con Trace.
 
 ## Instalación
 

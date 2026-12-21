@@ -1,6 +1,6 @@
 # Express example
 
-A small Express app that reports its failures to a local raw server with `@trc/express`.
+A small Express app that reports its failures to a local Trace server with `@trc/express`.
 
 It uses the SDK of this repository, not the one published to npm.
 
@@ -11,7 +11,7 @@ From the root of the repository:
 ```sh
 pnpm install
 
-make dev                            # the raw server and its UI
+make dev                            # the Trace server and its UI
 ```
 
 In the UI, create a Project and copy its Ingest Key. Then, in another terminal:

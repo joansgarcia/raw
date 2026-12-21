@@ -43,7 +43,7 @@ function readInstallationURL(server: ChildProcess): Promise<string> {
     server.stderr?.on('data', read)
     server.once('error', reject)
     server.once('exit', (code) =>
-      reject(new Error(`raw serve exited with code ${code}: ${log}`)),
+      reject(new Error(`trc serve exited with code ${code}: ${log}`)),
     )
   })
 }

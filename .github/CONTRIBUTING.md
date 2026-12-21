@@ -1,6 +1,6 @@
-# Contributing to raw
+# Contributing to Trace
 
-Thanks for your interest in contributing. raw is under active development, so
+Thanks for your interest in contributing. Trace is under active development, so
 open an issue to discuss a change before you start on anything large.
 
 By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -9,7 +9,7 @@ a public issue.
 
 ## Overview
 
-raw is a self-hosted engine for real-time error capture, grouping, and
+Trace is a self-hosted engine for real-time error capture, grouping, and
 diagnosis. The repository holds:
 
 | Path        | What it is                                                                                                          |

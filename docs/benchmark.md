@@ -1,6 +1,6 @@
 # Benchmark
 
-The benchmark verifies the capacity target of raw, which keeps its data in SQLite inside a single process: ~500 Events/s with a p99 ingest latency under 50 ms on 2 vCPU / 4 GB. It is an acceptance criterion, not a CI test.
+The benchmark verifies the capacity target of Trace, which keeps its data in SQLite inside a single process: ~500 Events/s with a p99 ingest latency under 50 ms on 2 vCPU / 4 GB. It is an acceptance criterion, not a CI test.
 
 ## How it runs
 
