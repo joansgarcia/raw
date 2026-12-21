@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/joansgarcia/o11y/core/apis"
-	"github.com/joansgarcia/o11y/core/engine"
-	"github.com/joansgarcia/o11y/core/migrations"
+	"github.com/joansgarcia/trace/core/apis"
+	"github.com/joansgarcia/trace/core/engine"
+	"github.com/joansgarcia/trace/core/migrations"
 )
 
 const (
@@ -348,11 +348,11 @@ func sessionCookie(t *testing.T, res *http.Response) *http.Cookie {
 	t.Helper()
 
 	for _, cookie := range res.Cookies() {
-		if cookie.Name == "o11y_session" && cookie.Value != "" {
+		if cookie.Name == "trc_session" && cookie.Value != "" {
 			return cookie
 		}
 	}
-	t.Fatalf("no o11y_session cookie in %v", res.Header.Values("Set-Cookie"))
+	t.Fatalf("no trc_session cookie in %v", res.Header.Values("Set-Cookie"))
 	return nil
 }
 

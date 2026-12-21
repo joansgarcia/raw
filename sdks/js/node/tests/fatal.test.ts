@@ -22,7 +22,7 @@ afterEach(async () => {
 describe('an uncaught exception', () => {
   it('is sent as a fatal Event before the process dies as it would without the SDK', async () => {
     const exit = await runScript(FATAL, {
-      env: { O11Y_ENDPOINT: server.endpoint },
+      env: { TRACE_ENDPOINT: server.endpoint },
     })
 
     expect(exit.code).toBe(1)
@@ -87,8 +87,8 @@ describe('an unhandled rejection', () => {
       const exit = await runScript(FATAL, {
         nodeArgs,
         env: {
-          O11Y_ENDPOINT: server.endpoint,
-          O11Y_FAILURE: 'reject',
+          TRACE_ENDPOINT: server.endpoint,
+          TRACE_FAILURE: 'reject',
           NODE_OPTIONS: nodeOptions,
         },
       })
@@ -137,9 +137,9 @@ describe('an application with its own listeners', () => {
     async ({ failure, listener, mechanism }) => {
       const exit = await runScript(FATAL, {
         env: {
-          O11Y_ENDPOINT: server.endpoint,
-          O11Y_FAILURE: failure,
-          O11Y_OWN_LISTENER: listener,
+          TRACE_ENDPOINT: server.endpoint,
+          TRACE_FAILURE: failure,
+          TRACE_OWN_LISTENER: listener,
         },
       })
 
@@ -155,9 +155,9 @@ describe('a rejection whose reason is not an Error', () => {
   it('reaches the uncaughtException listener of the application as the error Node raises for it', async () => {
     const exit = await runScript(FATAL, {
       env: {
-        O11Y_ENDPOINT: server.endpoint,
-        O11Y_FAILURE: 'reject-string',
-        O11Y_OWN_LISTENER: 'uncaughtException',
+        TRACE_ENDPOINT: server.endpoint,
+        TRACE_FAILURE: 'reject-string',
+        TRACE_OWN_LISTENER: 'uncaughtException',
       },
     })
 
@@ -179,7 +179,7 @@ describe('a rejection whose reason is not an Error', () => {
 describe('fatal errors of concurrent scopes', () => {
   it('are sent each with the request of the scope it came from', async () => {
     const exit = await runScript(FATAL_IN_SCOPE, {
-      env: { O11Y_ENDPOINT: server.endpoint },
+      env: { TRACE_ENDPOINT: server.endpoint },
     })
 
     const events = server.received.flatMap((request) => request.events)
@@ -203,9 +203,9 @@ describe('onFatalError', () => {
     async ({ failure }) => {
       const exit = await runScript(FATAL, {
         env: {
-          O11Y_ENDPOINT: server.endpoint,
-          O11Y_FAILURE: failure,
-          O11Y_ON_FATAL_ERROR: '1',
+          TRACE_ENDPOINT: server.endpoint,
+          TRACE_FAILURE: failure,
+          TRACE_ON_FATAL_ERROR: '1',
         },
       })
 
@@ -224,9 +224,9 @@ describe('autoCapture: false', () => {
   ])('leaves $name to Node and sends nothing', async ({ failure }) => {
     const exit = await runScript(FATAL, {
       env: {
-        O11Y_ENDPOINT: server.endpoint,
-        O11Y_FAILURE: failure,
-        O11Y_AUTO_CAPTURE: 'false',
+        TRACE_ENDPOINT: server.endpoint,
+        TRACE_FAILURE: failure,
+        TRACE_AUTO_CAPTURE: 'false',
       },
     })
 
@@ -242,7 +242,7 @@ describe('an ingest server that does not answer', () => {
     const startedAt = Date.now()
 
     const exit = await runScript(FATAL, {
-      env: { O11Y_ENDPOINT: server.endpoint },
+      env: { TRACE_ENDPOINT: server.endpoint },
     })
 
     expect(exit.code).toBe(1)

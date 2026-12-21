@@ -11,10 +11,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/joansgarcia/o11y/core/engine"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
-var ErrPending = errors.New("migrations pending: run 'o11y migrate apply'")
+var ErrPending = errors.New("migrations pending: run 'trc migrate apply'")
 
 type Migration struct {
 	Version int

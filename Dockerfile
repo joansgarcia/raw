@@ -4,8 +4,8 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm fetch
 COPY . .
-RUN pnpm install --offline --frozen-lockfile --filter @geto11y/web \
-	&& pnpm --filter @geto11y/web build
+RUN pnpm install --offline --frozen-lockfile --filter @trc/web \
+	&& pnpm --filter @trc/web build
 
 FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS source
 ENV GOWORK=off
@@ -17,7 +17,7 @@ COPY --from=web /src/core/assets/build assets/build
 ARG TARGETOS TARGETARCH
 ARG VERSION=dev
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -tags web -trimpath \
-	-ldflags "-s -w -X main.version=$VERSION" -o /out/o11y .
+	-ldflags "-s -w -X main.version=$VERSION" -o /out/trc .
 
 FROM gcr.io/distroless/static-debian12:nonroot AS base
 
@@ -28,16 +28,16 @@ COPY --from=gcr.io/distroless/static-debian12:nonroot --chown=65532:65532 /home/
 VOLUME /data
 EXPOSE 8090
 
-ENV O11Y_HTTP=0.0.0.0:8090
+ENV TRACE_HTTP=0.0.0.0:8090
 
-HEALTHCHECK --start-period=60s CMD ["/o11y", "healthcheck"]
+HEALTHCHECK --start-period=60s CMD ["/trc", "healthcheck"]
 
-ENTRYPOINT ["/o11y"]
+ENTRYPOINT ["/trc"]
 CMD ["serve", "--dir=/data"]
 
 FROM base AS release
 ARG TARGETPLATFORM
-COPY $TARGETPLATFORM/o11y /o11y
+COPY $TARGETPLATFORM/trc /trc
 
 FROM base
-COPY --from=source /out/o11y /o11y
+COPY --from=source /out/trc /trc

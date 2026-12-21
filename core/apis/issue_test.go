@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/joansgarcia/o11y/core/engine"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
 type issueList struct {

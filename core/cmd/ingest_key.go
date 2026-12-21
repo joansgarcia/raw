@@ -9,7 +9,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/joansgarcia/o11y/core/engine"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
 type keyOutput struct {

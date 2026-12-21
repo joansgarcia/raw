@@ -16,7 +16,7 @@ test.afterAll(async () => {
   await server.stop()
 })
 
-test('an Admin installs o11y, watches an Issue arrive and opens it', async ({
+test('an Admin installs Trace, watches an Issue arrive and opens it', async ({
   page,
 }) => {
   await test.step('creates the first Admin from the installation URL', async () => {
@@ -25,7 +25,7 @@ test('an Admin installs o11y, watches an Issue arrive and opens it', async ({
     await page.getByLabel('Password').fill(password)
     await page.getByRole('button', { name: 'Create Admin' }).click()
     await expect(
-      page.getByRole('heading', { name: 'Sign in to o11y' }),
+      page.getByRole('heading', { name: 'Sign in to Trace' }),
     ).toBeVisible()
   })
 
@@ -75,17 +75,17 @@ test('an Admin installs o11y, watches an Issue arrive and opens it', async ({
   await test.step('switches the language and signs out', async () => {
     await page.getByRole('combobox', { name: 'Language' }).click()
     await page.getByRole('option', { name: 'Español' }).click()
-    await expect(page).toHaveTitle('o11y · Seguimiento de errores')
+    await expect(page).toHaveTitle('Trace · Seguimiento de errores')
     await page.getByRole('button', { name: 'Cerrar sesión' }).click()
     await expect(
-      page.getByRole('heading', { name: 'Inicia sesión en o11y' }),
+      page.getByRole('heading', { name: 'Inicia sesión en Trace' }),
     ).toBeVisible()
   })
 
   await test.step('is sent to the login by a page that needs a session', async () => {
     await page.goto(`${server.url}/admins`)
     await expect(
-      page.getByRole('heading', { name: 'Inicia sesión en o11y' }),
+      page.getByRole('heading', { name: 'Inicia sesión en Trace' }),
     ).toBeVisible()
   })
 })
@@ -99,14 +99,14 @@ async function signIn(page: Page) {
 async function sendEvent(key: string) {
   const response = await fetch(`${server.url}/api/ingest/events`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-O11y-Ingest-Key': key },
+    headers: { 'Content-Type': 'application/json', 'X-Trace-Ingest-Key': key },
     body: JSON.stringify({
       events: [
         {
           event_id: '0190b7a4-7c1e-7000-8000-0000000000aa',
           timestamp: new Date().toISOString(),
           platform: 'javascript',
-          sdk: { name: 'o11y-js', version: '0.1.0' },
+          sdk: { name: 'trace-js', version: '0.1.0' },
           exceptions: [{ type: 'CheckoutError', message: 'payment failed' }],
         },
       ],

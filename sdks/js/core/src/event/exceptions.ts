@@ -1,10 +1,10 @@
-import type { O11YEvent } from './schema.ts'
+import type { RawEvent } from './schema.ts'
 import type { InAppRules } from './stack.ts'
 import { stringify } from '../utils/json.ts'
 import { truncateCodePoints } from '../utils/text.ts'
 import { parseStack } from './stack.ts'
 
-type Exception = O11YEvent['exceptions'][number]
+type Exception = RawEvent['exceptions'][number]
 
 export const MAX_EXCEPTIONS = 5
 export const MAX_MESSAGE = 8192
@@ -12,7 +12,7 @@ export const MAX_MESSAGE = 8192
 export function toExceptions(
   value: unknown,
   inApp: InAppRules,
-): O11YEvent['exceptions'] {
+): RawEvent['exceptions'] {
   const exceptions: Exception[] = []
   const seen = new Set<unknown>()
   let current = value
@@ -24,7 +24,7 @@ export function toExceptions(
     current = current.cause
   }
 
-  return exceptions as O11YEvent['exceptions']
+  return exceptions as RawEvent['exceptions']
 }
 
 function toException(value: unknown, inApp: InAppRules): Exception {

@@ -7,19 +7,21 @@ import type {
   Enabled,
   EventHint,
   Level,
-  O11yEvent,
+  RawEvent,
   RequestInput,
   User,
-} from '@geto11y/core'
+} from '@trc/core'
 import type { NodeClientOptions } from './client.ts'
-import { defineO11y } from '@geto11y/core'
-import { O11yClient } from './client.ts'
+import { defineTrace } from '@trc/core'
+import { TraceClient } from './client.ts'
 
 export type InitOptions = NodeClientOptions & Enabled
 
-const base = defineO11y((options: NodeClientOptions) => new O11yClient(options))
+const base = defineTrace(
+  (options: NodeClientOptions) => new TraceClient(options),
+)
 
-export const o11y = {
+export const trace = {
   ...base,
   withScope<T>(fn: () => T): T {
     const client = base.client()
@@ -27,7 +29,7 @@ export const o11y = {
   },
 }
 
-export { O11yClient }
+export { TraceClient }
 export type {
   BeforeSend,
   BreadcrumbInput,
@@ -37,7 +39,7 @@ export type {
   EventHint,
   Level,
   NodeClientOptions,
-  O11yEvent,
+  RawEvent,
   RequestInput,
   User,
 }

@@ -4,10 +4,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/joansgarcia/o11y/core/engine"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
-const sessionCookie = "o11y_session"
+const sessionCookie = "trc_session"
 
 type adminItem struct {
 	ID                string    `json:"id"`

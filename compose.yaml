@@ -1,15 +1,15 @@
 services:
-  o11y:
-    image: ghcr.io/joansgarcia/o11y:0.3
+  trace:
+    image: ghcr.io/joansgarcia/trace:0.1
     restart: unless-stopped
     stop_grace_period: 30s
     ports:
       - '127.0.0.1:8090:8090'
     environment:
-      O11Y_LOG_FORMAT: json
+      TRACE_LOG_FORMAT: json
     volumes:
-      - o11y_data:/data
+      - trc_data:/data
 
 volumes:
-  o11y_data:
-    name: o11y_data
+  trc_data:
+    name: trc_data

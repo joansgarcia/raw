@@ -1,4 +1,4 @@
-import type { Context, EventRequest, O11YEvent } from './schema.ts'
+import type { Context, EventRequest, RawEvent } from './schema.ts'
 import { byteLength, isRecord, toJsonRecord } from '../utils/json.ts'
 import { truncateCodePoints } from '../utils/text.ts'
 
@@ -14,9 +14,9 @@ const CONTEXT_NAMES = Object.keys({
   browser: true,
 } satisfies Record<ContextName, true>)
 
-export type ContextName = keyof NonNullable<O11YEvent['contexts']>
+export type ContextName = keyof NonNullable<RawEvent['contexts']>
 
-export type GroupKey = NonNullable<O11YEvent['group_key']>
+export type GroupKey = NonNullable<RawEvent['group_key']>
 
 export interface User {
   id: string

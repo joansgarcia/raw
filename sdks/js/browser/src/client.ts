@@ -1,6 +1,6 @@
-import type { ClientOptions } from '@geto11y/core'
+import type { ClientOptions } from '@trc/core'
 import type { AutoBreadcrumbs } from './breadcrumbs.ts'
-import { BaseClient } from '@geto11y/core'
+import { BaseClient } from '@trc/core'
 import pkg from '../package.json' with { type: 'json' }
 import { installBreadcrumbs } from './breadcrumbs.ts'
 import { installErrorHandlers } from './handlers.ts'
@@ -12,7 +12,7 @@ export interface BrowserClientOptions extends ClientOptions {
   breadcrumbs?: AutoBreadcrumbs
 }
 
-export class O11yClient extends BaseClient {
+export class TraceClient extends BaseClient {
   private readonly uninstallers: (() => void)[] = []
 
   constructor(options: BrowserClientOptions) {
@@ -20,7 +20,7 @@ export class O11yClient extends BaseClient {
       options,
       {
         platform: 'browser',
-        sdk: { name: 'o11y.javascript.browser', version: pkg.version },
+        sdk: { name: 'trace.javascript.browser', version: pkg.version },
         origin: location.origin,
       },
       createBrowserTransport(options),

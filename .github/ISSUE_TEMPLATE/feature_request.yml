@@ -6,12 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for suggesting an idea. Search the [existing issues](https://github.com/joansgarcia/o11y/issues) first to avoid duplicates.
+        Thanks for suggesting an idea. Search the [existing issues](https://github.com/joansgarcia/trace/issues) first to avoid duplicates.
   - type: dropdown
     id: component
     attributes:
       label: Component
-      description: Which part of o11y does this affect?
+      description: Which part of Trace does this affect?
       options:
         - Server
         - UI

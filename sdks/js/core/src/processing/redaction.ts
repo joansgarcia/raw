@@ -1,4 +1,4 @@
-import type { O11YEvent } from '../event/schema.ts'
+import type { RawEvent } from '../event/schema.ts'
 
 const MARKER = '[redacted]'
 const DEFAULT_TERMS: readonly string[] = [
@@ -54,11 +54,8 @@ export function toRedactionTerms(redactKeys: unknown): RedactionTerms {
     .filter((term) => term !== '')
 }
 
-export function redactEvent(
-  event: O11YEvent,
-  terms: RedactionTerms,
-): O11YEvent {
-  const redacted: O11YEvent = {
+export function redactEvent(event: RawEvent, terms: RedactionTerms): RawEvent {
+  const redacted: RawEvent = {
     ...event,
     exceptions: event.exceptions.map((exception) => {
       const copy = { ...exception }
@@ -67,7 +64,7 @@ export function redactEvent(
       if (exception.raw_stack !== undefined)
         copy.raw_stack = redactText(exception.raw_stack)
       return copy
-    }) as O11YEvent['exceptions'],
+    }) as RawEvent['exceptions'],
   }
 
   if (event.tags) redacted.tags = redactMap(event.tags, terms)
@@ -87,7 +84,7 @@ export function redactEvent(
   if (event.extra)
     redacted.extra = redactValue(event.extra, terms, (text) =>
       redactExtraText(text, terms),
-    ) as NonNullable<O11YEvent['extra']>
+    ) as NonNullable<RawEvent['extra']>
   if (event.breadcrumbs) {
     redacted.breadcrumbs = event.breadcrumbs.map((breadcrumb) => {
       const copy = { ...breadcrumb }

@@ -10,7 +10,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/joansgarcia/o11y/core/tools/subscriptions"
+	"github.com/joansgarcia/trace/core/tools/subscriptions"
 )
 
 const (

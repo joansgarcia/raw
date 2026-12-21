@@ -1,4 +1,4 @@
-# o11y
+# Trace
 
 Self-hosted engine for capturing, grouping and diagnosing application errors in real time.
 
@@ -11,7 +11,7 @@ A single occurrence of a failure, reported by an SDK, carrying its stack trace, 
 _Avoid_: Error report, occurrence, hit
 
 **Raw Event**:
-An Event as an SDK sends it, before o11y stores it and assigns it to an Issue.
+An Event as an SDK sends it, before Trace stores it and assigns it to an Issue.
 _Avoid_: Wire event, incoming event
 
 **Breadcrumb**:
@@ -19,7 +19,7 @@ A timestamped record of something that happened in the host application before a
 _Avoid_: Trail, log line
 
 **SDK**:
-A client library embedded in a host application that captures Events and sends them to an o11y server.
+A client library embedded in a host application that captures Events and sends them to a Trace server.
 _Avoid_: Client, agent, tracker
 
 **Release**:
@@ -29,7 +29,7 @@ _Avoid_: Build, deploy, version (alone)
 **Environment**:
 The deployment stage of the host application where an Event occurred, such as production or staging.
 _Avoid_: Stage, env, tier
-_Not this concept_: an env variable (an operating-system environment variable, such as `O11Y_HTTP`); "env" is fine in code and docs with that technical meaning.
+_Not this concept_: an env variable (an operating-system environment variable, such as `TRACE_HTTP`); "env" is fine in code and docs with that technical meaning.
 
 **User**:
 A person using the host application, identified by an opaque id that the application assigns.
@@ -40,7 +40,7 @@ The replacement of sensitive values in an Event with a fixed marker before it is
 _Avoid_: Scrubbing, sanitization, filtering
 
 **Retention period**:
-How long an o11y instance keeps an Event; an Issue left without Events is removed with them.
+How long a Trace instance keeps an Event; an Issue left without Events is removed with them.
 _Avoid_: TTL, expiry, cleanup
 _Not this concept_: an expired Event (one older than the Retention period); "expired" is fine in code, logs and docs with that meaning.
 
@@ -55,7 +55,7 @@ The value computed from an Event that decides which Issue it belongs to.
 _Avoid_: Fingerprint, hash, signature
 
 **Custom Group Key**:
-A Group Key supplied by the SDK for an Event, replacing the one o11y would compute.
+A Group Key supplied by the SDK for an Event, replacing the one Trace would compute.
 _Avoid_: Custom fingerprint, override hash
 
 **In-app frame**:
@@ -69,19 +69,19 @@ _Avoid_: Reopen, recurrence, relapse
 ### Tenancy
 
 **Project**:
-An application or service monitored by an o11y instance; every Event and Issue belongs to exactly one Project.
+An application or service monitored by a Trace instance; every Event and Issue belongs to exactly one Project.
 _Avoid_: App, organization, tenant
 
 **Ingest Key**:
-The credential a Project's SDKs present to send Events to an o11y server.
+The credential a Project's SDKs present to send Events to a Trace server.
 _Avoid_: API key, token
 
 **Admin**:
-A person with credentials to sign in to an o11y instance's UI; every Admin has the same permissions over every Project.
+A person with credentials to sign in to a Trace instance's UI; every Admin has the same permissions over every Project.
 _Avoid_: User (reserved for the host application's end users), account, operator
 
 **Operator**:
-The person who deploys and runs an o11y instance and uses its command-line tools; a role, not an account.
+The person who deploys and runs a Trace instance and uses its command-line tools; a role, not an account.
 _Avoid_: Admin, sysadmin, owner
 
 ### Live updates

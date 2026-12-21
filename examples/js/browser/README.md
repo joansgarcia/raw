@@ -1,6 +1,6 @@
 # Browser example
 
-A page served by Vite that reports its failures to a local o11y server with `@geto11y/browser`. Each button fails in a different way, to see how o11y captures and groups it.
+A page served by Vite that reports its failures to a local Trace server with `@trc/browser`. Each button fails in a different way, to see how Trace captures and groups it.
 
 It uses the SDK of this repository, not the one published to npm.
 
@@ -12,7 +12,7 @@ From the root of the repository:
 pnpm install
 pnpm --filter "./sdks/js/*" build   # the example imports the built SDK
 
-make dev                            # the o11y server and its UI
+make dev                            # the Trace server and its UI
 ```
 
 Open the UI that `make dev` printed. The first time, the server logs an installation URL to create the first Admin.
@@ -21,9 +21,9 @@ In the UI, create a Project and copy the Ingest Key it shows. In another termina
 
 ```sh
 cp examples/js/browser/.env.example examples/js/browser/.env
-# paste the Ingest Key into VITE_O11Y_INGEST_KEY
+# paste the Ingest Key into VITE_TRACE_INGEST_KEY
 
-pnpm --filter @geto11y/example-browser start
+pnpm --filter @trc/example-browser start
 ```
 
 Open http://localhost:5174, click a button and watch its Issue appear in the UI.
@@ -44,4 +44,4 @@ Resolve an Issue in the UI and click its button again to see a Regression.
 
 ## Line numbers
 
-o11y does not apply source maps yet. The frames point at the JavaScript Vite serves, not at `src/main.ts`, so their line numbers differ from the source. A production build (`vite build`) would make them minified.
+Trace does not apply source maps yet. The frames point at the JavaScript Vite serves, not at `src/main.ts`, so their line numbers differ from the source. A production build (`vite build`) would make them minified.

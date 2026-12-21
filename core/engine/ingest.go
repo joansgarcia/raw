@@ -16,14 +16,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/joansgarcia/o11y/core/tools/limiter"
+	"github.com/joansgarcia/trace/core/tools/limiter"
 )
 
 const (
 	DefaultRateLimit      = 200
 	DefaultMaxPending     = 100_000
 	Path                  = "/api/ingest/events"
-	keyHeader             = "X-O11y-Ingest-Key"
+	keyHeader             = "X-Trace-Ingest-Key"
 	keyParam              = "ingest_key"
 	maxSent               = 256 << 10
 	maxBody               = 1 << 20

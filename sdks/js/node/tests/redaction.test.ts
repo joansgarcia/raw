@@ -1,7 +1,7 @@
 import type { CaptureContext } from '../src/index.ts'
 import type { IngestServer } from './support/ingest-server.ts'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { O11yClient } from '../src/index.ts'
+import { TraceClient } from '../src/index.ts'
 import { startIngestServer } from './support/ingest-server.ts'
 
 interface CaseException {
@@ -170,7 +170,7 @@ afterEach(async () => {
 
 describe('redaction', () => {
   it.each(CASES)('redacts $name', async (c) => {
-    const client = new O11yClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       redactKeys: c.terms ?? [],
@@ -227,7 +227,10 @@ describe('redaction', () => {
       sent: '/session?next=%2fcart%3fid%3d7&q=a+b&bad=%zz%3F#top',
     },
   ])('redacts $name in the url of the request', async ({ url, sent }) => {
-    const client = new O11yClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     client.setRequest({ url })
     client.captureException(new Error('x'))
@@ -238,7 +241,7 @@ describe('redaction', () => {
   })
 
   it('keeps the default terms when redactKeys adds its own', async () => {
-    const client = new O11yClient({
+    const client = new TraceClient({
       endpoint: server.endpoint,
       ingestKey: 'k',
       redactKeys: ['order-ref'],
@@ -257,7 +260,10 @@ describe('redaction', () => {
   })
 
   it('keeps a message that Redaction lengthens within the protocol limit', async () => {
-    const client = new O11yClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     client.captureException(new Error('Bearer a '.repeat(900)))
     await client.flush()

@@ -30,7 +30,7 @@ const (
 )
 
 var backupPrefixes = map[BackupKind]string{
-	BackupKindBackup:     "o11y-",
+	BackupKindBackup:     "trc-",
 	BackupKindPreRestore: "pre-restore-",
 	BackupKindPreMigrate: "pre-migrate-",
 }
@@ -200,7 +200,7 @@ func CreateBackupDir(dir string) (string, error) {
 
 func CheckVersion(name string, version, supported int) error {
 	if version > supported {
-		return fmt.Errorf("%s schema version %d is newer than this binary supports (%d): run a newer o11y", name, version, supported)
+		return fmt.Errorf("%s schema version %d is newer than this binary supports (%d): run a newer trc", name, version, supported)
 	}
 	return nil
 }
@@ -226,7 +226,7 @@ func refuseNewer(ctx context.Context, path, name string, supported int) (err err
 func copyBackup(source, dest string) (err error) {
 	// A copy of the file alone would silently drop what its WAL holds.
 	if hasWAL(source) {
-		return fmt.Errorf("%s has a WAL beside it, so it is not a backup: take one with 'o11y backup'", source)
+		return fmt.Errorf("%s has a WAL beside it, so it is not a backup: take one with 'trc backup'", source)
 	}
 
 	return copyFile(source, dest)

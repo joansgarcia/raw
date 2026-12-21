@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/joansgarcia/o11y/core/cmd"
-	"github.com/joansgarcia/o11y/core/engine"
-	"github.com/joansgarcia/o11y/core/migrations"
+	"github.com/joansgarcia/trace/core/cmd"
+	"github.com/joansgarcia/trace/core/engine"
+	"github.com/joansgarcia/trace/core/migrations"
 )
 
 const serveTimeout = 15 * time.Second

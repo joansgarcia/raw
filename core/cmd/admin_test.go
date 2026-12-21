@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/joansgarcia/o11y/core/apis"
+	"github.com/joansgarcia/trace/core/apis"
 )
 
 const password = "correct horse battery"

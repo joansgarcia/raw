@@ -1,7 +1,7 @@
-import { o11y } from '@geto11y/browser'
+import { trace } from '@trc/browser'
 
-const ENDPOINT = import.meta.env.VITE_O11Y_ENDPOINT ?? 'http://127.0.0.1:8090'
-const INGEST_KEY = import.meta.env.VITE_O11Y_INGEST_KEY
+const ENDPOINT = import.meta.env.VITE_TRACE_ENDPOINT ?? 'http://127.0.0.1:8090'
+const INGEST_KEY = import.meta.env.VITE_TRACE_INGEST_KEY
 
 interface Failure {
   id: string
@@ -60,7 +60,7 @@ const failures: Failure[] = [
       'A handled warning with a Custom Group Key: every provider lands in the same Issue',
     run: () => {
       const provider = Math.random() < 0.5 ? 'acme' : 'zeta'
-      const eventId = o11y.captureException(
+      const eventId = trace.captureException(
         new Error(`payment provider ${provider} timed out`),
         {
           groupKey: ['payment-timeout'],
@@ -75,10 +75,10 @@ const failures: Failure[] = [
 
 if (!INGEST_KEY) {
   log(
-    'VITE_O11Y_INGEST_KEY is not set: copy .env.example to .env, paste the Ingest Key of a Project and restart Vite.',
+    'VITE_TRACE_INGEST_KEY is not set: copy .env.example to .env, paste the Ingest Key of a Project and restart Vite.',
   )
 } else {
-  o11y.init({
+  trace.init({
     endpoint: ENDPOINT,
     ingestKey: INGEST_KEY,
     environment: 'development',
@@ -99,8 +99,8 @@ function render(): void {
     button.id = failure.id
     button.textContent = failure.label
     button.addEventListener('click', () => {
-      o11y.setUser(user.value ? { id: user.value } : null)
-      o11y.setTag('button', failure.id)
+      trace.setUser(user.value ? { id: user.value } : null)
+      trace.setTag('button', failure.id)
       log(`${failure.label}…`)
       return failure.run()
     })

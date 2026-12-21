@@ -1,9 +1,9 @@
-import type { ClientOptions, Scope } from '@geto11y/core'
+import type { ClientOptions, Scope } from '@trc/core'
 import type { AutoBreadcrumbs } from './breadcrumbs.ts'
 import type { OnFatalError } from './handlers.ts'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import process from 'node:process'
-import { BaseClient } from '@geto11y/core'
+import { BaseClient } from '@trc/core'
 import pkg from '../package.json' with { type: 'json' }
 import { installBreadcrumbs } from './breadcrumbs.ts'
 import { installFatalHandlers } from './handlers.ts'
@@ -16,7 +16,7 @@ export interface NodeClientOptions extends ClientOptions {
   breadcrumbs?: AutoBreadcrumbs
 }
 
-export class O11yClient extends BaseClient {
+export class TraceClient extends BaseClient {
   private readonly scopes = new AsyncLocalStorage<Scope>()
   private readonly uninstallers: (() => void)[] = []
 
@@ -25,7 +25,7 @@ export class O11yClient extends BaseClient {
       options,
       {
         platform: 'node',
-        sdk: { name: 'o11y.javascript.node', version: pkg.version },
+        sdk: { name: 'trace.javascript.node', version: pkg.version },
         contexts: {
           runtime: { name: 'node', version: process.versions.node },
           os: { name: process.platform },

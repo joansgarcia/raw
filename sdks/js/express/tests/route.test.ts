@@ -2,10 +2,10 @@ import type { Express, Response } from 'express'
 import type { AddressInfo } from 'node:net'
 import type { IngestServer } from '../../node/tests/support/ingest-server.ts'
 import { createServer } from 'node:http'
-import { o11y } from '@geto11y/node'
+import { trace } from '@trc/node'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { startIngestServer } from '../../node/tests/support/ingest-server.ts'
-import { asyncHandler, o11yErrorHandler, setup } from '../src/index.ts'
+import { asyncHandler, traceErrorHandler, setup } from '../src/index.ts'
 
 const versions: Record<string, () => Promise<() => Express>> = {
   'express 4': () =>
@@ -22,11 +22,11 @@ let ingest: IngestServer
 
 beforeEach(async () => {
   ingest = await startIngestServer()
-  o11y.init({ endpoint: ingest.endpoint, ingestKey: 'k' })
+  trace.init({ endpoint: ingest.endpoint, ingestKey: 'k' })
 })
 
 afterEach(async () => {
-  o11y.init({ endpoint: ingest.endpoint, ingestKey: 'k', enabled: false })
+  trace.init({ endpoint: ingest.endpoint, ingestKey: 'k', enabled: false })
   await ingest.close()
 })
 
@@ -52,12 +52,12 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
     app.get('/orders/:id', () => {
       throw new Error('boom')
     })
-    app.use(o11yErrorHandler())
+    app.use(traceErrorHandler())
 
     const response = await withServer(app, (base) =>
       fetch(`${base}/orders/42?token=secret`),
     )
-    await o11y.flush()
+    await trace.flush()
     const request = await ingest.next()
 
     expect(response.status).toBe(500)
@@ -81,10 +81,10 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
         throw new Error('async boom')
       }),
     )
-    app.use(o11yErrorHandler())
+    app.use(traceErrorHandler())
 
     const response = await withServer(app, (base) => fetch(`${base}/orders/42`))
-    await o11y.flush()
+    await trace.flush()
     const request = await ingest.next()
 
     expect(response.status).toBe(500)
@@ -107,7 +107,7 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
         res.send('ok')
       }),
     )
-    app.use(o11yErrorHandler())
+    app.use(traceErrorHandler())
 
     const response = await withServer(app, (base) => fetch(`${base}/ok`))
 
@@ -121,7 +121,7 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
     app.get('/fail', () => {
       throw new Error('boom')
     })
-    app.use(o11yErrorHandler())
+    app.use(traceErrorHandler())
     app.use((_err: unknown, _req: unknown, res: Response, _next: unknown) => {
       res.status(503).send('next handler')
     })
@@ -138,10 +138,10 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
     app.use(() => {
       throw new Error('middleware')
     })
-    app.use(o11yErrorHandler())
+    app.use(traceErrorHandler())
 
     await withServer(app, (base) => fetch(`${base}/orders/42`))
-    await o11y.flush()
+    await trace.flush()
     const request = await ingest.next()
 
     expect(request.events[0]).toMatchObject({
@@ -158,17 +158,17 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
     let waiting = 0
     setup(app)
     app.get('/orders/:id', async (req, _res, next) => {
-      o11y.setTag('order', String(req.params.id))
+      trace.setTag('order', String(req.params.id))
       if (++waiting === 2) arrived[0]!()
       await bothArrived
       next(new Error(`order ${req.params.id}`))
     })
-    app.use(o11yErrorHandler())
+    app.use(traceErrorHandler())
 
     await withServer(app, (base) =>
       Promise.all([fetch(`${base}/orders/1`), fetch(`${base}/orders/2`)]),
     )
-    await o11y.flush()
+    await trace.flush()
     const request = await ingest.next()
     const events = Object.fromEntries(
       request.events.map((event) => [event.exceptions[0].message, event]),
@@ -195,13 +195,13 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
       app.get('/missing', () => {
         throw Object.assign(new Error('nope'), props)
       })
-      app.use(o11yErrorHandler())
+      app.use(traceErrorHandler())
       app.use((_err: unknown, _req: unknown, res: Response, _next: unknown) => {
         res.status(418).send('next handler')
       })
 
       const response = await withServer(app, (base) => fetch(`${base}/missing`))
-      await o11y.flush()
+      await trace.flush()
 
       expect(response.status).toBe(418)
       expect(ingest.received).toHaveLength(0)
@@ -214,10 +214,10 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
     app.get('/down', () => {
       throw Object.assign(new Error('down'), { status: 503 })
     })
-    app.use(o11yErrorHandler())
+    app.use(traceErrorHandler())
 
     await withServer(app, (base) => fetch(`${base}/down`))
-    await o11y.flush()
+    await trace.flush()
     const request = await ingest.next()
 
     expect(request.events).toHaveLength(1)
@@ -233,7 +233,7 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
       throw Object.assign(new Error('missing'), { status: 404 })
     })
     app.use(
-      o11yErrorHandler({
+      traceErrorHandler({
         shouldCapture: [400, 409],
       }),
     )
@@ -242,7 +242,7 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
       await fetch(`${base}/missing`)
       await fetch(`${base}/conflict`)
     })
-    await o11y.flush()
+    await trace.flush()
     const request = await ingest.next()
 
     expect(request.events).toHaveLength(1)
@@ -256,13 +256,13 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
       throw Object.assign(new Error('missing'), { status: 404 })
     })
     app.use(
-      o11yErrorHandler({
+      traceErrorHandler({
         shouldCapture: true,
       }),
     )
 
     await withServer(app, (base) => fetch(`${base}/missing`))
-    await o11y.flush()
+    await trace.flush()
     const request = await ingest.next()
     expect(request.events).toHaveLength(1)
 
@@ -272,14 +272,14 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
       throw new Error('boom')
     })
     quiet.use(
-      o11yErrorHandler({
+      traceErrorHandler({
         shouldCapture: false,
       }),
     )
     const before = ingest.received.length
 
     await withServer(quiet, (base) => fetch(`${base}/boom`))
-    await o11y.flush()
+    await trace.flush()
 
     expect(ingest.received).toHaveLength(before)
   })
@@ -288,30 +288,30 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
     const app = (await load())()
     setup(app)
     app.get('/ok', (_req, res) => {
-      o11y.setTag('leaky', 'yes')
+      trace.setTag('leaky', 'yes')
       res.send('ok')
     })
     app.get('/fail', () => {
       throw new Error('boom')
     })
-    app.use(o11yErrorHandler())
+    app.use(traceErrorHandler())
 
     await withServer(app, async (base) => {
       await fetch(`${base}/ok`)
       await fetch(`${base}/fail`)
     })
-    await o11y.flush()
+    await trace.flush()
     const request = await ingest.next()
 
     expect(request.events[0]!.tags).not.toHaveProperty('leaky')
   })
 
   it('rejects an invalid shouldCapture when the handler is created', async () => {
-    expect(() => o11yErrorHandler({ shouldCapture: 'all' as never })).toThrow(
+    expect(() => traceErrorHandler({ shouldCapture: 'all' as never })).toThrow(
       TypeError,
     )
     expect(() =>
-      o11yErrorHandler({
+      traceErrorHandler({
         shouldCapture: [404, '409'] as never,
       }),
     ).toThrow(TypeError)
@@ -326,12 +326,12 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
         await Promise.resolve()
         throw new Error('async boom')
       })
-      app.use(o11yErrorHandler())
+      app.use(traceErrorHandler())
 
       const response = await withServer(app, (base) =>
         fetch(`${base}/orders/42`),
       )
-      await o11y.flush()
+      await trace.flush()
       const request = await ingest.next()
 
       expect(response.status).toBe(500)
@@ -354,14 +354,14 @@ describe.each(Object.entries(versions))('%s', (name, load) => {
         rejection.catch(() => {})
         return rejection
       })
-      app.use(o11yErrorHandler())
+      app.use(traceErrorHandler())
 
       await withServer(app, (base) =>
         fetch(`${base}/orders/42`, {
           signal: AbortSignal.timeout(300),
         }),
       ).catch(() => {})
-      await o11y.flush()
+      await trace.flush()
 
       expect(ingest.received).toHaveLength(0)
     },

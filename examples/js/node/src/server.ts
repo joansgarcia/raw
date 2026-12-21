@@ -1,12 +1,12 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { createServer } from 'node:http'
 import process from 'node:process'
-import { o11y } from '@geto11y/node'
+import { trace } from '@trc/node'
 
 const PORT = Number(process.env.PORT ?? 3000)
 const ORIGIN = `http://127.0.0.1:${PORT}`
-const ENDPOINT = process.env.O11Y_ENDPOINT ?? 'http://127.0.0.1:8090'
-const INGEST_KEY = process.env.O11Y_INGEST_KEY
+const ENDPOINT = process.env.TRACE_ENDPOINT ?? 'http://127.0.0.1:8090'
+const INGEST_KEY = process.env.TRACE_INGEST_KEY
 
 interface Route {
   description: string
@@ -17,9 +17,9 @@ const routes: Record<string, Route> = {
   '/checkout': {
     description: 'throws with a User, a tag and a Breadcrumb; try ?user=42',
     run: (url) => {
-      o11y.setUser({ id: url.searchParams.get('user') ?? 'anonymous' })
-      o11y.setTag('feature', 'checkout')
-      o11y.addBreadcrumb({
+      trace.setUser({ id: url.searchParams.get('user') ?? 'anonymous' })
+      trace.setTag('feature', 'checkout')
+      trace.addBreadcrumb({
         message: 'cart loaded',
         data: { items: 3 },
       })
@@ -42,7 +42,7 @@ const routes: Record<string, Route> = {
       'groups every provider in one Issue with a Custom Group Key; try ?provider=acme',
     run: (url) => {
       const provider = url.searchParams.get('provider') ?? 'acme'
-      o11y.captureException(
+      trace.captureException(
         new Error(`payment provider ${provider} timed out`),
         {
           groupKey: ['payment-timeout'],
@@ -75,12 +75,12 @@ const routes: Record<string, Route> = {
 
 if (!INGEST_KEY) {
   console.error(
-    'O11Y_INGEST_KEY is not set: copy .env.example to .env and paste the Ingest Key of a Project.',
+    'TRACE_INGEST_KEY is not set: copy .env.example to .env and paste the Ingest Key of a Project.',
   )
   process.exit(1)
 }
 
-o11y.init({
+trace.init({
   endpoint: ENDPOINT,
   ingestKey: INGEST_KEY,
   environment: 'development',
@@ -88,7 +88,9 @@ o11y.init({
   debug: true,
 })
 
-const server = createServer((req, res) => o11y.withScope(() => serve(req, res)))
+const server = createServer((req, res) =>
+  trace.withScope(() => serve(req, res)),
+)
 
 server.listen(PORT, () => {
   process.stdout.write(
@@ -107,19 +109,19 @@ async function serve(req: IncomingMessage, res: ServerResponse): Promise<void> {
     return
   }
 
-  o11y.setRequest(req)
-  o11y.setTag('route', url.pathname)
+  trace.setRequest(req)
+  trace.setTag('route', url.pathname)
   try {
     respond(res, 200, await route.run(url))
   } catch (err) {
-    const eventId = o11y.captureException(err)
+    const eventId = trace.captureException(err)
     respond(res, 500, `reported as Event ${eventId}`)
   }
 }
 
 async function shutDown(): Promise<void> {
   server.close()
-  await o11y.close()
+  await trace.close()
   process.exit(0)
 }
 

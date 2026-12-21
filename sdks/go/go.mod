@@ -1,3 +1,3 @@
-module github.com/joansgarcia/o11y/sdks/go
+module github.com/joansgarcia/trace/sdks/go
 
 go 1.26.0

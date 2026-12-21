@@ -16,10 +16,10 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/joansgarcia/o11y/core/apis"
-	"github.com/joansgarcia/o11y/core/assets"
-	"github.com/joansgarcia/o11y/core/engine"
-	"github.com/joansgarcia/o11y/core/migrations"
+	"github.com/joansgarcia/trace/core/apis"
+	"github.com/joansgarcia/trace/core/assets"
+	"github.com/joansgarcia/trace/core/engine"
+	"github.com/joansgarcia/trace/core/migrations"
 )
 
 func TestHealth(t *testing.T) {

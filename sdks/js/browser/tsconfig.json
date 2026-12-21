@@ -2,7 +2,7 @@
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "paths": { "@geto11y/core": ["../core/src/index.ts"] },
+    "paths": { "@trc/core": ["../core/src/index.ts"] },
     "resolveJsonModule": true,
     "types": ["node"],
     "allowImportingTsExtensions": true

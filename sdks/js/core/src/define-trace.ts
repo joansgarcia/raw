@@ -8,7 +8,7 @@ export interface Enabled {
   enabled?: boolean
 }
 
-export interface O11y<Options, Client> {
+export interface Trace<Options, Client> {
   init: (options: Options & Enabled) => void
   client: () => Client | undefined
   captureException: (
@@ -26,10 +26,10 @@ export interface O11y<Options, Client> {
   close: (timeoutMs?: number) => Promise<boolean>
 }
 
-export function defineO11y<
+export function defineTrace<
   Options extends ClientOptions,
   Client extends BaseClient,
->(create: (options: Options) => Client): O11y<Options, Client> {
+>(create: (options: Options) => Client): Trace<Options, Client> {
   let client: Client | undefined
 
   return {

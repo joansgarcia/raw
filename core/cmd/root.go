@@ -13,20 +13,20 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	"github.com/joansgarcia/o11y/core/assets"
-	"github.com/joansgarcia/o11y/core/engine"
+	"github.com/joansgarcia/trace/core/assets"
+	"github.com/joansgarcia/trace/core/engine"
 )
 
-const binary = "o11y"
+const binary = "trc"
 
-const defaultDir = "./o11y_data"
+const defaultDir = "./trc_data"
 
 const (
 	exitError  = 1
 	exitLocked = 3
 )
 
-var EnvPrefix = strings.ToUpper(binary) + "_"
+var EnvPrefix = "TRACE_"
 
 func NewRoot(version string) *cobra.Command {
 	// Run the env hook below even when a subcommand adds its own

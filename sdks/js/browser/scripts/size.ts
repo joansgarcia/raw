@@ -29,7 +29,7 @@ const bytes = chunks.reduce(
   (total, chunk) => total + gzipSync(chunk, { level: 9 }).length,
   0,
 )
-console.log(`@geto11y/browser: ${bytes} B gzip, budget ${BUDGET_BYTES} B`)
+console.log(`@trc/browser: ${bytes} B gzip, budget ${BUDGET_BYTES} B`)
 if (bytes > BUDGET_BYTES) {
   console.error(`over budget by ${bytes - BUDGET_BYTES} B`)
   process.exit(1)

@@ -6,18 +6,18 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report a bug. Search the [existing issues](https://github.com/joansgarcia/o11y/issues) first to avoid duplicates.
-        To report a vulnerability, follow [SECURITY.md](https://github.com/joansgarcia/o11y/blob/main/.github/SECURITY.md) instead.
+        Thanks for taking the time to report a bug. Search the [existing issues](https://github.com/joansgarcia/trace/issues) first to avoid duplicates.
+        To report a vulnerability, follow [SECURITY.md](https://github.com/joansgarcia/trace/blob/main/.github/SECURITY.md) instead.
   - type: dropdown
     id: component
     attributes:
       label: Component
-      description: Which part of o11y is affected?
+      description: Which part of Trace is affected?
       options:
         - Server
         - UI
-        - SDK (@geto11y/node)
-        - SDK (@geto11y/browser)
+        - SDK (@trc/node)
+        - SDK (@trc/browser)
         - Deployment (Docker)
         - Other
     validations:
@@ -58,7 +58,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: The o11y release or SDK package version.
+      description: The Trace release or SDK package version.
       placeholder: v0.3.0
     validations:
       required: true
@@ -66,7 +66,7 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: OS, browser, Node.js version, or how o11y is deployed.
+      description: OS, browser, Node.js version, or how Trace is deployed.
       placeholder: |
         - OS: Ubuntu 24.04
         - Deployment: Docker Compose

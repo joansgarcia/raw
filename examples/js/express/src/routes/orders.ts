@@ -1,10 +1,10 @@
-import { o11y } from '@geto11y/node'
+import { trace } from '@trc/node'
 import { Router } from 'express'
 
 export const ordersRouter: Router = Router()
 
 ordersRouter.get('/orders/:id', (req) => {
-  o11y.setUser({
+  trace.setUser({
     id: String(req.query.user ?? 'anonymous'),
   })
   throw new Error(`order ${req.params.id} is corrupted`)

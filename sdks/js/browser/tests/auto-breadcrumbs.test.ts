@@ -4,7 +4,7 @@ import type { IngestServer } from '../../node/tests/support/ingest-server.ts'
 import { createServer } from 'node:http'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { startIngestServer } from '../../node/tests/support/ingest-server.ts'
-import { o11y } from '../src/index.ts'
+import { trace } from '../src/index.ts'
 
 let server: IngestServer
 let api: Server
@@ -26,7 +26,7 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
-  await o11y.close()
+  await trace.close()
   vi.restoreAllMocks()
   document.body.innerHTML = ''
   api.closeAllConnections()
@@ -38,7 +38,7 @@ describe('console Breadcrumbs', () => {
   it('record what the application warned and logged as errors, which is still printed', async () => {
     const printed = vi.spyOn(console, 'warn').mockImplementation(() => {})
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
     console.warn('cache miss for', 'cart', { attempt: 2 })
     // eslint-disable-next-line no-console -- the level the SDK must leave out
@@ -67,7 +67,7 @@ describe('console Breadcrumbs', () => {
 
   it('record an argument that cannot be serialized without breaking the call', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
     const cycle: Record<string, unknown> = {}
     cycle.self = cycle
 
@@ -81,15 +81,15 @@ describe('console Breadcrumbs', () => {
 
   it('leave out what the SDK itself logs with debug', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    o11y.init({
+    trace.init({
       endpoint: server.endpoint,
       ingestKey: 'k',
       debug: true,
       maxQueueSize: 1,
     })
-    o11y.captureException(new Error('kept'))
-    o11y.captureException(new Error('dropped, which debug reports'))
-    await o11y.flush()
+    trace.captureException(new Error('kept'))
+    trace.captureException(new Error('dropped, which debug reports'))
+    await trace.flush()
     await server.next()
 
     const breadcrumbs = await capturedBreadcrumbs()
@@ -100,7 +100,7 @@ describe('console Breadcrumbs', () => {
 
 describe('http Breadcrumbs', () => {
   it('record the method, URL, status and duration of a fetch request, without its body', async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
     const response = await fetch(`${apiUrl}/orders?page=2`, {
       method: 'post',
@@ -124,7 +124,7 @@ describe('http Breadcrumbs', () => {
   })
 
   it('record a fetch of a Request object', async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
     await fetch(new Request(`${apiUrl}/missing`, { method: 'DELETE' }))
     const breadcrumbs = await capturedBreadcrumbs()
@@ -140,7 +140,7 @@ describe('http Breadcrumbs', () => {
   })
 
   it('record a fetch that got no response without a status, and the application still sees it fail', async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
     const failure = await fetch(`${apiUrl}/down`).catch((err: unknown) => err)
     const breadcrumbs = await capturedBreadcrumbs()
@@ -156,7 +156,7 @@ describe('http Breadcrumbs', () => {
   })
 
   it('record the method, URL, status and duration of an XMLHttpRequest', async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
     const status = await xhr('post', `${apiUrl}/missing?page=2`, 'card=4111')
     const breadcrumbs = await capturedBreadcrumbs()
@@ -177,7 +177,7 @@ describe('http Breadcrumbs', () => {
   })
 
   it('record a relative URL in full, so the secrets in its query are redacted', async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
     await xhr('GET', '/login?token=abc&page=2')
     const breadcrumbs = await capturedBreadcrumbs()
@@ -192,9 +192,9 @@ describe('http Breadcrumbs', () => {
   })
 
   it('never record the requests the SDK sends', async () => {
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
-    o11y.captureException(new Error('first'))
-    await o11y.flush()
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.captureException(new Error('first'))
+    await trace.flush()
     await server.next()
 
     const breadcrumbs = await capturedBreadcrumbs()
@@ -206,7 +206,7 @@ describe('http Breadcrumbs', () => {
 describe('navigation Breadcrumbs', () => {
   it('record where pushState, replaceState and the back button took the page', async () => {
     history.replaceState(null, '', '/')
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
     history.pushState(null, '', '/cart?step=1')
     history.replaceState({ scrolled: true }, '', '/cart?step=1')
@@ -251,7 +251,7 @@ describe('ui Breadcrumbs', () => {
           <p><button class="btn primary">Pay 4111 1111 1111 1111</button></p>
         </form>
       </main>`
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
     document.querySelector('button')!.click()
     const breadcrumbs = await capturedBreadcrumbs()
@@ -270,7 +270,7 @@ describe('ui Breadcrumbs', () => {
     document.body.innerHTML = '<a id="buy">Buy</a>'
     const link = document.querySelector('a')!
     link.addEventListener('click', (event) => event.stopPropagation())
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
     link.click()
     const breadcrumbs = await capturedBreadcrumbs()
@@ -302,7 +302,7 @@ describe('automatic Breadcrumbs', () => {
   ])('of type $off can be turned off on their own', async ({ off, left }) => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     history.replaceState(null, '', '/')
-    o11y.init({
+    trace.init({
       endpoint: server.endpoint,
       ingestKey: 'k',
       breadcrumbs: { [off]: false },
@@ -325,9 +325,9 @@ describe('automatic Breadcrumbs', () => {
       open: XMLHttpRequest.prototype.open,
       send: XMLHttpRequest.prototype.send,
     }
-    o11y.init({ endpoint: server.endpoint, ingestKey: 'k' })
+    trace.init({ endpoint: server.endpoint, ingestKey: 'k' })
 
-    await o11y.close()
+    await trace.close()
 
     expect({
       warn: console.warn,
@@ -340,8 +340,8 @@ describe('automatic Breadcrumbs', () => {
 })
 
 async function capturedBreadcrumbs(): Promise<Record<string, any>[]> {
-  o11y.captureException(new Error('x'))
-  await o11y.flush()
+  trace.captureException(new Error('x'))
+  await trace.flush()
   const request = await server.next()
   expect(request.schemaErrors).toEqual([])
   return request.events[0]!.breadcrumbs ?? []

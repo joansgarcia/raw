@@ -3,7 +3,7 @@
   import { EmptyState } from './ui/index.ts'
 
   interface Props {
-    version: string
+    version: number
     components: string[]
   }
 
