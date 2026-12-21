@@ -14,7 +14,7 @@ Trace captures, groups and diagnoses application errors in real time. SDKs send 
 
 ## Positioning
 
-Self-hosted in a single binary with embedded SQLite: no database server, no configuration file, platform-agnostic. The team keeps its error data on its own infrastructure.
+Self-hosted in a single binary that runs with zero configuration: it embeds SQLite by default, so it needs no database server and no configuration file, and it is platform-agnostic. Everything stays customizable: settings can be changed from the UI, flags and environment variables, and the storage is meant to be replaceable (support for PostgreSQL is planned, for teams that run an external database). The team keeps its error data on its own infrastructure.
 
 ## Operating Context
 

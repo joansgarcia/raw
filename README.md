@@ -11,7 +11,7 @@ It is an open-source, platform-agnostic engine for real-time error capture, grou
 
 ## Deployment
 
-Trace is self-hosted with Docker Compose, from the image `ghcr.io/joansgarcia/trace`. It needs no database server and no configuration file.
+Trace is self-hosted. By default it needs no database server and no configuration file; it embeds SQLite, and its settings can be customized.
 
 The [deployment guide](docs/deploy.md) covers Docker Compose, backups, upgrades and the reference capacity.
 
