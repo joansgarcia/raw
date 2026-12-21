@@ -4,7 +4,7 @@ The benchmark verifies the capacity target of Trace, which keeps its data in SQL
 
 ## How it runs
 
-`make bench` builds `bin/trc` as `make build` does, creates a Project in a temporary data directory, starts `trc serve` on a free port over it, and runs the load generator in [`bench/`](../bench) against it.
+`make bench` builds `bin/trc` as `make build` does, creates a Project in a temporary data directory, starts `trc serve` on a free port over it, and runs the load generator in [`bench/`](../core/bench) against it.
 
 - The load goes to the real ingest endpoint, `POST /api/ingest/events`, with the Project's Ingest Key: one Event of the ingest protocol per request, about 2 KiB, with a new `event_id` each, frames, Breadcrumbs, and values that Redaction replaces. Each Event goes through the whole path: validation, Redaction, rate limit, backpressure, the group commit to `ingest.db`, and the workers that group it into its Issue in `data.db`. The latency is that of the `202`, which arrives after the group commit.
 - The server runs with `--ingest-rate-limit` at twice the load, so the limiter runs on every Event without refusing any.
