@@ -227,7 +227,10 @@ describe('redaction', () => {
       sent: '/session?next=%2fcart%3fid%3d7&q=a+b&bad=%zz%3F#top',
     },
   ])('redacts $name in the url of the request', async ({ url, sent }) => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     client.setRequest({ url })
     client.captureException(new Error('x'))
@@ -257,7 +260,10 @@ describe('redaction', () => {
   })
 
   it('keeps a message that Redaction lengthens within the protocol limit', async () => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     client.captureException(new Error('Bearer a '.repeat(900)))
     await client.flush()

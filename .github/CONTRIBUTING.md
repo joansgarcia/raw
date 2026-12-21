@@ -12,15 +12,15 @@ a public issue.
 Trace is a self-hosted engine for real-time error capture, grouping, and
 diagnosis. The repository holds:
 
-| Path        | What it is                                                                                                          |
-| ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| Path        | What it is                                                                                                           |
+| ----------- | -------------------------------------------------------------------------------------------------------------------- |
 | `core/`     | The Go server: `cmd/` (the `trc` binary), `apis/`, `engine/` (ingestion, grouping, storage), `migrations/`, `bench/` |
-| `web/`      | The web UI (Svelte 5, Tailwind CSS v4, Bits UI)                                                                     |
-| `sdks/js/`  | The JavaScript SDKs (`core`, `node`, `browser`)                                                                     |
-| `sdks/go/`  | The Go SDK                                                                                                          |
-| `examples/` | Example apps that use the SDKs                                                                                      |
-| `bin/`      | Smoke tests of the binary and Compose                                                                               |
-| `docs/`     | Deployment guide, ADRs, and standards                                                                               |
+| `web/`      | The web UI (Svelte 5, Tailwind CSS v4, Bits UI)                                                                      |
+| `sdks/js/`  | The JavaScript SDKs (`core`, `node`, `browser`)                                                                      |
+| `sdks/go/`  | The Go SDK                                                                                                           |
+| `examples/` | Example apps that use the SDKs                                                                                       |
+| `bin/`      | Smoke tests of the binary and Compose                                                                                |
+| `docs/`     | Deployment guide, ADRs, and standards                                                                                |
 
 The domain terms are defined in [GLOSSARY.md](../GLOSSARY.md).
 

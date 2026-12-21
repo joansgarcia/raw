@@ -16,7 +16,10 @@ afterEach(async () => {
 
 describe('serialization', () => {
   it('sends a cycle and a BigInt as text instead of losing the value', async () => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
     const cart: Record<string, unknown> = {
       total: 9007199254740993n,
       items: [],
@@ -44,7 +47,10 @@ describe('serialization', () => {
   })
 
   it('describes a thrown object that holds a BigInt', async () => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     client.captureException({ code: 7n })
     await client.flush()
@@ -195,7 +201,10 @@ describe('beforeSend', () => {
 
 describe('groupKey', () => {
   it('sends the Custom Group Key given to captureException', async () => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     client.captureException(new Error('x'), {
       groupKey: ['checkout', 'payment-declined'],
@@ -276,7 +285,10 @@ describe('groupKey', () => {
   })
 
   it('counts the 200 characters of an entry as code points', async () => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     client.captureException(new Error('x'), {
       groupKey: ['😀'.repeat(200)],
@@ -291,7 +303,10 @@ describe('groupKey', () => {
 
 describe('limits', () => {
   it('cuts a request too long to fit in an Event, and keeps the stack', async () => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
     client.setRequest({
       method: 'M'.repeat(140_000),
       url: `/cart?state=${'s'.repeat(140_000)}`,

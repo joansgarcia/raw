@@ -169,7 +169,10 @@ describe('endpoint with a path prefix', () => {
 describe('transport failures', () => {
   it('drops the Event after a 400 instead of sending it again', async () => {
     server.reply(400)
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     client.captureException(new Error('x'))
     await client.flush()

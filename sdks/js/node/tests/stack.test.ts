@@ -378,7 +378,10 @@ describe('frames too large for one Event', () => {
       { length: 100 },
       (_, i) => `    at f${i} (${url}:1:${i + 1})`,
     )
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
     const error = new TypeError('boom')
     error.stack = ['TypeError: boom', ...lines].join('\n')
 
@@ -423,7 +426,10 @@ describe('a message that looks like a frame', () => {
   }
 
   async function framesOfError(error: Error): Promise<Frame[]> {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     client.captureException(error)
     await client.flush()
@@ -450,7 +456,10 @@ describe('a message that looks like a frame', () => {
 
 describe('a chain of causes', () => {
   it('stops at 5 exceptions, each with the frames of its own stack', async () => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
     let error: Error | undefined
     for (let depth = 6; depth >= 0; depth--) {
       error = new Error(`level ${depth}`, { cause: error })

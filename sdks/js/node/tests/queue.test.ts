@@ -19,7 +19,10 @@ afterEach(async () => {
 
 describe('batching', () => {
   it('sends 10 Events in one batch as soon as the tenth is captured', async () => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     const ids = capture(client, 10)
     const request = await server.next()
@@ -30,7 +33,10 @@ describe('batching', () => {
 
   it('holds fewer than 10 Events for about a second, then sends them together', async () => {
     useFakeClock()
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     const ids = capture(client, 3)
     await elapse(800)
@@ -86,7 +92,10 @@ describe('retries', () => {
   ])('sends the same Events again after $name', async ({ reply }) => {
     useFakeClock()
     server.reply(reply)
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     const ids = capture(client, 10)
     await elapse(2500)
@@ -99,7 +108,10 @@ describe('retries', () => {
   it('gives up on a batch after 3 retries and goes on with the next Events', async () => {
     useFakeClock()
     server.reply(503, 503, 503, 503)
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     capture(client, 10)
     await elapse(20_000)
@@ -113,7 +125,10 @@ describe('retries', () => {
   it('waits at least 1 s before the first retry and twice as long before each next one', async () => {
     useFakeClock()
     server.reply(503, 503, 503, 503)
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     capture(client, 10)
     await elapse(20_000)
@@ -129,7 +144,10 @@ describe('retries', () => {
   it('waits the Retry-After of the response instead of its own backoff', async () => {
     useFakeClock()
     server.reply({ status: 503, retryAfter: 7 })
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     capture(client, 10)
     await elapse(6500)
@@ -143,7 +161,10 @@ describe('retries', () => {
   it('pauses every send after a 429, even a batch that is already full', async () => {
     useFakeClock()
     server.reply({ status: 429, retryAfter: 5 })
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     capture(client, 10)
     await elapse(STEP_MS)
@@ -180,7 +201,10 @@ describe('a batch rejected with 429 for the last time', () => {
 
 describe('flush', () => {
   it('sends what is queued without waiting and resolves true once the server took it', async () => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     const ids = capture(client, 3)
     const drained = await client.flush()
@@ -193,7 +217,10 @@ describe('flush', () => {
 
   it('resolves false when the queue is not empty after timeoutMs', async () => {
     server.reply('hang')
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
 
     capture(client, 3)
     const drained = await client.flush(100)
@@ -223,7 +250,10 @@ describe('flush', () => {
 
 describe('close', () => {
   it('sends what is queued, resolves true and captures nothing afterwards', async () => {
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
     const ids = capture(client, 3)
 
     const drained = await client.close()
@@ -240,7 +270,10 @@ describe('close', () => {
   it('resolves false and stops retrying when the queue is not empty after timeoutMs', async () => {
     useFakeClock()
     server.reply(503)
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
     capture(client, 10)
     await elapse(STEP_MS)
 
@@ -253,7 +286,10 @@ describe('close', () => {
 
   it('settles a flush that was still waiting as not drained', async () => {
     server.reply('hang')
-    const client = new TraceClient({ endpoint: server.endpoint, ingestKey: 'k' })
+    const client = new TraceClient({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+    })
     capture(client, 3)
 
     const flushing = client.flush(5000)

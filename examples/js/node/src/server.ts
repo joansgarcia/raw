@@ -88,7 +88,9 @@ trace.init({
   debug: true,
 })
 
-const server = createServer((req, res) => trace.withScope(() => serve(req, res)))
+const server = createServer((req, res) =>
+  trace.withScope(() => serve(req, res)),
+)
 
 server.listen(PORT, () => {
   process.stdout.write(

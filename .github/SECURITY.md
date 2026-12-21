@@ -4,11 +4,11 @@
 
 Trace is pre-1.0. Only the latest release receives security fixes.
 
-| Component                  | Supported |
-| -------------------------- | --------- |
+| Component                    | Supported |
+| ---------------------------- | --------- |
 | Trace server (latest `v0.x`) | ✅        |
-| `@trc/node` (latest)  | ✅        |
-| Older releases             | ❌        |
+| `@trc/node` (latest)         | ✅        |
+| Older releases               | ❌        |
 
 ## Reporting a Vulnerability
 

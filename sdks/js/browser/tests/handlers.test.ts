@@ -107,7 +107,11 @@ describe('a muted cross-origin "Script error."', () => {
 
 describe('autoCapture: false', () => {
   it('leaves uncaught errors and rejections alone, and still sends what is captured by hand', async () => {
-    trace.init({ endpoint: server.endpoint, ingestKey: 'k', autoCapture: false })
+    trace.init({
+      endpoint: server.endpoint,
+      ingestKey: 'k',
+      autoCapture: false,
+    })
 
     throwUncaught(new Error('uncaught'))
     rejectUnhandled(new Error('rejected'))

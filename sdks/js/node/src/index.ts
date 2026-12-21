@@ -17,7 +17,9 @@ import { TraceClient } from './client.ts'
 
 export type InitOptions = NodeClientOptions & Enabled
 
-const base = defineTrace((options: NodeClientOptions) => new TraceClient(options))
+const base = defineTrace(
+  (options: NodeClientOptions) => new TraceClient(options),
+)
 
 export const trace = {
   ...base,
