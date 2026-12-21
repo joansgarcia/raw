@@ -113,7 +113,7 @@ importers:
 
   examples/js/browser:
     dependencies:
-      '@trc/browser':
+      '@trcjs/browser':
         specifier: workspace:*
         version: link:../../../sdks/js/browser
     devDependencies:
@@ -126,10 +126,10 @@ importers:
 
   examples/js/express:
     dependencies:
-      '@trc/express':
+      '@trcjs/express':
         specifier: workspace:*
         version: link:../../../sdks/js/express
-      '@trc/node':
+      '@trcjs/node':
         specifier: workspace:*
         version: link:../../../sdks/js/node
       express:
@@ -148,7 +148,7 @@ importers:
 
   examples/js/node:
     dependencies:
-      '@trc/node':
+      '@trcjs/node':
         specifier: workspace:*
         version: link:../../../sdks/js/node
     devDependencies:
@@ -161,7 +161,7 @@ importers:
 
   sdks/js/browser:
     dependencies:
-      '@trc/core':
+      '@trcjs/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -199,7 +199,7 @@ importers:
 
   sdks/js/express:
     dependencies:
-      '@trc/node':
+      '@trcjs/node':
         specifier: workspace:*
         version: link:../node
       express:
@@ -236,7 +236,7 @@ importers:
 
   sdks/js/node:
     dependencies:
-      '@trc/core':
+      '@trcjs/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

@@ -5,7 +5,7 @@ import type {
   RequestHandler,
   Response,
 } from 'express'
-import { trace } from '@trc/node'
+import { trace } from '@trcjs/node'
 
 export interface ExpressApp {
   use: (handler: RequestHandler) => unknown

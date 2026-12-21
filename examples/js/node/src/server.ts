@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { createServer } from 'node:http'
 import process from 'node:process'
-import { trace } from '@trc/node'
+import { trace } from '@trcjs/node'
 
 const PORT = Number(process.env.PORT ?? 3000)
 const ORIGIN = `http://127.0.0.1:${PORT}`

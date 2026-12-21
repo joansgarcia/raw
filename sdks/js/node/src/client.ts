@@ -1,9 +1,9 @@
-import type { ClientOptions, Scope } from '@trc/core'
+import type { ClientOptions, Scope } from '@trcjs/core'
 import type { AutoBreadcrumbs } from './breadcrumbs.ts'
 import type { OnFatalError } from './handlers.ts'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import process from 'node:process'
-import { BaseClient } from '@trc/core'
+import { BaseClient } from '@trcjs/core'
 import pkg from '../package.json' with { type: 'json' }
 import { installBreadcrumbs } from './breadcrumbs.ts'
 import { installFatalHandlers } from './handlers.ts'

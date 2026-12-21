@@ -1,6 +1,6 @@
-import type { ClientOptions } from '@trc/core'
+import type { ClientOptions } from '@trcjs/core'
 import type { AutoBreadcrumbs } from './breadcrumbs.ts'
-import { BaseClient } from '@trc/core'
+import { BaseClient } from '@trcjs/core'
 import pkg from '../package.json' with { type: 'json' }
 import { installBreadcrumbs } from './breadcrumbs.ts'
 import { installErrorHandlers } from './handlers.ts'

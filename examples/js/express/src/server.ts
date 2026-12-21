@@ -1,6 +1,6 @@
 import process from 'node:process'
-import { traceErrorHandler, setup } from '@trc/express'
-import { trace } from '@trc/node'
+import { traceErrorHandler, setup } from '@trcjs/express'
+import { trace } from '@trcjs/node'
 import express from 'express'
 import { describeRoutes, mountRoutes } from './routes/index.ts'
 

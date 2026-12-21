@@ -1,5 +1,5 @@
 {
-  "name": "@trc/express",
+  "name": "@trcjs/express",
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
@@ -32,7 +32,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@trc/node": "workspace:*"
+    "@trcjs/node": "workspace:*"
   },
   "devDependencies": {
     "@types/express": "catalog:express",

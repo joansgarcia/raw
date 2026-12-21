@@ -1,4 +1,4 @@
-import { trace } from '@trc/browser'
+import { trace } from '@trcjs/browser'
 
 const ENDPOINT = import.meta.env.VITE_TRACE_ENDPOINT ?? 'http://127.0.0.1:8090'
 const INGEST_KEY = import.meta.env.VITE_TRACE_INGEST_KEY

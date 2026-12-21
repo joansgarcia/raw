@@ -3,8 +3,8 @@
   "compilerOptions": {
     "lib": ["ES2023"],
     "paths": {
-      "@trc/core": ["../core/src/index.ts"],
-      "@trc/node": ["../node/src/index.ts"]
+      "@trcjs/core": ["../core/src/index.ts"],
+      "@trcjs/node": ["../node/src/index.ts"]
     },
     "types": ["node"],
     "allowImportingTsExtensions": true

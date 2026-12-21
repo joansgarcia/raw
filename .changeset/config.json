@@ -6,6 +6,6 @@
   "commit": false,
   "fixed": [],
   "linked": [],
-  "ignore": ["@trc/example-node", "@trc/example-browser"],
+  "ignore": ["@trcjs/example-node", "@trcjs/example-browser"],
   "updateInternalDependencies": "patch"
 }

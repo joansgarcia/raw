@@ -16,8 +16,8 @@ body:
       options:
         - Server
         - UI
-        - SDK (@trc/node)
-        - SDK (@trc/browser)
+        - SDK (@trcjs/node)
+        - SDK (@trcjs/browser)
         - Deployment (Docker)
         - Other
     validations:

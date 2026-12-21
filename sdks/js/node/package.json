@@ -1,5 +1,5 @@
 {
-  "name": "@trc/node",
+  "name": "@trcjs/node",
   "version": "0.0.0",
   "license": "MIT",
   "repository": {
@@ -32,7 +32,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@trc/core": "workspace:*"
+    "@trcjs/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:types",

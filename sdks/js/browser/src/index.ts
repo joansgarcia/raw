@@ -1,6 +1,6 @@
-import type { Enabled } from '@trc/core'
+import type { Enabled } from '@trcjs/core'
 import type { BrowserClientOptions } from './client.ts'
-import { defineTrace } from '@trc/core'
+import { defineTrace } from '@trcjs/core'
 import { TraceClient } from './client.ts'
 
 export type InitOptions = BrowserClientOptions & Enabled
@@ -22,4 +22,4 @@ export type {
   RawEvent,
   RequestInput,
   User,
-} from '@trc/core'
+} from '@trcjs/core'

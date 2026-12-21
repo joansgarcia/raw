@@ -1,5 +1,5 @@
-import type { BreadcrumbInput } from '@trc/core'
-import { LOG_PREFIX } from '@trc/core'
+import type { BreadcrumbInput } from '@trcjs/core'
+import { LOG_PREFIX } from '@trcjs/core'
 import { isSdkUrl } from './transport.ts'
 
 const CONSOLE_LEVELS = ['warn', 'error'] as const

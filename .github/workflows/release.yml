@@ -40,7 +40,7 @@ jobs:
         with:
           go-version-file: core/go.mod
           cache: false
-      - run: pnpm --filter @trc/web build
+      - run: pnpm --filter @trcjs/web build
       - run: make build TAGS=web
       - run: bin/web_test.sh embedded
       - uses: docker/setup-buildx-action@v4

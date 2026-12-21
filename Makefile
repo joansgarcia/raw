@@ -15,7 +15,7 @@ dev-core:
 	cd core && go run . serve --log-level=debug
 
 dev-web:
-	pnpm --filter @trc/web dev
+	pnpm --filter @trcjs/web dev
 
 build:
 	cd core && CGO_ENABLED=0 go build -tags "$(TAGS)" -trimpath -ldflags "$(LDFLAGS)" -o ../bin/$(BINARY) .

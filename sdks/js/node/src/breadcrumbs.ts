@@ -1,8 +1,8 @@
-import type { BreadcrumbInput } from '@trc/core'
+import type { BreadcrumbInput } from '@trcjs/core'
 import type { ClientRequest } from 'node:http'
 import { subscribe, unsubscribe } from 'node:diagnostics_channel'
 import { format } from 'node:util'
-import { LOG_PREFIX } from '@trc/core'
+import { LOG_PREFIX } from '@trcjs/core'
 import { isSdkRequest } from './transport.ts'
 
 const CONSOLE_LEVELS = ['warn', 'error'] as const

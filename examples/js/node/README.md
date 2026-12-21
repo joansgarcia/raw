@@ -1,6 +1,6 @@
 # Node example
 
-A small HTTP server that reports its failures to a local Trace server with `@trc/node`. Each route fails in a different way, to see how Trace captures and groups it.
+A small HTTP server that reports its failures to a local Trace server with `@trcjs/node`. Each route fails in a different way, to see how Trace captures and groups it.
 
 It uses the SDK of this repository, not the one published to npm.
 
@@ -25,7 +25,7 @@ In another terminal:
 cp examples/js/node/.env.example examples/js/node/.env
 # paste the Ingest Key into TRACE_INGEST_KEY
 
-pnpm --filter @trc/example-node start
+pnpm --filter @trcjs/example-node start
 ```
 
 Request a route and watch its Issue appear in the UI:

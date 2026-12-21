@@ -7,7 +7,7 @@ Trace is pre-1.0. Only the latest release receives security fixes.
 | Component                    | Supported |
 | ---------------------------- | --------- |
 | Trace server (latest `v0.x`) | ✅        |
-| `@trc/node` (latest)         | ✅        |
+| `@trcjs/node` (latest)         | ✅        |
 | Older releases               | ❌        |
 
 ## Reporting a Vulnerability

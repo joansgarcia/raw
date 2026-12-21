@@ -1,4 +1,4 @@
-import { trace } from '@trc/node'
+import { trace } from '@trcjs/node'
 import { Router } from 'express'
 
 export const ordersRouter: Router = Router()

@@ -4,8 +4,8 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm fetch
 COPY . .
-RUN pnpm install --offline --frozen-lockfile --filter @trc/web \
-	&& pnpm --filter @trc/web build
+RUN pnpm install --offline --frozen-lockfile --filter @trcjs/web \
+	&& pnpm --filter @trcjs/web build
 
 FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS source
 ENV GOWORK=off

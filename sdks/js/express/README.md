@@ -1,11 +1,11 @@
-# @trc/express
+# @trcjs/express
 
 Captura los errores de tus rutas de Express 4 y 5 con Trace.
 
 ## Instalación
 
 ```sh
-npm install @trc/express @trc/node
+npm install @trcjs/express @trcjs/node
 ```
 
 ## Uso
@@ -13,8 +13,8 @@ npm install @trc/express @trc/node
 El orden importa: `setup` va antes de las rutas y `traceErrorHandler` después de ellas.
 
 ```ts
-import { traceErrorHandler, setup } from '@trc/express'
-import { trace } from '@trc/node'
+import { traceErrorHandler, setup } from '@trcjs/express'
+import { trace } from '@trcjs/node'
 import express from 'express'
 
 trace.init({ endpoint: '...', ingestKey: '...' })
@@ -51,7 +51,7 @@ Express 5 envía a `next` lo que rechaza una ruta `async`: no necesitas nada má
 Express 4 no lo hace, y el error nunca llega a `traceErrorHandler`. Envuelve cada ruta `async` con `asyncHandler`:
 
 ```ts
-import { asyncHandler } from '@trc/express'
+import { asyncHandler } from '@trcjs/express'
 
 app.get(
   '/orders/:id',

@@ -1,16 +1,16 @@
 {
-  "name": "@trc/example-express",
+  "name": "@trcjs/example-express",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "prestart": "pnpm --filter \"@trc/example-express^...\" build",
+    "prestart": "pnpm --filter \"@trcjs/example-express^...\" build",
     "start": "node --env-file-if-exists=.env src/server.ts",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@trc/express": "workspace:*",
-    "@trc/node": "workspace:*",
+    "@trcjs/express": "workspace:*",
+    "@trcjs/node": "workspace:*",
     "express": "catalog:express"
   },
   "devDependencies": {

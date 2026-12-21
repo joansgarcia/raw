@@ -10,7 +10,7 @@ The product is named **Trace** everywhere it is user-visible, installable or ref
 
 - Binary `trc` (`tr` was rejected because it collides with `/usr/bin/tr`).
 - Environment variables `TRACE_*`, data directory and volume `trc_data`.
-- npm scope `@trc/*` (provisional: the final scope is not decided), SDK object `trace`.
+- npm scope `@trcjs/*` (provisional: the final scope is not decided), SDK object `trace`.
 - Go module `github.com/joansgarcia/trace`, image `ghcr.io/joansgarcia/trace`.
 - Brand-bearing identifiers: `X-Trace-Ingest-Key`, Ingest Key prefix `trc_`, cookie `trc_session`.
 
