@@ -26,6 +26,10 @@ _Avoid_: Client, agent, tracker
 The version of the host application in which an Event occurred.
 _Avoid_: Build, deploy, version (alone)
 
+**Source map**:
+A file an Operator uploads for a **Release** of a **Project** that maps positions in the generated JavaScript back to the original source, so Trace can show the original frames of an **Event**.
+_Avoid_: Sourcemap, map file, debug file
+
 **Environment**:
 The deployment stage of the host application where an Event occurred, such as production or staging.
 _Avoid_: Stage, env, tier
@@ -75,6 +79,10 @@ _Avoid_: App, organization, tenant
 **Ingest Key**:
 The credential a Project's SDKs present to send Events to a Trace server.
 _Avoid_: API key, token
+
+**Upload Token**:
+The credential an **Operator** presents to upload **Source maps** to a **Project**; unlike the **Ingest Key**, it is private and cannot send **Events**.
+_Avoid_: Upload key, API key, token (alone)
 
 **Admin**:
 A person with credentials to sign in to a Trace instance's UI; every Admin has the same permissions over every Project.
