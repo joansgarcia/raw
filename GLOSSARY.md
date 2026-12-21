@@ -100,4 +100,14 @@ _Avoid_: Feed, live feed, channel, socket
 
 **Signal**:
 One message of the Realtime stream: that an Issue was created, updated or regressed, with a summary of its current state, or that the receiver must reload what it shows.
-_Avoid_: Event (reserved for an occurrence of a failure), notification, alert
+_Avoid_: Event (reserved for an occurrence of a failure), alert
+
+### Notifications
+
+**Notification**:
+A message Trace sends on its own to a **Destination** when an **Issue** is created or has a **Regression**, so an **Admin** learns of it without having the UI open.
+_Avoid_: Alert, ping, Signal (the Realtime stream's message, received only by an open UI)
+
+**Destination**:
+Where a **Notification** is delivered: a list of email addresses or a webhook; each belongs to a **Project**, which may take it from the instance's defaults or replace them.
+_Avoid_: Channel, target, endpoint, recipient (alone)
